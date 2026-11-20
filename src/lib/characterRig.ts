@@ -249,35 +249,35 @@ function buildCrispIrisSprite(radius: number): HTMLCanvasElement {
         g = 4;
         b = 2;
       } else if (dist < pupilRadius + 1.1) {
-        // Soft anti-aliased pupil-to-iris collar
+        // Soft anti-aliased pupil-to-iris collar in deep brown
         const t = clamp((dist - (pupilRadius - 0.9)) / 2.0, 0, 1);
-        const irisR = 88 + fiber * 16;
-        const irisG = 46 + fiber * 10;
-        const irisB = 28 + fiber * 6;
+        const irisR = 58 + fiber * 10;
+        const irisG = 31 + fiber * 6;
+        const irisB = 19 + fiber * 4;
         r = 7 * (1 - t) + irisR * t;
         g = 4 * (1 - t) + irisG * t;
         b = 2 * (1 - t) + irisB * t;
       } else if (dist < limbalInner) {
-        // Warm chestnut-brown iris with subtle radial striation & studio depth
+        // Deep rich chocolate-brown iris (brown instead of honey/amber)
         const radialT = clamp(
           (dist - (pupilRadius + 1.1)) / (limbalInner - (pupilRadius + 1.1)),
           0,
           1
         );
         const arcDome = Math.sin(Math.PI * radialT);
-        const lit = 0.78 + 0.28 * arcDome + 0.14 * lowerBounce + (fiber - 0.5) * 0.16;
-        r = clamp(128 * lit, 40, 165);
-        g = clamp(74 * lit, 20, 102);
-        b = clamp(48 * lit, 12, 68);
+        const lit = 0.76 + 0.22 * arcDome + 0.12 * lowerBounce + (fiber - 0.5) * 0.14;
+        r = clamp(84 * lit, 32, 102);
+        g = clamp(47 * lit, 16, 58);
+        b = clamp(30 * lit, 10, 38);
       } else {
         // Crisp dark espresso outer limbal ring
         const rimT = clamp((dist - limbalInner) / (radius - limbalInner), 0, 1);
-        const startR = 112;
-        const startG = 63;
-        const startB = 41;
-        const endR = 36;
-        const endG = 16;
-        const endB = 10;
+        const startR = 68;
+        const startG = 37;
+        const startB = 23;
+        const endR = 24;
+        const endG = 11;
+        const endB = 6;
         r = startR * (1 - rimT) + endR * rimT;
         g = startG * (1 - rimT) + endG * rimT;
         b = startB * (1 - rimT) + endB * rimT;
