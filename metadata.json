@@ -1,0 +1,6 @@
+{
+  "name": "Pixar-Style Character Animation Reference",
+  "description": "Precision 2D/3D eye-gaze, natural blink, and subtle idle head animation reference preserving exact character identity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
