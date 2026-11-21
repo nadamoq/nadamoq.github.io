@@ -7,8 +7,37 @@ export const CENTER_IMAGE_URL =
   '/assets/aistudio/Gemini_Generated_Image_5tfn895tfn895tfn_9d23b8d0.jpg';
 export const RIGHT_IMAGE_URL =
   '/assets/aistudio/Gemini_Generated_Image_z3apu8z3apu8z3ap_9a74c1c1.jpg';
+export const BLINK_REFERENCE_URL =
+  '/assets/aistudio/Gemini_Generated_Image_lk4frdlk4frdlk4f_dbb4fac6.jpg';
 
 export type LayerViewMode = 'composite' | 'head' | 'sclera' | 'irises';
+
+type Point2D = [number, number];
+type CubicBezierCurve = [Point2D, Point2D, Point2D, Point2D];
+
+interface EyeBlinkProfile {
+  isLeft: boolean;
+  bx: number;
+  by: number;
+  bw: number;
+  bh: number;
+  xMin: number;
+  xMax: number;
+  topY: Float32Array;
+  botY: Float32Array;
+  rimCols: [Float32Array, Float32Array, Float32Array, Float32Array];
+  stages: [Float32Array, Float32Array, Float32Array, Float32Array];
+  grain: Float32Array;
+  scratchCanvas: HTMLCanvasElement;
+}
+
+interface EyeSocketMask {
+  stripped: Uint8Array;
+  distIn: Float32Array;
+  distOut: Float32Array;
+  boxW: number;
+  boxH: number;
+}
 
 interface EyeSpec {
   cx: number;
@@ -43,6 +72,8 @@ export interface CharacterRig {
   rightScleraCanvas: HTMLCanvasElement;
   leftIrisCanvas: HTMLCanvasElement;
   rightIrisCanvas: HTMLCanvasElement;
+  leftBlinkProfile: EyeBlinkProfile;
+  rightBlinkProfile: EyeBlinkProfile;
   leftEye: EyeSpec;
   rightEye: EyeSpec;
 }
@@ -64,15 +95,24 @@ function createCanvas(w: number, h: number): HTMLCanvasElement {
   return c;
 }
 
-function getImageData(img: HTMLImageElement): ImageData {
-  const c = createCanvas(NATIVE_WIDTH, NATIVE_HEIGHT);
+function getImageData(
+  img: HTMLImageElement,
+  w = NATIVE_WIDTH,
+  h = NATIVE_HEIGHT
+): ImageData {
+  const c = createCanvas(w, h);
   const ctx = c.getContext('2d')!;
-  ctx.drawImage(img, 0, 0, NATIVE_WIDTH, NATIVE_HEIGHT);
-  return ctx.getImageData(0, 0, NATIVE_WIDTH, NATIVE_HEIGHT);
+  ctx.drawImage(img, 0, 0, w, h);
+  return ctx.getImageData(0, 0, w, h);
 }
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp((x - edge0) / Math.max(1e-5, edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
 }
 
 function pointInPolygon(poly: [number, number][], x: number, y: number): boolean {
@@ -127,7 +167,8 @@ function traceEyeSocketPath(ctx: CanvasRenderingContext2D, eye: EyeSpec, expand 
 function buildPureScleraCanvas(
   centerPixels: Uint8ClampedArray,
   rightPixels: Uint8ClampedArray,
-  eye: EyeSpec
+  eye: EyeSpec,
+  socketMask: EyeSocketMask
 ): HTMLCanvasElement {
   const w = eye.boxW;
   const h = eye.boxH;
@@ -182,21 +223,41 @@ function buildPureScleraCanvas(
 
   for (let ly = 0; ly < h; ly++) {
     for (let lx = 0; lx < w; lx++) {
+      const gi = ly * w + lx;
+      const isInside = socketMask.stripped[gi] === 1;
+      const dIn = socketMask.distIn[gi];
+      const dOut = socketMask.distOut[gi];
+
+      // Paint full opacity across 100% of cutout + 2.0px under-tuck beneath head layer,
+      // then feather gently outward so zero background gap ever shows
+      const alpha = isInside ? 1.0 : clamp(1 - (dOut - 2.0) / 1.1, 0, 1);
+      const o = gi * 4;
+      if (alpha <= 0.002) {
+        out.data[o + 3] = 0;
+        continue;
+      }
+
       const nx = (lx - domeCx) / (w * 0.48);
       const ny = (ly - domeCy) / (h * 0.5);
       const r2 = clamp(nx * nx * 0.85 + ny * ny * 0.65, 0, 1.35);
 
-      // Gentle 3D eyeball spherical falloff toward corners + soft shadow under top eyelid
+      // Gentle 3D eyeball spherical falloff toward corners + continuous 360° orbital socket AO
       const sphereShade = 1.0 - 0.1 * Math.pow(r2, 1.25);
-      const topShadowT = clamp((13 - ly) / 11, 0, 1);
-      const topLidAO = 1.0 - 0.11 * topShadowT * topShadowT;
-      const shade = sphereShade * topLidAO;
+      const topShadowT = clamp((15 - ly) / 12, 0, 1);
+      const topLidAO = 1.0 - 0.09 * topShadowT * topShadowT;
 
-      const o = (ly * w + lx) * 4;
+      const upperWeight = smoothstep(domeCy + 8, domeCy - 10, ly);
+      const aoDepth = 4.2 + 5.8 * upperWeight;
+      const aoStrength = 0.1 + 0.16 * upperWeight;
+      const aoT = clamp(1 - dIn / aoDepth, 0, 1);
+      const rimAO = 1.0 - aoStrength * aoT * aoT;
+
+      const shade = sphereShade * topLidAO * rimAO;
+
       out.data[o] = clamp(Math.round(baseR * shade), 0, 255);
       out.data[o + 1] = clamp(Math.round(baseG * shade * 0.992), 0, 255);
       out.data[o + 2] = clamp(Math.round(baseB * shade * 0.986), 0, 255);
-      out.data[o + 3] = 255;
+      out.data[o + 3] = Math.round(alpha * 255);
     }
   }
 
@@ -318,6 +379,8 @@ function buildHeadAndBodyLayers(
 ): {
   bgAndBodyCanvas: HTMLCanvasElement;
   headCutoutCanvas: HTMLCanvasElement;
+  leftSocketMask: EyeSocketMask;
+  rightSocketMask: EyeSocketMask;
 } {
   const bgCanvas = createCanvas(NATIVE_WIDTH, NATIVE_HEIGHT);
   const bgCtx = bgCanvas.getContext('2d')!;
@@ -416,6 +479,7 @@ function buildHeadAndBodyLayers(
 
   // Pixel-exact surgical BFS eyeball mask + lash-line cleaning:
   // Erases 100% of static sclera & center iris and removes old-iris overlap along upper/lower lash lines
+  const socketMasks: EyeSocketMask[] = [];
   for (const eye of [leftEye, rightEye]) {
     const bw = eye.boxW;
     const bh = eye.boxH;
@@ -431,7 +495,7 @@ function buildHeadAndBodyLayers(
       const dx = px - polyCx;
       const dy = py - polyCy;
       const len = Math.max(1, Math.hypot(dx, dy));
-      return [px + (dx / len) * 1.6, py + (dy / len) * 1.6];
+      return [px + (dx / len) * 2.2, py + (dy / len) * 2.2];
     });
 
     for (const [sx, sy] of eye.seeds) {
@@ -480,14 +544,14 @@ function buildHeadAndBodyLayers(
         const cLum = 0.299 * cR + 0.587 * cG + 0.114 * cB;
         const rLum = 0.299 * rR + 0.587 * rG + 0.114 * rB;
         const cSat = Math.max(cR, cG, cB) - Math.min(cR, cG, cB);
-        const rSat = Math.max(rR, rG, rB) - Math.min(rR, rG, rB);
         const cRB = cR - cB;
         const rRB = rR - rB;
 
         const inSocket = pointInPolygon(eye.contour, x, y);
         const inExpandedSocket = pointInPolygon(expandedContour, x, y);
         const isWarmSkin =
-          cRB >= 46 &&
+          cRB >= 60 &&
+          cSat >= 58 &&
           cLum >= 120 &&
           rLum < 120 &&
           Math.hypot(x - eye.cx, y - eye.cy) > eye.irisRadius + 2.5;
@@ -503,7 +567,7 @@ function buildHeadAndBodyLayers(
           y >= 291 &&
           y <= 341 &&
           ((cLum >= 70 && cRB < 41 && cSat <= 45) ||
-            (cLum >= 160 && cRB < 44 && cSat <= 47));
+            (inExpandedSocket && cLum >= 152 && cRB <= 58 && cSat <= 58));
 
         if (inEyeballPoly || isMovedSclera || isStaticSclera) {
           erased[gi] = 1;
@@ -527,7 +591,7 @@ function buildHeadAndBodyLayers(
       }
     }
 
-    // Strip any 1px pale sclera-lash AA pixels touching the cutout so zero white/gray rim remains
+    // Strip any 1px pale sclera-lash & inner tear-duct AA pixels touching the cutout so zero white rim remains
     const stripped = new Uint8Array(filled);
     for (let ly = 2; ly < bh - 2; ly++) {
       const y = eye.boxY + ly;
@@ -544,11 +608,60 @@ function buildHeadAndBodyLayers(
         const cB = centerPixels[idx + 2];
         const cLum = 0.299 * cR + 0.587 * cG + 0.114 * cB;
         const cRB = cR - cB;
-        if (cRB < 41 && cLum >= 58) {
+        if (
+          (cRB < 41 && cLum >= 58) ||
+          (pointInPolygon(expandedContour, x, y) && cRB <= 58 && cLum >= 150)
+        ) {
           stripped[gi] = 1;
         }
       }
     }
+
+    // Compute exact Euclidean distance fields inside (for socket rim AO) & outside (for zero-gap sclera dilation + smooth edge blend)
+    const distIn = new Float32Array(bw * bh);
+    const distOut = new Float32Array(bw * bh);
+    for (let ly = 0; ly < bh; ly++) {
+      for (let lx = 0; lx < bw; lx++) {
+        const gi = ly * bw + lx;
+        if (stripped[gi]) {
+          let best = 144;
+          const y0 = Math.max(0, ly - 12);
+          const y1 = Math.min(bh - 1, ly + 12);
+          const x0 = Math.max(0, lx - 12);
+          const x1 = Math.min(bw - 1, lx + 12);
+          for (let sy = y0; sy <= y1; sy++) {
+            const dy2 = (sy - ly) * (sy - ly);
+            for (let sx = x0; sx <= x1; sx++) {
+              if (!stripped[sy * bw + sx]) {
+                const d2 = dy2 + (sx - lx) * (sx - lx);
+                if (d2 < best) best = d2;
+              }
+            }
+          }
+          distIn[gi] = Math.sqrt(best);
+          distOut[gi] = 0;
+        } else {
+          let best = 36;
+          const y0 = Math.max(0, ly - 5);
+          const y1 = Math.min(bh - 1, ly + 5);
+          const x0 = Math.max(0, lx - 5);
+          const x1 = Math.min(bw - 1, lx + 5);
+          for (let sy = y0; sy <= y1; sy++) {
+            const dy2 = (sy - ly) * (sy - ly);
+            for (let sx = x0; sx <= x1; sx++) {
+              if (stripped[sy * bw + sx]) {
+                const d2 = dy2 + (sx - lx) * (sx - lx);
+                if (d2 < best) best = d2;
+              }
+            }
+          }
+          distIn[gi] = 0;
+          distOut[gi] = Math.sqrt(best);
+        }
+      }
+    }
+
+    socketMasks.push({ stripped, distIn, distOut, boxW: bw, boxH: bh });
 
     // Apply transparent eye cutouts + heal lash-line RGB darkened by the old center iris
     for (let ly = 2; ly < bh - 2; ly++) {
@@ -595,16 +708,22 @@ function buildHeadAndBodyLayers(
             }
           }
 
-          if (touchesErased) {
+          const dOut = distOut[gi];
+          if (touchesErased || dOut <= 1.25) {
             const r = headImgData.data[idx];
             const g = headImgData.data[idx + 1];
             const b = headImgData.data[idx + 2];
             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
             const rb = r - b;
+            let factor = 1.0;
             if (rb < 41 && lum >= 48) {
-              const factor = clamp((60 - lum) / 14, 0.2, 0.8);
-              headImgData.data[idx + 3] = Math.round(headImgData.data[idx + 3] * factor);
+              factor = clamp((60 - lum) / 14, 0.2, 0.8);
+            } else if (pointInPolygon(expandedContour, x, y) && rb <= 60 && lum >= 135) {
+              factor = clamp((155 - lum) / 30, 0.22, 0.82);
+            } else if (dOut <= 1.15 && lum >= 105) {
+              factor = clamp(0.68 + 0.32 * (dOut / 1.15), 0.68, 1.0);
             }
+            headImgData.data[idx + 3] = Math.round(headImgData.data[idx + 3] * factor);
           }
         }
       }
@@ -617,17 +736,23 @@ function buildHeadAndBodyLayers(
   return {
     bgAndBodyCanvas: bgCanvas,
     headCutoutCanvas: headCanvas,
+    leftSocketMask: socketMasks[0],
+    rightSocketMask: socketMasks[1],
   };
 }
 
 export async function initializeCharacterRig(): Promise<CharacterRig> {
-  const [centerImg, rightImg] = await Promise.all([
+  const [centerImg, rightImg, blinkRefImg] = await Promise.all([
     loadImage(CENTER_IMAGE_URL),
     loadImage(RIGHT_IMAGE_URL),
+    loadImage(BLINK_REFERENCE_URL),
   ]);
 
   const centerData = getImageData(centerImg);
   const rightData = getImageData(rightImg);
+  const refW = blinkRefImg.naturalWidth || 1344;
+  const refH = blinkRefImg.naturalHeight || 756;
+  const blinkRefData = getImageData(blinkRefImg, refW, refH);
 
   const leftEye: EyeSpec = {
     cx: 380.0,
@@ -664,10 +789,10 @@ export async function initializeCharacterRig(): Promise<CharacterRig> {
     ],
     topPeakIdx: 3,
     rightCornerIdx: 6,
-    boxX: 324,
-    boxY: 288,
-    boxW: 92,
-    boxH: 58,
+    boxX: 322,
+    boxY: 286,
+    boxW: 96,
+    boxH: 62,
   };
 
   const rightEye: EyeSpec = {
@@ -690,8 +815,8 @@ export async function initializeCharacterRig(): Promise<CharacterRig> {
       [517, 330],
     ],
     contour: [
-      [512, 318],
-      [521, 303],
+      [509.5, 322],
+      [519, 303],
       [536, 294.5],
       [555, 291],
       [574, 295],
@@ -700,28 +825,60 @@ export async function initializeCharacterRig(): Promise<CharacterRig> {
       [583, 331],
       [568, 338.5],
       [548, 342],
-      [527, 338.5],
-      [516, 328],
+      [523, 339],
+      [510.5, 332],
     ],
     topPeakIdx: 3,
     rightCornerIdx: 6,
-    boxX: 508,
-    boxY: 288,
-    boxW: 92,
-    boxH: 58,
+    boxX: 502,
+    boxY: 286,
+    boxW: 100,
+    boxH: 62,
   };
 
-  const leftScleraCanvas = buildPureScleraCanvas(centerData.data, rightData.data, leftEye);
-  const rightScleraCanvas = buildPureScleraCanvas(centerData.data, rightData.data, rightEye);
-
-  const leftIrisCanvas = buildCrispIrisSprite(leftEye.irisRadius);
-  const rightIrisCanvas = buildCrispIrisSprite(rightEye.irisRadius);
-
-  const { bgAndBodyCanvas, headCutoutCanvas } = buildHeadAndBodyLayers(
+  const {
+    bgAndBodyCanvas,
+    headCutoutCanvas,
+    leftSocketMask,
+    rightSocketMask,
+  } = buildHeadAndBodyLayers(
     centerData.data,
     rightData.data,
     leftEye,
     rightEye
+  );
+
+  const leftScleraCanvas = buildPureScleraCanvas(
+    centerData.data,
+    rightData.data,
+    leftEye,
+    leftSocketMask
+  );
+  const rightScleraCanvas = buildPureScleraCanvas(
+    centerData.data,
+    rightData.data,
+    rightEye,
+    rightSocketMask
+  );
+
+  const leftIrisCanvas = buildCrispIrisSprite(leftEye.irisRadius);
+  const rightIrisCanvas = buildCrispIrisSprite(rightEye.irisRadius);
+
+  // Bicubic 3D Pixar reference-baked + rim-warped blink profiles integrated with native 896x1189 skin texture
+  const leftBlinkProfile = buildEyeBlinkProfile(
+    centerData.data,
+    blinkRefData.data,
+    refW,
+    refH,
+    true
+  );
+
+  const rightBlinkProfile = buildEyeBlinkProfile(
+    centerData.data,
+    blinkRefData.data,
+    refW,
+    refH,
+    false
   );
 
   return {
@@ -733,9 +890,565 @@ export async function initializeCharacterRig(): Promise<CharacterRig> {
     rightScleraCanvas,
     leftIrisCanvas,
     rightIrisCanvas,
+    leftBlinkProfile,
+    rightBlinkProfile,
     leftEye,
     rightEye,
   };
+}
+
+function evalCubicPoint(curve: CubicBezierCurve, t: number): Point2D {
+  const [p0, p1, p2, p3] = curve;
+  const u = 1 - t;
+  const uu = u * u;
+  const tt = t * t;
+  return [
+    uu * u * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + tt * t * p3[0],
+    uu * u * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + tt * t * p3[1],
+  ];
+}
+
+function sampleBezierCurveY(curve: CubicBezierCurve, steps = 160): (x: number) => number {
+  const pts: Point2D[] = [];
+  for (let i = 0; i <= steps; i++) {
+    pts.push(evalCubicPoint(curve, i / steps));
+  }
+  return (x: number): number => {
+    if (x <= pts[0][0]) return pts[0][1];
+    if (x >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      if (x >= x0 && x <= x1) {
+        const frac = (x - x0) / Math.max(1e-5, x1 - x0);
+        return y0 + (y1 - y0) * frac;
+      }
+    }
+    return pts[pts.length - 1][1];
+  };
+}
+
+function cubicWeight(t: number): number {
+  const a = -0.5;
+  const x = Math.abs(t);
+  if (x <= 1) return (a + 2) * x * x * x - (a + 3) * x * x + 1;
+  if (x < 2) return a * x * x * x - 5 * a * x * x + 8 * a * x - 4 * a;
+  return 0;
+}
+
+function sampleBicubicRGB(
+  buf: Uint8ClampedArray,
+  w: number,
+  h: number,
+  x: number,
+  y: number
+): [number, number, number] {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  let ws = 0;
+
+  for (let m = -1; m <= 2; m++) {
+    const wy = cubicWeight(m - fy);
+    const py = clamp(iy + m, 0, h - 1);
+    for (let n = -1; n <= 2; n++) {
+      const wxy = wy * cubicWeight(n - fx);
+      const px = clamp(ix + n, 0, w - 1);
+      const idx = (py * w + px) * 4;
+      r += buf[idx] * wxy;
+      g += buf[idx + 1] * wxy;
+      b += buf[idx + 2] * wxy;
+      ws += wxy;
+    }
+  }
+
+  return [
+    clamp(r / ws, 0, 255),
+    clamp(g / ws, 0, 255),
+    clamp(b / ws, 0, 255),
+  ];
+}
+
+function samplePatchRGB(
+  buf: Float32Array,
+  bw: number,
+  bh: number,
+  lx: number,
+  ly: number
+): [number, number, number] {
+  const x0 = clamp(Math.floor(lx), 0, bw - 1);
+  const y0 = clamp(Math.floor(ly), 0, bh - 1);
+  const x1 = clamp(x0 + 1, 0, bw - 1);
+  const y1 = clamp(y0 + 1, 0, bh - 1);
+  const fx = clamp(lx - x0, 0, 1);
+  const fy = clamp(ly - y0, 0, 1);
+  const i00 = (y0 * bw + x0) * 3;
+  const i10 = (y0 * bw + x1) * 3;
+  const i01 = (y1 * bw + x0) * 3;
+  const i11 = (y1 * bw + x1) * 3;
+
+  return [
+    (buf[i00] * (1 - fx) + buf[i10] * fx) * (1 - fy) +
+      (buf[i01] * (1 - fx) + buf[i11] * fx) * fy,
+    (buf[i00 + 1] * (1 - fx) + buf[i10 + 1] * fx) * (1 - fy) +
+      (buf[i01 + 1] * (1 - fx) + buf[i11 + 1] * fx) * fy,
+    (buf[i00 + 2] * (1 - fx) + buf[i10 + 2] * fx) * (1 - fy) +
+      (buf[i01 + 2] * (1 - fx) + buf[i11 + 2] * fx) * fy,
+  ];
+}
+
+function extractBlinkStagePatch(
+  centerPixels: Uint8ClampedArray,
+  refPixels: Uint8ClampedArray,
+  refW: number,
+  refH: number,
+  isLeft: boolean,
+  stageIdx: number,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+  rim0Arr: Float32Array
+): Float32Array {
+  const out = new Float32Array(bw * bh * 3);
+  if (stageIdx === 0) {
+    // Stage 1: native 896x1189 upper eyelid & winged lashes; below-lash sclera cleared cleanly to dark lash tone
+    for (let lx = 0; lx < bw; lx++) {
+      const r0 = rim0Arr[lx];
+      for (let ly = 0; ly < bh; ly++) {
+        const y = by + ly;
+        const idx = (y * NATIVE_WIDTH + (bx + lx)) * 4;
+        const o = (ly * bw + lx) * 3;
+        let r = centerPixels[idx];
+        let g = centerPixels[idx + 1];
+        let b = centerPixels[idx + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const isSclera = lum > 155 && r - b < 36;
+        if (y >= r0 - 1.5 && (isSclera || y > r0 + 1)) {
+          r = 26;
+          g = 13;
+          b = 8;
+        }
+        out[o] = r;
+        out[o + 1] = g;
+        out[o + 2] = b;
+      }
+    }
+    return out;
+  }
+
+  // Sub-pixel aligned reference sheet panels (Stage 2 = 0.42, Stage 3 = 0.80, Stage 4 = 1.00)
+  const panelMeta = [
+    null,
+    {
+      cx: 508.5,
+      L: { dx: -1.5, dy: 13.5, diff: [-3.6, -1.8, -1.5] },
+      R: { dx: -2.0, dy: 14.0, diff: [-4.4, -0.5, 0.4] },
+    },
+    {
+      cx: 835.5,
+      L: { dx: -1.5, dy: 14.0, diff: [-7.4, -4.0, -2.4] },
+      R: { dx: -1.0, dy: 14.5, diff: [-5.1, -2.7, -1.7] },
+    },
+    {
+      cx: 1163.0,
+      L: { dx: -2.0, dy: 14.5, diff: [-7.5, -3.5, -1.9] },
+      R: { dx: -1.5, dy: 15.0, diff: [-5.9, -3.1, -1.5] },
+    },
+  ] as const;
+
+  const pm = panelMeta[stageIdx]!;
+  const cfg = isLeft ? pm.L : pm.R;
+  const s = 0.4575;
+  const scaleX = refW / 1344;
+  const scaleY = refH / 756;
+
+  const raw = new Float32Array(bw * bh * 3);
+  for (let ly = 0; ly < bh; ly++) {
+    for (let lx = 0; lx < bw; lx++) {
+      const cx = bx + lx;
+      const cy = by + ly;
+      const rx = (pm.cx + (cx - 456) * s + cfg.dx) * scaleX;
+      const ry = (168 + (cy - 50) * s + cfg.dy) * scaleY;
+      const [rr, rg, rb] = sampleBicubicRGB(refPixels, refW, refH, rx, ry);
+      const o = (ly * bw + lx) * 3;
+      raw[o] = clamp(rr + cfg.diff[0], 0, 255);
+      raw[o + 1] = clamp(rg + cfg.diff[1], 0, 255);
+      raw[o + 2] = clamp(rb + cfg.diff[2], 0, 255);
+    }
+  }
+
+  // Multi-scale crispness unsharp mask so eyelid dome & fanned lashes match native 896x1189 detail
+  for (let ly = 0; ly < bh; ly++) {
+    for (let lx = 0; lx < bw; lx++) {
+      const o = (ly * bw + lx) * 3;
+      for (let c = 0; c < 3; c++) {
+        let blur = 0;
+        let ws = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = clamp(ly + dy, 0, bh - 1);
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = clamp(lx + dx, 0, bw - 1);
+            const w = dx === 0 && dy === 0 ? 4 : dx === 0 || dy === 0 ? 2 : 1;
+            blur += raw[(ny * bw + nx) * 3 + c] * w;
+            ws += w;
+          }
+        }
+        blur /= ws;
+        out[o + c] = clamp(raw[o + c] + 0.55 * (raw[o + c] - blur), 0, 255);
+      }
+    }
+  }
+  return out;
+}
+
+function buildNativeSkinGrainTile(
+  centerPixels: Uint8ClampedArray,
+  bw: number,
+  bh: number
+): Float32Array {
+  const hp = new Float32Array(bw * bh);
+  const sx0 = 325;
+  const sy0 = 352;
+  const sw = 48;
+  const sh = 48;
+  const srcLum = new Float32Array(sw * sh);
+
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      const i = ((sy0 + y) * NATIVE_WIDTH + (sx0 + x)) * 4;
+      srcLum[y * sw + x] =
+        0.299 * centerPixels[i] +
+        0.587 * centerPixels[i + 1] +
+        0.114 * centerPixels[i + 2];
+    }
+  }
+
+  for (let ly = 0; ly < bh; ly++) {
+    for (let lx = 0; lx < bw; lx++) {
+      const x = lx % sw;
+      const y = ly % sh;
+      let avg = 0;
+      let cnt = 0;
+      for (let dy = -2; dy <= 2; dy++) {
+        const ny = clamp(y + dy, 0, sh - 1);
+        for (let dx = -2; dx <= 2; dx++) {
+          avg += srcLum[ny * sw + clamp(x + dx, 0, sw - 1)];
+          cnt++;
+        }
+      }
+      hp[ly * bw + lx] = clamp((srcLum[y * sw + x] - avg / cnt) * 0.75, -4, 4);
+    }
+  }
+
+  return hp;
+}
+
+function buildEyeBlinkProfile(
+  centerPixels: Uint8ClampedArray,
+  refPixels: Uint8ClampedArray,
+  refW: number,
+  refH: number,
+  isLeft: boolean
+): EyeBlinkProfile {
+  const bx = isLeft ? 294 : 498;
+  const by = 266;
+  const bw = 130;
+  const bh = 98;
+
+  const orbTop: CubicBezierCurve = isLeft
+    ? [
+        [298, 275],
+        [336, 269],
+        [386, 271],
+        [418, 287],
+      ]
+    : [
+        [502, 287],
+        [534, 271],
+        [584, 269],
+        [622, 275],
+      ];
+
+  const orbBot: CubicBezierCurve = isLeft
+    ? [
+        [298, 330],
+        [344, 349],
+        [388, 349],
+        [418, 331],
+      ]
+    : [
+        [502, 331],
+        [534, 349],
+        [578, 349],
+        [622, 330],
+      ];
+
+  const rimCurves: [
+    CubicBezierCurve,
+    CubicBezierCurve,
+    CubicBezierCurve,
+    CubicBezierCurve,
+  ] = isLeft
+    ? [
+        [
+          [306, 305],
+          [340, 290],
+          [386, 291],
+          [411, 316],
+        ],
+        [
+          [306, 314],
+          [336, 309],
+          [380, 310],
+          [412, 321],
+        ],
+        [
+          [306, 320],
+          [336, 323],
+          [380, 326],
+          [412, 329],
+        ],
+        [
+          [306, 323],
+          [336, 336],
+          [384, 339],
+          [412, 334],
+        ],
+      ]
+    : [
+        [
+          [509, 316],
+          [534, 291],
+          [580, 290],
+          [614, 305],
+        ],
+        [
+          [508, 321],
+          [540, 310],
+          [584, 309],
+          [614, 314],
+        ],
+        [
+          [508, 329],
+          [540, 326],
+          [584, 323],
+          [614, 320],
+        ],
+        [
+          [508, 334],
+          [536, 339],
+          [584, 336],
+          [614, 323],
+        ],
+      ];
+
+  const topFn = sampleBezierCurveY(orbTop);
+  const botFn = sampleBezierCurveY(orbBot);
+  const topY = new Float32Array(bw);
+  const botY = new Float32Array(bw);
+  for (let lx = 0; lx < bw; lx++) {
+    topY[lx] = topFn(bx + lx);
+    botY[lx] = botFn(bx + lx);
+  }
+
+  const rimCols = rimCurves.map((rc) => {
+    const fn = sampleBezierCurveY(rc);
+    const arr = new Float32Array(bw);
+    for (let lx = 0; lx < bw; lx++) {
+      arr[lx] = fn(bx + lx);
+    }
+    return arr;
+  }) as [Float32Array, Float32Array, Float32Array, Float32Array];
+
+  const stages = [0, 1, 2, 3].map((stageIdx) =>
+    extractBlinkStagePatch(
+      centerPixels,
+      refPixels,
+      refW,
+      refH,
+      isLeft,
+      stageIdx,
+      bx,
+      by,
+      bw,
+      bh,
+      rimCols[0]
+    )
+  ) as [Float32Array, Float32Array, Float32Array, Float32Array];
+
+  const grain = buildNativeSkinGrainTile(centerPixels, bw, bh);
+
+  return {
+    isLeft,
+    bx,
+    by,
+    bw,
+    bh,
+    xMin: orbTop[0][0],
+    xMax: orbTop[3][0],
+    topY,
+    botY,
+    rimCols,
+    stages,
+    grain,
+    scratchCanvas: createCanvas(bw, bh),
+  };
+}
+
+function getBlinkSegment(blink: number): { k: number; t: number } {
+  const b = clamp(blink, 0, 1);
+  if (b <= 0.42) return { k: 0, t: b / 0.42 };
+  if (b <= 0.8) return { k: 1, t: (b - 0.42) / 0.38 };
+  return { k: 2, t: (b - 0.8) / 0.2 };
+}
+
+function getInterpolatedRimCurve(
+  profile: EyeBlinkProfile,
+  blink: number
+): Float32Array {
+  const { k, t } = getBlinkSegment(blink);
+  const rimA = profile.rimCols[k];
+  const rimB = profile.rimCols[k + 1];
+  const out = new Float32Array(profile.bw);
+  for (let lx = 0; lx < profile.bw; lx++) {
+    out[lx] = rimA[lx] * (1 - t) + rimB[lx] * t;
+  }
+  return out;
+}
+
+function getLidRimY(profile: EyeBlinkProfile, lx: number, blink: number): number {
+  const { k, t } = getBlinkSegment(blink);
+  const idx = clamp(Math.round(lx), 0, profile.bw - 1);
+  return profile.rimCols[k][idx] * (1 - t) + profile.rimCols[k + 1][idx] * t;
+}
+
+/**
+ * Composites bicubic rim-warped 3D Pixar eyelids & feathered outer eyelashes across
+ * all 4 reference stages (0.00 -> 0.42 -> 0.80 -> 1.00) with zero double-lash ghosting,
+ * native 896x1189 skin pore grain, and complete lower-eyelid pillow sealing at Stage 4.
+ */
+function drawUpperEyelidBlinkOverlay(
+  ctx: CanvasRenderingContext2D,
+  profile: EyeBlinkProfile,
+  blink: number
+): void {
+  const b = clamp(blink, 0, 1);
+  if (b <= 0.002) return;
+
+  const { bx, by, bw, bh, xMin, xMax, topY, botY, rimCols, stages, grain } = profile;
+  const { k, t } = getBlinkSegment(b);
+  const rimA = rimCols[k];
+  const rimB = rimCols[k + 1];
+  const texA = stages[k];
+  const texB = stages[k + 1];
+  const texClosed = stages[3];
+  const closeSealT = smoothstep(0.84, 0.95, b);
+
+  const sCtx = profile.scratchCanvas.getContext('2d')!;
+  const imgData = sCtx.createImageData(bw, bh);
+  const data = imgData.data;
+
+  for (let lx = 0; lx < bw; lx++) {
+    const x = bx + lx;
+    if (x < xMin || x > xMax) continue;
+
+    const hFeather = Math.min(
+      clamp((x - xMin) / 7.0, 0, 1),
+      clamp((xMax - x) / 7.0, 0, 1)
+    );
+    if (hFeather <= 0.001) continue;
+
+    const tY = topY[lx];
+    const bY = botY[lx];
+    const rA = rimA[lx];
+    const rB = rimB[lx];
+    const rT = rA * (1 - t) + rB * t;
+    const spanT = Math.max(4, rT - tY);
+    const spanA = Math.max(4, rA - tY);
+    const spanB = Math.max(4, rB - tY);
+
+    for (let ly = 0; ly < bh; ly++) {
+      const y = by + ly;
+      if (y < tY - 2 || y > bY + 6) continue;
+
+      const topFeather = clamp((y - (tY - 2)) / 8.0, 0, 1);
+      const distBelowRim = y - rT;
+      const oIdx = (ly * bw + lx) * 4;
+
+      if (distBelowRim <= 4.0) {
+        // Warped upper eyelid & lash: align both adjacent keyframes strictly to rT(x)
+        const v = (y - tY) / spanT;
+        const srcYA = tY + v * spanA - by;
+        const srcYB = tY + v * spanB - by;
+        const rgbA = samplePatchRGB(texA, bw, bh, lx, srcYA);
+        const rgbB = samplePatchRGB(texB, bw, bh, lx, srcYB);
+
+        const mixT = k === 0 ? smoothstep(0.0, 0.55, t) : t;
+        let r = rgbA[0] * (1 - mixT) + rgbB[0] * mixT;
+        let g = rgbA[1] * (1 - mixT) + rgbB[1] * mixT;
+        let bl = rgbA[2] * (1 - mixT) + rgbB[2] * mixT;
+
+        const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
+        const skinWeight = smoothstep(75, 130, lum);
+        const gr = grain[ly * bw + lx] * skinWeight;
+        r = clamp(r + gr, 0, 255);
+        g = clamp(g + gr, 0, 255);
+        bl = clamp(bl + gr, 0, 255);
+
+        let a = topFeather * hFeather;
+        if (distBelowRim > 0) {
+          // Delicate feathered lash tip zone over eyeball: keep dark espresso lash hairs, zero pale sclera fringe
+          const edgeFade = clamp(1 - distBelowRim / 4.0, 0, 1);
+          const lashHold = clamp((132 - lum) / 68, 0, 1) * edgeFade;
+          const lashR = Math.min(r, 42);
+          const lashG = Math.min(g, 24);
+          const lashB = Math.min(bl, 18);
+
+          if (closeSealT > 0.01) {
+            const pClosed = samplePatchRGB(texClosed, bw, bh, lx, ly);
+            const botFeather = clamp((bY + 5 - y) / 7.0, 0, 1);
+            const sealA = closeSealT * hFeather * botFeather;
+            const totalA = Math.max(lashHold * hFeather, sealA);
+            const lashBlend = clamp(lashHold / Math.max(totalA, 1e-4), 0, 1);
+            r = pClosed[0] * (1 - lashBlend) + lashR * lashBlend;
+            g = pClosed[1] * (1 - lashBlend) + lashG * lashBlend;
+            bl = pClosed[2] * (1 - lashBlend) + lashB * lashBlend;
+            a = totalA;
+          } else {
+            r = lashR;
+            g = lashG;
+            bl = lashB;
+            a = lashHold * hFeather;
+          }
+        }
+
+        if (a <= 0.002) continue;
+        data[oIdx] = clamp(Math.round(r), 0, 255);
+        data[oIdx + 1] = clamp(Math.round(g), 0, 255);
+        data[oIdx + 2] = clamp(Math.round(bl), 0, 255);
+        data[oIdx + 3] = Math.round(clamp(a, 0, 1) * 255);
+      } else if (closeSealT > 0.01) {
+        // Lower closed-eyelid pillow (Stage 4 seal) covering transparent socket cutout completely
+        const botFeather = clamp((bY + 5 - y) / 7.0, 0, 1);
+        const a = closeSealT * hFeather * botFeather;
+        if (a <= 0.002) continue;
+        const pClosed = samplePatchRGB(texClosed, bw, bh, lx, ly);
+        const gr = grain[ly * bw + lx] * 0.85;
+        data[oIdx] = clamp(Math.round(pClosed[0] + gr), 0, 255);
+        data[oIdx + 1] = clamp(Math.round(pClosed[1] + gr), 0, 255);
+        data[oIdx + 2] = clamp(Math.round(pClosed[2] + gr), 0, 255);
+        data[oIdx + 3] = Math.round(clamp(a, 0, 1) * 255);
+      }
+    }
+  }
+
+  sCtx.putImageData(imgData, 0, 0);
+  ctx.drawImage(profile.scratchCanvas, bx, by);
 }
 
 function drawCornealCatchlight(
@@ -761,56 +1474,136 @@ function drawCornealCatchlight(
   ctx.restore();
 }
 
-function drawEyeInterior(
+function applyEyeSocketClip(
   ctx: CanvasRenderingContext2D,
   eye: EyeSpec,
+  blinkProfile: EyeBlinkProfile,
+  blink: number,
+  expand: number
+): boolean {
+  const b = clamp(blink, 0, 1);
+  // At Stage 4 (full blink), completely hide eyeball interior after lower eyelid pillow is 100% opaque
+  if (b >= 0.955) return false;
+
+  traceEyeSocketPath(ctx, eye, expand);
+  ctx.clip();
+
+  // When blinking (Stages 2 & 3), strictly intersect clip with area below the descending upper eyelid rim
+  if (b > 0.01) {
+    const rimYArr = getInterpolatedRimCurve(blinkProfile, b);
+    ctx.beginPath();
+    ctx.moveTo(blinkProfile.bx - 2, blinkProfile.by + blinkProfile.bh + 10);
+    for (let lx = 0; lx < blinkProfile.bw; lx += 2) {
+      ctx.lineTo(blinkProfile.bx + lx, rimYArr[lx] - 0.5);
+    }
+    ctx.lineTo(
+      blinkProfile.bx + blinkProfile.bw + 2,
+      blinkProfile.by + blinkProfile.bh + 10
+    );
+    ctx.closePath();
+    ctx.clip();
+  }
+
+  return true;
+}
+
+/**
+ * Layer 1 (Bottom Eye Layer): Strictly isolated pure white sclera socket.
+ * Sclera alpha already hugs the exact carved eye mask (+2.0..3.1px under-tuck),
+ * so +4.5px clip allowance ensures quadratic curve shrinkage never clips any cutout pixel.
+ */
+function drawScleraSocketLayer(
+  ctx: CanvasRenderingContext2D,
+  eye: EyeSpec,
+  blinkProfile: EyeBlinkProfile,
   scleraCanvas: HTMLCanvasElement,
+  blink: number
+): void {
+  ctx.save();
+  if (applyEyeSocketClip(ctx, eye, blinkProfile, blink, 4.5)) {
+    ctx.drawImage(scleraCanvas, eye.boxX, eye.boxY);
+  }
+  ctx.restore();
+}
+
+/**
+ * Layer 2 (Middle Eye Layer): Strictly isolated circular brown iris + jet-black pupil + catchlights.
+ * Clipped at expand=2.0 to reach cleanly under the carved cutout perimeter (compensating quadratic bezier inward shrink)
+ * so extreme gaze sweeps NEVER leave a 1px white rim gap nor bleed onto eyelids/skin.
+ */
+function drawMovingIrisLayer(
+  ctx: CanvasRenderingContext2D,
+  eye: EyeSpec,
+  blinkProfile: EyeBlinkProfile,
   irisCanvas: HTMLCanvasElement,
   gazeX: number,
   gazeY: number,
-  options: { showSclera: boolean; showIris: boolean; showAO: boolean }
+  blink: number
 ): void {
-  const absGaze = Math.min(1, Math.abs(gazeX));
-  const dx = gazeX >= 0 ? gazeX * eye.maxDxRight : gazeX * eye.maxDxLeft;
-  const dy =
-    (gazeX >= 0 ? gazeX * eye.maxDyRight : Math.abs(gazeX) * eye.maxDyLeft) +
-    gazeY * 2.0;
+  ctx.save();
+  if (!applyEyeSocketClip(ctx, eye, blinkProfile, blink, 2.0)) {
+    ctx.restore();
+    return;
+  }
 
-  const targetScaleX = gazeX >= 0 ? eye.scaleXRight : eye.scaleXLeft;
+  const clampedGazeX = clamp(gazeX, -1, 1);
+  const absGaze = Math.abs(clampedGazeX);
+  const dx =
+    clampedGazeX >= 0 ? clampedGazeX * eye.maxDxRight : clampedGazeX * eye.maxDxLeft;
+  const dy =
+    (clampedGazeX >= 0
+      ? clampedGazeX * eye.maxDyRight
+      : absGaze * eye.maxDyLeft) +
+    clamp(gazeY, -1, 1) * 2.0;
+
+  const targetScaleX = clampedGazeX >= 0 ? eye.scaleXRight : eye.scaleXLeft;
   const scaleX = 1 - (1 - targetScaleX) * absGaze;
 
+  const half = irisCanvas.width / 2;
   ctx.save();
-  traceEyeSocketPath(ctx, eye, 2.4);
+  ctx.translate(eye.cx + dx, eye.cy + dy);
+  ctx.scale(scaleX, 1);
+  ctx.drawImage(irisCanvas, -half, -half);
+  ctx.restore();
+
+  // Clip corneal catchlight strictly inside the moving iris disc so it cannot spill onto the clean sclera
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(
+    eye.cx + dx,
+    eye.cy + dy,
+    Math.max(1, eye.irisRadius * scaleX - 1.5),
+    Math.max(1, eye.irisRadius - 1.5),
+    0,
+    0,
+    Math.PI * 2
+  );
   ctx.clip();
+  const catchX = eye.cx + dx + clamp(eye.catchBaseDx - dx * 0.16, 4.5, 11.5);
+  const catchY = eye.cy + dy + clamp(eye.catchBaseDy - dy * 0.16, -9.5, -5.5);
+  drawCornealCatchlight(ctx, catchX, catchY);
+  ctx.restore();
 
-  // Bottom Layer: Clean sclera white eye socket
-  if (options.showSclera) {
-    ctx.drawImage(scleraCanvas, eye.boxX, eye.boxY);
-  }
+  ctx.restore();
+}
 
-  // Middle Layer: Crisp circular brown iris + black pupil + specular catchlight
-  if (options.showIris) {
-    const half = irisCanvas.width / 2;
-    ctx.save();
-    ctx.translate(eye.cx + dx, eye.cy + dy);
-    ctx.scale(scaleX, 1);
-    ctx.drawImage(irisCanvas, -half, -half);
-    ctx.restore();
-
-    const catchX = eye.cx + eye.catchBaseDx + dx * 0.34;
-    const catchY = eye.cy + eye.catchBaseDy + dy * 0.34;
-    drawCornealCatchlight(ctx, catchX, catchY);
-  }
-
-  // Subtle realistic upper-eyelid shadow over eyeball & iris
-  if (options.showAO) {
-    const aoGrad = ctx.createLinearGradient(0, eye.boxY + 2, 0, eye.boxY + 15);
-    aoGrad.addColorStop(0, 'rgba(26, 12, 8, 0.16)');
+function drawSocketLidAO(
+  ctx: CanvasRenderingContext2D,
+  eye: EyeSpec,
+  blinkProfile: EyeBlinkProfile,
+  blink: number
+): void {
+  const b = clamp(blink, 0, 1);
+  ctx.save();
+  if (applyEyeSocketClip(ctx, eye, blinkProfile, b, 4.0)) {
+    const lidCenterY = getLidRimY(blinkProfile, Math.floor(blinkProfile.bw / 2), b);
+    const aoTop = Math.max(eye.boxY + 2, lidCenterY - 2);
+    const aoGrad = ctx.createLinearGradient(0, aoTop, 0, aoTop + 13);
+    aoGrad.addColorStop(0, `rgba(26, 12, 8, ${0.16 + 0.14 * b})`);
     aoGrad.addColorStop(1, 'rgba(26, 12, 8, 0)');
     ctx.fillStyle = aoGrad;
-    ctx.fillRect(eye.boxX, eye.boxY, eye.boxW, 16);
+    ctx.fillRect(eye.boxX, eye.boxY, eye.boxW, eye.boxH);
   }
-
   ctx.restore();
 }
 
@@ -857,31 +1650,59 @@ export function renderCharacterFrame(
   const showHead = layerView === 'composite' || layerView === 'head';
   const showAO = layerView === 'composite';
 
-  // Bottom & Middle Layers: Sclera white + Moving circular irises/pupils/catchlights
-  if (showSclera || showIris) {
-    drawEyeInterior(
+  // Bottom Layer: Clean Sclera White (strictly isolated clip-path, zero iris pixels)
+  if (showSclera) {
+    drawScleraSocketLayer(
       ctx,
       rig.leftEye,
+      rig.leftBlinkProfile,
       rig.leftScleraCanvas,
-      rig.leftIrisCanvas,
-      state.gazeX,
-      state.gazeY,
-      { showSclera, showIris, showAO }
+      state.blink
     );
-    drawEyeInterior(
+    drawScleraSocketLayer(
       ctx,
       rig.rightEye,
+      rig.rightBlinkProfile,
       rig.rightScleraCanvas,
-      rig.rightIrisCanvas,
-      state.gazeX,
-      state.gazeY,
-      { showSclera, showIris, showAO }
+      state.blink
     );
   }
 
-  // Top Layer: Clean Head Layer with transparent eye socket cutouts & seamless lower hijab feather
+  // Middle Layer: Crisp Moving Brown Irises (strictly clipped to eye.contour at expand=0.0)
+  if (showIris) {
+    drawMovingIrisLayer(
+      ctx,
+      rig.leftEye,
+      rig.leftBlinkProfile,
+      rig.leftIrisCanvas,
+      state.gazeX,
+      state.gazeY,
+      state.blink
+    );
+    drawMovingIrisLayer(
+      ctx,
+      rig.rightEye,
+      rig.rightBlinkProfile,
+      rig.rightIrisCanvas,
+      state.gazeX,
+      state.gazeY,
+      state.blink
+    );
+  }
+
+  // Composite Upper-Eyelid AO over eyeball interior (composite view only)
+  if (showAO) {
+    drawSocketLidAO(ctx, rig.leftEye, rig.leftBlinkProfile, state.blink);
+    drawSocketLidAO(ctx, rig.rightEye, rig.rightBlinkProfile, state.blink);
+  }
+
+  // Top Layer: Clean Head Layer + seamless descending 3D upper eyelids & outer eyelashes
   if (showHead) {
     ctx.drawImage(rig.headCutoutCanvas, 0, 0);
+    if (state.blink > 0.002) {
+      drawUpperEyelidBlinkOverlay(ctx, rig.leftBlinkProfile, state.blink);
+      drawUpperEyelidBlinkOverlay(ctx, rig.rightBlinkProfile, state.blink);
+    }
   }
 
   ctx.restore();
