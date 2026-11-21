@@ -1,20 +1,186 @@
 @import "tailwindcss";
 
+/* Brand palette. navy: headings and main text. steel: icons and details (3:1 at best, so never
+   for text). powder, ice, cloud: soft fills and borders. mist: page. royal: the one vivid accent,
+   4.5:1 on mist, so large text and icons only. muted is navy at 90% on mist (5.5:1) for small
+   secondary text, because steel on mist is only 2.9:1. */
+@theme {
+  --color-navy: #365873;
+  --color-steel: #7897ae;
+  --color-powder: #afc8d9;
+  --color-ice: #dceaf2;
+  --color-cloud: #edf3f6;
+  --color-mist: #f8f7f5;
+  --color-royal: #4169e1;
+  --color-muted: #496880;
+}
+
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-serif: "Fraunces", Georgia, serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Latin text uses Plus Jakarta Sans; Arabic glyphs fall through to Cairo */
+    --font-sans: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif: "Fraunces", "Cairo", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Cairo", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #faf6ec;
-    color: #1c1917;
+    background-color: var(--color-mist);
+    color: var(--color-navy);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Header pill: light navy (the theme navy) fading in from both ends, so the pill softly breaks the
+   pale page. Symmetric on purpose, so it is the same in right-to-left and left-to-right. */
+.header-edge-tint {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-navy) 24%, transparent) 0%,
+    transparent 32%,
+    transparent 68%,
+    color-mix(in srgb, var(--color-navy) 24%, transparent) 100%
+  );
+}
+
+/* Hero backdrop (see HeroBackdrop): halos, twinkling glints, drifting diamonds. */
+.hero-halo {
+  border-radius: 9999px;
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-powder) 80%, transparent),
+      color-mix(in srgb, var(--color-ice) 48%, transparent) 58%,
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 55% 45%,
+      color-mix(in srgb, var(--color-royal) 13%, transparent),
+      transparent 60%
+    );
+  animation: halo-breathe 9s ease-in-out var(--delay, 0s) infinite;
+}
+
+.hero-glint {
+  animation: glint-twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.hero-node {
+  animation: node-drift var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes glint-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(14deg);
+  }
+}
+
+@keyframes node-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+}
+
+/* The name in the greeting: royal blue with a lighter band that sweeps across it, rests, and
+   sweeps again. Plain royal when motion is reduced. */
+.name-shine {
+  color: var(--color-royal);
+  background-image: linear-gradient(
+    105deg,
+    var(--color-royal) 0%,
+    var(--color-royal) 38%,
+    color-mix(in srgb, var(--color-royal) 22%, white) 50%,
+    var(--color-royal) 62%,
+    var(--color-royal) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shine 5.5s ease-in-out 1.6s infinite;
+}
+
+@keyframes name-shine {
+  0% {
+    background-position: 120% 0;
+  }
+  35%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+/* The slogan, word by word: out of a soft blur with a small lift (see AnimatedWords). */
+.word-in {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.45em);
+  animation: word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+}
+
+@keyframes word-in {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-halo,
+  .hero-glint,
+  .hero-node,
+  .name-shine {
+    animation: none;
+  }
+  .hero-glint {
+    opacity: 0.6;
+  }
+  .word-in {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Smooth anchor scrolling for the header links, and room for the fixed header above sections */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 72px;
 }
 
 .font-editorial {
@@ -26,8 +192,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Hero type: Arabic keeps Cairo bold; English switches to the Fraunces serif. Arabic never gets
+   italics or letter-spacing, both break the joined letters. */
+.hero-display:lang(en) {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hero-soft:lang(en) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
 /* Soft edge feather on left, right, and top so the character blends seamlessly into #faf6ec */
 .hero-character-mask {
+  filter: url(#character-bg-fix);
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, black 6%, black 100%);
@@ -36,4 +217,17 @@
     linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, black 6%, black 100%);
   mask-composite: intersect;
+}
+
+/* Below the wide layout the section about what I build follows the character, so its bottom edge
+   fades out too instead of ending in a hard line under the laptop. */
+@media (max-width: 1279px) {
+  .hero-character-mask {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 6%, black 90%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 6%, black 90%, transparent 100%);
+  }
 }
