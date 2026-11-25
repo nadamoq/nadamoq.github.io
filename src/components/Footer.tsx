@@ -29,6 +29,10 @@ export default function Footer() {
     { label: 'Email', href: CONTACT.email && `mailto:${CONTACT.email}`, Icon: Mail },
   ].filter((l) => l.href);
 
+  const words = t.hero.taglineStrong.split(' ');
+  const strongLast = words.pop();
+  const strongStart = words.join(' ');
+
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 
   return (
@@ -45,8 +49,13 @@ export default function Footer() {
       </div>
 
       <div className="-mt-px bg-ink px-5 pt-4 pb-5 text-center sm:px-6">
-        <p className="hero-display mx-auto max-w-[24ch] text-2xl leading-[1.6] text-white sm:text-4xl">
-          {t.hero.taglineSoft} <span className="font-bold text-sand">{t.hero.taglineStrong}</span>
+        {/* Two lines set like steps: the top one to the left, the bottom one to the right (in both
+            languages), with a light sweeping over the last word */}
+        <p className="hero-display mx-auto w-fit max-w-full text-[1.4rem] leading-[1.7] sm:text-4xl sm:leading-[1.6]">
+          <span className="block -translate-x-5 text-white sm:-translate-x-16">{t.hero.taglineSoft}</span>
+          <span className="block translate-x-5 font-bold text-sand sm:translate-x-16">
+            {strongStart} <span className="word-shine inline-block">{strongLast}</span>
+          </span>
         </p>
 
         <nav aria-label={t.navLabel} className="mt-6">

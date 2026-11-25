@@ -592,3 +592,20 @@ section[id] {
     display: none;
   }
 }
+
+/* The footer's last word: the same passing light as the name in the hero, in the footer's colors */
+.word-shine {
+  background-image: linear-gradient(105deg, var(--color-sand) 0%, var(--color-sand) 38%, #ffffff 50%, var(--color-sand) 62%, var(--color-sand) 100%);
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shine 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-shine {
+    animation: none;
+  }
+}
