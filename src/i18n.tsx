@@ -1,3 +1,4 @@
+import type { SkillGroupId } from './lib/skills';
 import {
   createContext,
   useCallback,
@@ -12,7 +13,7 @@ export type Lang = 'ar' | 'en';
 export type Dir = 'rtl' | 'ltr';
 
 /** Ids of the page sections the header can link to. A link appears once its section exists. */
-export const NAV_IDS = ['about', 'projects', 'skills', 'contact'] as const;
+export const NAV_IDS = ['about', 'experience', 'projects', 'skills', 'contact'] as const;
 export type NavId = (typeof NAV_IDS)[number];
 
 /** Copy for the hero section. Drafts: edit the text here, the layout does not depend on it. */
@@ -34,6 +35,180 @@ export interface HeroCopy {
   cursorHint: string;
 }
 
+/** Copy for the process section under the hero: how a project goes from idea to a working system. */
+export interface ProcessCopy {
+  label: string;
+  title: string;
+  intro: string;
+  steps: { title: string; text: string; tag: string }[];
+  closing: string;
+  /** Small prompt shown until the visitor starts scrolling through the pinned steps */
+  scrollHint: string;
+}
+
+/** Which mockup the demo window draws for a project (see Projects.tsx) */
+export type ProjectId = 'rukn' | 'eyas' | 'clinicflow' | 'upclinic' | 'dawak' | 'bite' | 'tasksai' | 'inkode';
+
+/** One project in the projects section */
+export interface ProjectItem {
+  id: ProjectId;
+  title: string;
+  /** Short kind of project, shown above the title */
+  kind: string;
+  text: string;
+  /** What I did on it */
+  role: string;
+  /** Leave empty to hide the year */
+  year: string;
+  /** Tech chips; the first one is shown in the accent color */
+  stack: string[];
+  /** A few short results, shown as checks */
+  highlights: string[];
+}
+
+/** Copy for the projects section */
+export interface ProjectsCopy {
+  label: string;
+  title: string;
+  intro: string;
+  roleLabel: string;
+  yearLabel: string;
+  live: string;
+  code: string;
+  /** Small prompt under the sliding cards, until the visitor scrolls through them */
+  scrollHint: string;
+  /** A project's own page (ProjectPage.tsx). `open` is the button that leads there. */
+  detail: {
+    open: string;
+    back: string;
+    kind: string;
+    overview: string;
+    features: string;
+    shots: string;
+    stack: string;
+    similar: string;
+    more: string;
+    notFound: string;
+  };
+  /** Previous and next: the swipe row's arrows, and the links at the end of a project's page */
+  prev: string;
+  next: string;
+  /** The gallery with every project (ProjectsGallery.tsx) */
+  all: { label: string; title: string; intro: string; viewAll: string; filterLabel: string; filterAll: string };
+  items: ProjectItem[];
+}
+
+/** What kind of entry a timeline item is; picks its badge */
+export type ExperienceType = 'work' | 'training' | 'volunteer' | 'projects' | 'education';
+
+/** One entry of the experience timeline, newest first */
+export interface ExperienceItem {
+  /** Shown as written, e.g. "سبتمبر 2026 – الحاضر" */
+  period: string;
+  /** Still going on: shows a live dot next to the period */
+  current?: boolean;
+  type: ExperienceType;
+  role: string;
+  org: string;
+  text: string;
+  /** Tech chips; the first one is shown in the accent color */
+  stack: string[];
+  /** The main tasks, listed on the experience page */
+  points?: string[];
+  /** Projects built in this role, shown as a small list under the text */
+  projects?: { name: string; text: string }[];
+}
+
+/** Copy for the "About me" page and its short card on the home page */
+export interface AboutCopy {
+  jobTitle: string;
+  summary: string;
+  contact: string;
+  /** The three buttons that jump down the page */
+  jump: { story: string; experience: string; certificates: string };
+  storyTitle: string;
+  /** One string per paragraph */
+  story: string[];
+  factsTitle: string;
+  facts: { label: string; value: string }[];
+  certificatesTitle: string;
+  certificates: { name: string; issuer: string; year: string }[];
+}
+
+/** Copy for the skills section; the tools themselves are in lib/skills.ts */
+export interface SkillsCopy {
+  title: string;
+  groups: Record<SkillGroupId, string>;
+  spokenLabel: string;
+  spoken: string[];
+}
+
+/** Copy for the experience section */
+export interface ExperienceCopy {
+  label: string;
+  title: string;
+  intro: string;
+  types: Record<ExperienceType, string>;
+  /** Label of the live dot on current roles */
+  now: string;
+  /** Button under the home page timeline that opens the experience page */
+  showAll: string;
+  items: ExperienceItem[];
+}
+
+/** Copy for the education section */
+export interface EducationCopy {
+  label: string;
+  title: string;
+  intro: string;
+  school: string;
+  degree: string;
+  period: string;
+  place: string;
+  /** The honors line, e.g. "With Honors · Excellent" */
+  honors: string;
+  gpaLabel: string;
+  /** Kept as text so it shows exactly as written; the bar reads it as a number out of 100 */
+  gpa: string;
+  projectsLabel: string;
+  projects: { name: string; tag: string; text: string }[];
+  /** Link from a project to the projects section */
+  seeProject: string;
+}
+
+/** One testimonial card. Entries marked sample are placeholders: replace them with real words from real people. */
+export interface TestimonialItem {
+  name: string;
+  role: string;
+  text: string;
+  sample?: boolean;
+  /** A blank card, waiting for the next real testimonial */
+  empty?: boolean;
+}
+
+/** Copy for the testimonials section (rotating discs and the arc of cards) */
+export interface TestimonialsCopy {
+  label: string;
+  title: string;
+  prev: string;
+  next: string;
+  /** Small tag on a placeholder card */
+  sample: string;
+  items: TestimonialItem[];
+}
+
+/** Copy for the closing call to action. In the title, *stars* mark the words picked out in color. */
+export interface ContactCopy {
+  status: string;
+  title: string;
+  subtitle: string;
+  primary: string;
+  secondary: string;
+  copyEmail: string;
+  copied: string;
+  chips: string[];
+}
+
 export interface Dictionary {
   /** Page title and meta description */
   docTitle: string;
@@ -49,6 +224,43 @@ export interface Dictionary {
   nav: Record<NavId, string>;
   /** Hero */
   hero: HeroCopy;
+  /** Process section */
+  process: ProcessCopy;
+  /** Projects section */
+  projects: ProjectsCopy;
+  /** The contact page (ContactPage.tsx) */
+  contactPage: {
+    available: string;
+    title: string;
+    intro: string;
+    emailLabel: string;
+    nextTitle: string;
+    steps: { title: string; text: string }[];
+    name: string;
+    namePlaceholder: string;
+    message: string;
+    messagePlaceholder: string;
+    send: string;
+    note: string;
+    /** Starts the email's subject line; the sender's name follows */
+    subject: string;
+  };
+  /** The experience page's heading (ExperiencePage.tsx) */
+  experiencePage: { title: string; intro: string };
+  /** The footer under every page (Footer.tsx) */
+  footer: { toTop: string };
+  /** About me */
+  about: AboutCopy;
+  /** Skills section */
+  skills: SkillsCopy;
+  /** Experience section */
+  experience: ExperienceCopy;
+  /** Education section */
+  education: EducationCopy;
+  /** Testimonials section */
+  testimonials: TestimonialsCopy;
+  /** Closing call to action */
+  contact: ContactCopy;
 }
 
 export const translations: Record<Lang, Dictionary> = {
@@ -57,13 +269,14 @@ export const translations: Record<Lang, Dictionary> = {
     docDescription: 'ندى المقيد، مهندسة برمجيات ومطوّرة ويب.',
     name: 'ندى المقيد',
     role: 'مهندسة برمجيات · مطوّرة ويب',
-    switchTo: 'English',
+    switchTo: 'EN',
     switchLabel: 'التبديل إلى اللغة الإنجليزية',
     navLabel: 'التنقل الرئيسي',
     menuOpen: 'فتح القائمة',
     menuClose: 'إغلاق القائمة',
     nav: {
       about: 'عني',
+      experience: 'خبراتي',
       projects: 'أعمالي',
       skills: 'مهاراتي',
       contact: 'تواصل معي',
@@ -83,7 +296,371 @@ export const translations: Record<Lang, Dictionary> = {
         { title: 'Rukn', meta: 'منصة تأجير عقارات · Laravel API' },
         { title: 'موقعي الشخصي', meta: 'React · TypeScript' },
       ],
-      cursorHint: 'حرّك المؤشر لتلقي التحية',
+      cursorHint: 'حرّك الماوس لتلقي التحية',
+    },
+    process: {
+      label: 'الرحلة',
+      title: 'من الفكرة… لتجربة رقمية *متكاملة*.',
+      intro:
+        'كل مشروع يبدأ بفكرة أو مشكلة. دوري إني أحوّلها لنظام واضح: بيانات منظمة، وAPI موثوق، وواجهة تتواصل معه.',
+      steps: [
+        {
+          title: 'الفكرة',
+          text: 'نفهم المشكلة والاحتياج الحقيقي قبل أي كود.',
+          tag: 'المتطلبات',
+        },
+        {
+          title: 'التخطيط',
+          text: 'نحدد البيانات والعمليات والـ API اللي بتربط كل شي ببعض.',
+          tag: 'قاعدة البيانات · API',
+        },
+        {
+          title: 'التصميم',
+          text: 'نرسم شكل الواجهة وتجربة المستخدم قبل ما نبني، عشان تكون واضحة وسهلة.',
+          tag: 'الواجهة · تجربة المستخدم',
+        },
+        {
+          title: 'التنفيذ والاختبار',
+          text: 'نبني النظام ونختبره أولاً بأول، ونسلّمك نتيجة قوية: شغّالة، ثابتة، وموثّقة.',
+          tag: 'Laravel · الاختبار',
+        },
+      ],
+      closing: 'نتيجة نظيفة… بجودة عالية… ونظام مستقر.',
+      scrollHint: 'كمّلي التمرير',
+    },
+    projects: {
+      label: 'أعمالي',
+      title: 'أفكار صارت أنظمة *شغّالة*.',
+      intro: 'أنظمة وتطبيقات بنيتها من الصفر، تجمع بين منطق برمجي متين وتجربة استخدام مدروسة.',
+      roleLabel: 'دوري',
+      yearLabel: 'السنة',
+      live: 'زيارة',
+      code: 'الكود',
+      scrollHint: 'كمّلي التمرير لتصفّح المشاريع',
+      detail: {
+        open: 'التفاصيل',
+        back: 'كل المشاريع',
+        kind: 'نوع المشروع',
+        overview: 'عن المشروع',
+        features: 'شو بنيت فيه',
+        shots: 'صور من المشروع',
+        stack: 'التقنيات',
+        similar: 'بدك مشروع مشابه؟',
+        more: 'مشاريع تانية',
+        notFound: 'ما لقينا هالمشروع.',
+      },
+      prev: 'المشروع السابق',
+      next: 'المشروع التالي',
+      all: {
+        label: 'كل المشاريع',
+        title: 'كل اللي *بنيته* بمكان واحد.',
+        intro: 'فلترة حسب التقنية، ولكل مشروع دوري فيه وروابطه.',
+        viewAll: 'شوف كل المشاريع',
+        filterLabel: 'فلترة حسب التقنية',
+        filterAll: 'الكل',
+      },
+      items: [
+        {
+          id: 'rukn',
+          title: 'Rukn · ركن',
+          kind: 'منصة تأجير شقق ومحلات',
+          text: 'منصة تربط الملّاك بالمستأجرين: الإعلانات والبحث، وطلبات الإيجار اللي تتحول لعقود وفواتير ودفعات، عبر REST API واحد يخدم الموقع ولوحات التحكم وتطبيق الموبايل.',
+          role: 'تصميم قاعدة البيانات وبناء الـ API',
+          year: '2026',
+          stack: ['Laravel', 'MySQL', 'Passport', 'REST API'],
+          highlights: [
+            'بحث وفلترة حسب المدينة والنوع والسعر',
+            'دورة إيجار كاملة: طلب ← عقد ← فواتير ← دفعات',
+            'API واحد للويب ولوحات التحكم والموبايل',
+          ],
+        },
+        {
+          id: 'eyas',
+          title: 'EYAS Media Group',
+          kind: 'موقع الشركة ونظام إدارتها',
+          text: 'موقع تعريفي لشركة إعلام وتسويق رقمي في غزة، مع لوحة تحكم تدير منها الشركة خدماتها ومحتوى الموقع بلغتين.',
+          role: 'Full-stack',
+          year: '2026',
+          stack: ['Laravel', 'Filament', 'Tailwind', 'Pest'],
+          highlights: ['لوحة إدارة بـ Filament', 'محتوى بالعربي والإنجليزي', 'اختبارات بـ Pest'],
+        },
+        {
+          id: 'clinicflow',
+          title: 'Clinic Flow',
+          kind: 'إدارة التدريب السريري لكليات الأسنان',
+          text: 'منصة تدير عيادات التدريب في كليات طب الأسنان: الطلاب والمرضى والمواعيد وتقييمات المشرفين، بصلاحيات للإدارة والاستقبال والمشرفين والطلاب.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'Blade', 'Excel', 'Scheduler'],
+          highlights: [
+            'يقترح أقرب موعد فاضي بدون تعارض مع المشرف',
+            'تقييم المشرفين لكل موعد',
+            'تقارير Excel وإشعارات بالبريد',
+          ],
+        },
+        {
+          id: 'upclinic',
+          title: 'Up-Clinic',
+          kind: 'مشروع التخرج · عيادات الأسنان الجامعية',
+          text: 'منصة لطلاب طب الأسنان في جامعة فلسطين بدل الورق: تنظيم بيانات المرضى، وحجز المواعيد، ومتابعة تقدّمهم في التدريب السريري.',
+          role: 'فريق من 5 مطورين',
+          year: '2025',
+          stack: ['Firebase', 'Web', 'Figma'],
+          highlights: ['ملفات مرضى رقمية بدل الورقية', 'منع تكرار تسجيل المريض', 'متابعة الحالات والتقدّم'],
+        },
+        {
+          id: 'dawak',
+          title: 'دواك بإيدك',
+          kind: 'MediFind · أدوية قطاع غزة',
+          text: 'ابحث عن دوائك في أقرب صيدلية بقطاع غزة، بالكتابة أو بالصوت، وخلّي الصيدلي يتأكد إنه متوفر على الرف قبل ما تطلع من البيت.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'MySQL', 'REST API'],
+          highlights: ['بحث صوتي باللهجة العربية', 'اقتراح بدائل علمية تلقائياً', 'عرض كبطاقات أو على الخريطة'],
+        },
+        {
+          id: 'bite',
+          title: 'Bite',
+          kind: 'CraveKitchen · منيو مطعم ذكي',
+          text: 'منصة منيو ذكية لعرض الأطباق الشهية وطلب الوجبات بسهولة: واجهة داكنة بصور تفتح النفس، وبحث وتصنيفات للقائمة، وسلة طلبات.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'PHP', 'Blade'],
+          highlights: ['بحث وتصنيفات للقائمة', 'سلة طلبات', 'واجهة بالعربية والإنجليزية'],
+        },
+        {
+          id: 'tasksai',
+          title: 'Tasks with AI',
+          kind: 'إدارة مهام بالذكاء الاصطناعي',
+          text: 'لوحة مهام يساعدك فيها الذكاء الاصطناعي: يقسّم المهمة الكبيرة لخطوات، ويقترح الأولويات.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['AI', 'Laravel', 'Blade'],
+          highlights: ['تقسيم المهام تلقائياً', 'اقتراح الأولويات', 'لوحة بحالات المهام'],
+        },
+        {
+          id: 'inkode',
+          title: 'Inkode',
+          kind: 'منصة تدوين ونشر',
+          text: 'منصة تدوين حديثة تجمع الكتّاب والقرّاء: مساعد كتابة بالذكاء الاصطناعي، وتعليقات متداخلة، ومتابعة الكتّاب مع خلاصة مخصّصة، وتصميم زجاجي أنيق.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel 12', 'Tailwind', 'Pest', 'AI'],
+          highlights: ['مساعد كتابة بالذكاء الاصطناعي', 'متابعة الكتّاب و"الأكثر رواجاً"', 'دخول بـ 2FA و Passkeys'],
+        },
+      ],
+    },
+    contactPage: {
+      available: "متاحة لمشاريع جديدة",
+      title: "خلينا نبني *إشي مميز*.",
+      intro: "احكيلي عن مشروعك أو فكرتك أو الفرصة اللي عندك.",
+      emailLabel: "الإيميل",
+      nextTitle: "شو بصير بعدين؟",
+      steps: [
+        { title: "بتبعتلي رسالة", text: "كم سطر عن الفكرة والوقت المتوقع بيكفوا." },
+        { title: "برجعلك", text: "بأسئلة وأفكار أولية، ومنتفق على وقت للحكي." },
+        { title: "منخطط ومنبدأ", text: "نطاق واضح ومراحل للشغل، وبعدها منبني." },
+      ],
+      name: "الاسم",
+      namePlaceholder: "اسمك",
+      message: "الرسالة",
+      messagePlaceholder: "احكيلي باختصار عن مشروعك وكيف بقدر أساعد…",
+      send: "ابعت الرسالة",
+      note: "الزر بيفتح تطبيق الإيميل عندك والرسالة جاهزة، وبتبعتها من هناك.",
+      subject: "رسالة من الموقع —",
+    },
+    experiencePage: {
+      title: "*خبراتي*.",
+      intro: "بتطوير الويب من سنة 2021، بين التدريب والشغل والإرشاد.",
+    },
+    footer: {
+      toTop: 'لفوق',
+    },
+    about: {
+      jobTitle: "مهندسة برمجيات · مطوّرة Backend بـ Laravel",
+      summary: "خريجة هندسة برمجيات ومطوّرة Backend متخصصة في PHP و Laravel وبناء RESTful APIs. بهتم بالكود النظيف وأنماط التصميم وتحسين قواعد البيانات، وبشتغل على ربط خدمات الذكاء الاصطناعي.",
+      contact: "تواصل معي",
+      jump: { story: "قصتي", experience: "خبراتي", certificates: "شهاداتي" },
+      storyTitle: "قصتي",
+      story: [
+        "مهندسة برمجيات وخريجة جامعة فلسطين لعام 2025، بتقدير امتياز ومعدل 90.59%. أؤمن أن البرمجة أكثر من مجرد كتابة كود؛ هي وسيلة لفهم المشكلات وتحويل الأفكار إلى حلول عملية ذات قيمة حقيقية.",
+        "خلال رحلتي الأكاديمية، اكتسبت أساسًا متينًا في هندسة البرمجيات، وتعمقت في مفاهيم تطوير الأنظمة، وقواعد البيانات، وهندسة الحلول البرمجية. ومع الوقت، اتجه اهتمامي إلى تطوير تطبيقات الويب، وتحديدًا بناء الأنظمة المتكاملة باستخدام PHP وLaravel.",
+        "لم أكتفِ بالجانب الخلفي من التطوير، بل حرصت على فهم الواجهات وتجربة المستخدم، لأتمكن من رؤية المشروع كمنتج متكامل، بدءًا من تصميم قاعدة البيانات وبناء منطق النظام، وصولًا إلى الواجهة التي يتفاعل معها المستخدم.",
+        "من خلال مشاريعي، أسعى إلى بناء حلول برمجية تجمع بين جودة الكود، والتنظيم، والأداء، وسهولة الاستخدام. وأهتم بأن تكون الأنظمة التي أطورها قابلة للصيانة والتوسع، وقادرة على تلبية احتياجات المستخدمين بصورة عملية.",
+        "أواصل اليوم تطوير مهاراتي وخوض تجارب جديدة في عالم البرمجة، مدفوعة بشغفي بالتعلم ورغبتي في بناء منتجات رقمية تترك أثرًا حقيقيًا.",
+      ],
+      factsTitle: "حقائق سريعة",
+      facts: [
+        { label: "المكان", value: "غزة، فلسطين" },
+        { label: "التخصص", value: "Backend بـ PHP و Laravel" },
+        { label: "الدراسة", value: "هندسة البرمجيات · جامعة فلسطين · 2025" },
+        { label: "المعدل", value: "90.59 · مع مرتبة الشرف" },
+        { label: "اللغات", value: "العربية (الأم) · الإنجليزية (متقدم)" },
+        { label: "حالياً", value: "EYAS Media Group · إرشاد في Paper Airplanes" },
+      ],
+      certificatesTitle: "دراستي و*شهاداتي*.",
+      certificates: [
+        { name: "Project Management using Agile", issuer: "Edraak", year: "2025" },
+        { name: "Front-End Web Development", issuer: "Top Tech", year: "07/2021 – 09/2021" },
+        { name: "Data Structures and Algorithms", issuer: "Riyada Center for Training & Development", year: "2022" },
+        { name: "Java Programming", issuer: "Riyada Center for Training & Development", year: "2022" },
+        { name: "AI for Freelancers", issuer: "GoDigital Palestine", year: "" },
+        { name: "English Access Microscholarship", issuer: "AMIDEAST", year: "2016 – 2018" },
+      ],
+    },
+    skills: {
+      title: 'الأدوات اللي *بشتغل فيها*',
+      groups: { backend: 'Backend', ai: 'AI و APIs', frontend: 'الواجهة', data: 'البيانات', tools: 'الأدوات' },
+      spokenLabel: 'اللغات',
+      spoken: ['العربية · اللغة الأم', 'الإنجليزية · متقدم'],
+    },
+    experience: {
+      label: 'تاريخي العملي والأكاديمي',
+      title: 'من أول سطر كود… لقيادة الـ *Backend*.',
+      intro: 'الأدوار اللي اشتغلت فيها، وشو بنيت فيها، والتقنيات اللي استخدمتها، وآخرها دراستي الأكاديمية.',
+      types: {
+        work: 'عمل',
+        training: 'تدريب',
+        volunteer: 'تطوّع',
+        projects: 'مشاريع',
+        education: 'تعليم',
+      },
+      now: 'حالياً',
+      showAll: 'عرض التاريخ الكامل',
+      items: [
+        {
+          period: 'سبتمبر 2026 – ديسمبر 2026',
+          current: true,
+          type: 'volunteer',
+          role: 'مينتور متطوعة · Web Development Mentor',
+          org: 'مبادرة Paper Airplanes · برنامج Women in Tech',
+          text: 'إرشاد ومتابعة تقنية للمتدربات في مساق Web Development 2، ومرافقتهن في بناء مشاريع ويب عملية، وتطبيق الكود النظيف وأفضل الممارسات.',
+          points: [
+            "إرشاد ومتابعة تقنية للمتدربات في مساق Web Development 2",
+            "مراجعة الكود وتقديم ملاحظات تقنية",
+            "إرشادهن في العمل التعاوني بـ Git و GitHub",
+            "المساعدة في القرارات المعمارية واختيار أنماط التصميم",
+          ],
+          stack: ['Mentoring', 'Web Development', 'Clean Code', 'Code Review'],
+        },
+        {
+          period: 'سبتمبر 2026 – الحاضر',
+          current: true,
+          type: 'work',
+          role: 'مطورة Backend رئيسية · Lead Laravel Backend Developer',
+          org: 'إياس ميديا جروب · EYAS Media Group',
+          text: 'قيادة تطوير الـ Backend ولوحات التحكم بـ Laravel وFilamentPHP، وتولّي نحو 90% من القرارات التقنية والمعمارية، وتنظيم سير العمل البرمجي، وتطبيق معايير الأمان ومعالجة البيانات.',
+          points: [
+            "قيادة تطوير الـ Backend ولوحات التحكم بـ Laravel و FilamentPHP",
+            "تولّي نحو 90% من القرارات التقنية والمعمارية",
+            "تنظيم سير العمل البرمجي",
+            "تطبيق معايير الأمان ومعالجة البيانات",
+          ],
+          stack: ['Laravel', 'FilamentPHP', 'Architecture', 'Security'],
+        },
+        {
+          period: 'أبريل 2026 – الحاضر',
+          current: true,
+          type: 'training',
+          role: 'متدربة Backend · مشروع eLancer',
+          org: 'حاضنة تكنولوجيا المعلومات · UCAS-TI',
+          text: 'أكثر من 90 ساعة تدريب مكثف في PHP الحديث وLaravel والعمل الحر: منصة تدوين بلوحة تحكم وصلاحيات عبر Fortify، وREST APIs بإصدارات (v1) ومصادقة Sanctum، وميزات ذكاء اصطناعي (توليد المحتوى والبحث الدلالي)، وإشعارات فورية بـ Pusher وQueues، وأساسيات النشر.',
+          points: [
+            "REST APIs بإصدارات (v1) ومصادقة Sanctum",
+            "منصة تدوين بلوحة تحكم وصلاحيات عبر Fortify",
+            "ميزات ذكاء اصطناعي: توليد المحتوى والبحث الدلالي",
+            "إشعارات فورية بـ Pusher و Queues",
+          ],
+          stack: ['Laravel', 'Sanctum', 'Fortify', 'Pusher', 'Queues', 'Docker', 'Nginx', 'GitHub Actions'],
+        },
+        {
+          period: '2025',
+          type: 'training',
+          role: 'متدربة تقنية · قسم الحاسوب',
+          org: 'مستشفى الرنتيسي',
+          text: 'خبرة عملية في بيئة تقنية مؤسسية: دعم الأنظمة، ومتابعة قواعد البيانات والبنية البرمجية الداخلية، والمساهمة في العمليات التقنية اليومية.',
+          points: [
+            "دعم الأنظمة",
+            "متابعة قواعد البيانات والبنية البرمجية الداخلية",
+            "المساهمة في العمليات التقنية اليومية",
+          ],
+          stack: ['IT Support', 'Databases', 'Systems'],
+        },
+        {
+          period: 'يوليو 2023 – أكتوبر 2023',
+          type: 'training',
+          role: 'متدربة Backend Development',
+          org: 'شركة الرياض',
+          text: 'تطوير مهارات بناء تطبيقات الويب من جانب الخادم، وتعزيز الأسس في قواعد البيانات والمنطق البرمجي وربط الواجهات.',
+          points: [
+            "بناء نماذج لأنظمة بصلاحيات متعددة وخدمة تذاكر ولوحات إدارة",
+            "جلب البيانات بـ AJAX بدون تحديث الصفحة",
+            "تعزيز أسس قواعد البيانات والمنطق البرمجي",
+          ],
+          stack: ['Backend', 'Databases', 'APIs'],
+        },
+        {
+          period: '2021',
+          type: 'training',
+          role: 'تدريب Frontend Development',
+          org: 'شركة توب تيك · Top Tech',
+          text: 'أساسيات تصميم وتطوير واجهات تفاعلية ومتجاوبة بتقنيات الويب الأساسية، وفهم الربط بين الواجهات الأمامية والخلفية.',
+          points: [
+            "تصميم وتطوير واجهات تفاعلية ومتجاوبة",
+            "فهم الربط بين الواجهة الأمامية والخلفية",
+          ],
+          stack: ['HTML', 'CSS', 'JavaScript', 'Responsive'],
+        },
+      ],
+    },
+    education: {
+      label: 'تعليمي',
+      title: 'الأساس الأكاديمي.',
+      intro: 'خلفيتي الأكاديمية وشهاداتي.',
+      school: 'جامعة فلسطين',
+      degree: 'بكالوريوس في هندسة البرمجيات',
+      period: '2020 – 2025',
+      place: 'غزة، فلسطين 🇵🇸',
+      honors: 'مع مرتبة الشرف · امتياز',
+      gpaLabel: 'المعدل التراكمي',
+      gpa: '90.59',
+      projectsLabel: 'مشاريع',
+      projects: [
+        {
+          name: 'Up-Clinic',
+          tag: 'مشروع التخرج · 2025',
+          text: 'منصة لطلاب طب الأسنان في عيادات الجامعة بدل الورق: ملفات المرضى، وحجز المواعيد، ومتابعة التقدّم في التدريب السريري.',
+        },
+      ],
+      seeProject: 'شوف المشروع',
+    },
+    testimonials: {
+      label: 'آراء',
+      title: 'كلام طيب من *زملاء وعملاء*.',
+      prev: 'السابق',
+      next: 'التالي',
+      sample: 'نموذج',
+      items: [
+        {
+          name: 'Ahmed Hasan',
+          role: 'Backend Software Engineer · من نفس الفريق',
+          text: 'Nada is one of the strongest backend developers I’ve worked with. I trust her technical judgment, and I’ve seen the care she puts into getting even the smallest details right. If I needed someone to take ownership of a complex backend project, Nada would be my first choice.',
+        },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+      ],
+    },
+    contact: {
+      status: 'متاحة لمشاريع جديدة',
+      title: 'عندك فكرة؟ *خلينا نبنيها سوا.*',
+      subtitle: 'احكيلي شو بدك تبني، وبرجعلك بأفكار وخطة مبدئية وخطوات الجاية.',
+      primary: 'ابدأ مشروعك',
+      secondary: 'شوف أعمالي',
+      copyEmail: 'نسخ الإيميل',
+      copied: 'تم النسخ',
+      chips: ['تواصل مباشر وسريع', 'عن بُعد', 'نقاش أولي بدون التزام'],
     },
   },
   en: {
@@ -91,13 +668,14 @@ export const translations: Record<Lang, Dictionary> = {
     docDescription: 'Nada Almoqayad, software engineer and web developer.',
     name: 'Nada Almoqayad',
     role: 'Software Engineer · Web Developer',
-    switchTo: 'عربي',
+    switchTo: 'AR',
     switchLabel: 'Switch to Arabic',
     navLabel: 'Main navigation',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     nav: {
       about: 'About',
+      experience: 'Experience',
       projects: 'Projects',
       skills: 'Skills',
       contact: 'Contact',
@@ -118,6 +696,370 @@ export const translations: Record<Lang, Dictionary> = {
         { title: 'My portfolio', meta: 'React · TypeScript' },
       ],
       cursorHint: 'Move your cursor to say hi',
+    },
+    process: {
+      label: 'The process',
+      title: 'From idea… to a complete *digital experience*.',
+      intro:
+        'Every project starts with an idea or a problem. My job is turning it into a clear system: organized data, a reliable API, and an interface that talks to it.',
+      steps: [
+        {
+          title: 'The idea',
+          text: 'We start from the real need, before any code.',
+          tag: 'Requirements',
+        },
+        {
+          title: 'The plan',
+          text: 'We define the data, the logic, and the API that connects everything.',
+          tag: 'Database · API',
+        },
+        {
+          title: 'The design',
+          text: 'We shape the interface and the user experience before building, so it is clear and easy to use.',
+          tag: 'Interface · UX',
+        },
+        {
+          title: 'Build & testing',
+          text: 'I build and test as I go, then hand over a strong result: working, stable, and documented.',
+          tag: 'Laravel · Testing',
+        },
+      ],
+      closing: 'A clean result… built to a high standard… and stable.',
+      scrollHint: 'Keep scrolling',
+    },
+    projects: {
+      label: 'Projects',
+      title: 'Ideas that became *working systems*.',
+      intro: 'Systems and apps I built from scratch, pairing solid programming logic with a thoughtful user experience.',
+      roleLabel: 'Role',
+      yearLabel: 'Year',
+      live: 'Visit',
+      code: 'Code',
+      scrollHint: 'Keep scrolling to browse the projects',
+      detail: {
+        open: 'Details',
+        back: 'All projects',
+        kind: 'Type',
+        overview: 'Overview',
+        features: 'What I built',
+        shots: 'Screenshots',
+        stack: 'Tech stack',
+        similar: 'Want something similar?',
+        more: 'More projects',
+        notFound: 'That project was not found.',
+      },
+      prev: 'Previous project',
+      next: 'Next project',
+      all: {
+        label: 'All projects',
+        title: 'Everything I’ve *built*, in one place.',
+        intro: 'Filter by technology. Each project shows my role and its links.',
+        viewAll: 'See all projects',
+        filterLabel: 'Filter by technology',
+        filterAll: 'All',
+      },
+      items: [
+        {
+          id: 'rukn',
+          title: 'Rukn',
+          kind: 'Apartment and shop rentals',
+          text: 'A platform that connects landlords and tenants: listings and search, then rental requests that become leases, invoices and payments, through one REST API that serves the site, the dashboards and the mobile app.',
+          role: 'Database design and API',
+          year: '2026',
+          stack: ['Laravel', 'MySQL', 'Passport', 'REST API'],
+          highlights: [
+            'Search by city, type and price',
+            'Full rental cycle: request → lease → invoices → payments',
+            'One API for web, dashboards and mobile',
+          ],
+        },
+        {
+          id: 'eyas',
+          title: 'EYAS Media Group',
+          kind: 'Company website and management system',
+          text: 'The website of a media and digital marketing agency in Gaza, with an admin panel the company uses to manage its services and site content in two languages.',
+          role: 'Full-stack',
+          year: '2026',
+          stack: ['Laravel', 'Filament', 'Tailwind', 'Pest'],
+          highlights: ['Admin panel built with Filament', 'Arabic and English content', 'Tested with Pest'],
+        },
+        {
+          id: 'clinicflow',
+          title: 'Clinic Flow',
+          kind: 'Clinical training for dental faculties',
+          text: 'A platform that runs the training clinics of dental faculties: students, patients, appointments and supervisor evaluations, with roles for admins, receptionists, supervisors and students.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'Blade', 'Excel', 'Scheduler'],
+          highlights: [
+            'Suggests the earliest free slot with no supervisor clash',
+            'Supervisor evaluation for every appointment',
+            'Excel reports and email notifications',
+          ],
+        },
+        {
+          id: 'upclinic',
+          title: 'Up-Clinic',
+          kind: 'Graduation project · university dental clinics',
+          text: 'A platform that replaces paper for dental students at the University of Palestine: patient records, appointments, and tracking their clinical training progress.',
+          role: 'Team of 5 developers',
+          year: '2025',
+          stack: ['Firebase', 'Web', 'Figma'],
+          highlights: ['Digital patient records instead of paper', 'No duplicate patient registrations', 'Case and progress tracking'],
+        },
+        {
+          id: 'dawak',
+          title: 'Dawak Bi-Idak',
+          kind: 'MediFind · medicines in Gaza',
+          text: 'Find your medicine at the nearest pharmacy in the Gaza Strip, by typing or by voice, and have the pharmacist confirm it is on the shelf before you head out.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'MySQL', 'REST API'],
+          highlights: ['Voice search in Arabic dialect', 'Automatic scientific alternatives', 'Card and map views'],
+        },
+        {
+          id: 'bite',
+          title: 'Bite',
+          kind: 'CraveKitchen · smart restaurant menu',
+          text: 'A smart menu platform that shows mouthwatering dishes and lets you order your favorite meals easily: a dark interface with appetizing photos, menu search and categories, and an order cart.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel', 'PHP', 'Blade'],
+          highlights: ['Menu search and categories', 'Order cart', 'Arabic and English interface'],
+        },
+        {
+          id: 'tasksai',
+          title: 'Tasks with AI',
+          kind: 'AI-assisted task management',
+          text: 'A task board where AI helps: it breaks a big task into steps and suggests priorities.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['AI', 'Laravel', 'Blade'],
+          highlights: ['Automatic task breakdown', 'Priority suggestions', 'Board with task statuses'],
+        },
+        {
+          id: 'inkode',
+          title: 'Inkode',
+          kind: 'Blogging and publishing platform',
+          text: 'A modern blogging platform that connects writers and readers: an AI writing assistant, nested comments, following authors with a personal feed, and a sleek glassmorphic design.',
+          role: 'Full-stack',
+          year: '',
+          stack: ['Laravel 12', 'Tailwind', 'Pest', 'AI'],
+          highlights: ['AI writing assistant', 'Follow authors and see what is trending', 'Sign-in with 2FA and passkeys'],
+        },
+      ],
+    },
+    contactPage: {
+      available: "Available for new projects",
+      title: "Let's build *something great*.",
+      intro: "Tell me about your project, idea or opportunity.",
+      emailLabel: "Email",
+      nextTitle: "What happens next",
+      steps: [
+        { title: "You send a message", text: "A few lines about the idea and the timeline are plenty." },
+        { title: "I get back to you", text: "With questions and first ideas, and we pick a time to talk." },
+        { title: "We plan and start", text: "A clear scope and milestones, then we build." },
+      ],
+      name: "Name",
+      namePlaceholder: "Your name",
+      message: "Message",
+      messagePlaceholder: "Briefly describe your project and how I can help…",
+      send: "Send message",
+      note: "The button opens your email app with the message ready; you send it from there.",
+      subject: "Message from your site —",
+    },
+    experiencePage: {
+      title: "My *experience*.",
+      intro: "In web development since 2021, through training, work and mentoring.",
+    },
+    footer: {
+      toTop: 'Back to top',
+    },
+    about: {
+      jobTitle: "Software Engineer · Laravel Back-End Developer",
+      summary: "Software engineering graduate and back-end developer specializing in PHP, Laravel and RESTful APIs. I care about clean code, design patterns and well-tuned databases, and I integrate AI services.",
+      contact: "Get in touch",
+      jump: { story: "My story", experience: "Experience", certificates: "Certificates" },
+      storyTitle: "My story",
+      story: [
+        "I am a software engineer and a 2025 graduate of the University of Palestine, with an Excellent grade and a GPA of 90.59%. I believe programming is more than writing code; it is a way to understand problems and turn ideas into practical solutions of real value.",
+        "During my studies I built a solid foundation in software engineering and went deeper into system development, databases and the architecture of software solutions. Over time my interest turned to web applications, and specifically to building complete systems with PHP and Laravel.",
+        "I did not stop at the back end. I made a point of understanding interfaces and user experience, so I can see a project as one complete product: from designing the database and building the system logic to the interface the user works with.",
+        "Through my projects I aim to build software that brings together code quality, organization, performance and ease of use. I care that the systems I develop can be maintained and grown, and that they meet people’s needs in a practical way.",
+        "Today I keep developing my skills and taking on new experiences in programming, driven by my love of learning and my wish to build digital products that leave a real mark.",
+      ],
+      factsTitle: "Quick facts",
+      facts: [
+        { label: "Location", value: "Gaza, Palestine" },
+        { label: "Focus", value: "Back-end with PHP and Laravel" },
+        { label: "Degree", value: "Software Engineering · University of Palestine · 2025" },
+        { label: "GPA", value: "90.59 · with honors" },
+        { label: "Languages", value: "Arabic (native) · English (advanced)" },
+        { label: "Now", value: "EYAS Media Group · mentoring at Paper Airplanes" },
+      ],
+      certificatesTitle: "Studies and *certificates*.",
+      certificates: [
+        { name: "Project Management using Agile", issuer: "Edraak", year: "2025" },
+        { name: "Front-End Web Development", issuer: "Top Tech", year: "07/2021 – 09/2021" },
+        { name: "Data Structures and Algorithms", issuer: "Riyada Center for Training & Development", year: "2022" },
+        { name: "Java Programming", issuer: "Riyada Center for Training & Development", year: "2022" },
+        { name: "AI for Freelancers", issuer: "GoDigital Palestine", year: "" },
+        { name: "English Access Microscholarship", issuer: "AMIDEAST", year: "2016 – 2018" },
+      ],
+    },
+    skills: {
+      title: 'Tools I *work with*',
+      groups: { backend: 'Backend', ai: 'AI & APIs', frontend: 'Frontend', data: 'Data', tools: 'Tools' },
+      spokenLabel: 'Languages',
+      spoken: ['Arabic · Native', 'English · Advanced'],
+    },
+    experience: {
+      label: 'Experience & education',
+      title: 'From my first line of code… to leading the *backend*.',
+      intro: 'The roles I have had, what I built in them, the tools I used, and finally my academic foundation.',
+      types: {
+        work: 'Work',
+        training: 'Training',
+        volunteer: 'Volunteer',
+        projects: 'Projects',
+        education: 'Education',
+      },
+      now: 'Now',
+      showAll: 'View full history',
+      items: [
+        {
+          period: 'Sep 2026 – Dec 2026',
+          current: true,
+          type: 'volunteer',
+          role: 'Volunteer Web Development Mentor',
+          org: 'Paper Airplanes · Women in Tech program',
+          text: 'Mentoring and technical follow-up for trainees in the Web Development 2 course, guiding them through practical web projects with clean code and best practices.',
+          points: [
+            "Mentoring and technical follow-up for trainees in the Web Development 2 course",
+            "Code reviews with constructive technical feedback",
+            "Guiding collaborative work with Git and GitHub",
+            "Helping with architecture decisions and design pattern choices",
+          ],
+          stack: ['Mentoring', 'Web Development', 'Clean Code', 'Code Review'],
+        },
+        {
+          period: 'Sep 2026 – Present',
+          current: true,
+          type: 'work',
+          role: 'Lead Laravel Backend Developer',
+          org: 'EYAS Media Group',
+          text: 'Leading backend and admin panel development with Laravel and FilamentPHP, owning about 90% of the technical and architectural decisions, organizing the development workflow, and applying security and data-handling standards.',
+          points: [
+            "Leading back-end and admin panel development with Laravel and FilamentPHP",
+            "Owning about 90% of technical and architecture decisions",
+            "Organizing the development workflow",
+            "Applying security and data handling standards",
+          ],
+          stack: ['Laravel', 'FilamentPHP', 'Architecture', 'Security'],
+        },
+        {
+          period: 'Apr 2026 – Present',
+          current: true,
+          type: 'training',
+          role: 'Backend Developer Trainee · eLancer project',
+          org: 'IT Incubator · UCAS-TI',
+          text: 'Over 90 hours of intensive training in modern PHP, Laravel and freelancing: a blogging platform with an admin panel and permissions via Fortify, versioned REST APIs (v1) with Sanctum auth, AI features (content generation and semantic search), real-time notifications with Pusher and queues, and deployment basics.',
+          points: [
+            "Versioned REST APIs (v1) with Sanctum authentication",
+            "A blogging platform with an admin panel and Fortify permissions",
+            "AI features: content generation and semantic search",
+            "Real-time notifications with Pusher and queues",
+          ],
+          stack: ['Laravel', 'Sanctum', 'Fortify', 'Pusher', 'Queues', 'Docker', 'Nginx', 'GitHub Actions'],
+        },
+        {
+          period: '2025',
+          type: 'training',
+          role: 'IT Trainee · Computer Department',
+          org: 'Al-Rantisi Hospital',
+          text: 'Hands-on experience in an institutional IT environment: supporting systems, following up on databases and internal software, and helping with daily technical operations.',
+          points: [
+            "Systems support",
+            "Following up on databases and internal software infrastructure",
+            "Contributing to daily technical operations",
+          ],
+          stack: ['IT Support', 'Databases', 'Systems'],
+        },
+        {
+          period: 'Jul 2023 – Oct 2023',
+          type: 'training',
+          role: 'Backend Development Trainee',
+          org: 'Al-Riyadh Company',
+          text: 'Building server-side web applications, and strengthening the basics of databases, application logic, and connecting interfaces.',
+          points: [
+            "Module prototypes: multi-role authentication, ticket handling and admin panels",
+            "Loading data with AJAX without page refreshes",
+            "Strengthening database and application logic fundamentals",
+          ],
+          stack: ['Backend', 'Databases', 'APIs'],
+        },
+        {
+          period: '2021',
+          type: 'training',
+          role: 'Frontend Development Training',
+          org: 'Top Tech',
+          text: 'The practical basics of designing and building interactive, responsive interfaces with core web technologies, and how the front end connects to the back end.',
+          points: [
+            "Designing and building interactive, responsive interfaces",
+            "Learning how the front end connects to the back end",
+          ],
+          stack: ['HTML', 'CSS', 'JavaScript', 'Responsive'],
+        },
+      ],
+    },
+    education: {
+      label: 'Education',
+      title: 'The academic foundation.',
+      intro: 'My academic background and certifications.',
+      school: 'University of Palestine',
+      degree: 'B.Sc. in Software Engineering',
+      period: '2020 – 2025',
+      place: 'Gaza, Palestine 🇵🇸',
+      honors: 'With Honors · Excellent',
+      gpaLabel: 'GPA',
+      gpa: '90.59',
+      projectsLabel: 'Projects',
+      projects: [
+        {
+          name: 'Up-Clinic',
+          tag: 'Graduation project · 2025',
+          text: 'A platform that replaces paper for dental students in the university clinics: patient records, appointments, and clinical training progress.',
+        },
+      ],
+      seeProject: 'See the project',
+    },
+    testimonials: {
+      label: 'Testimonials',
+      title: 'Kind words from *teammates and clients*.',
+      prev: 'Previous',
+      next: 'Next',
+      sample: 'Sample',
+      items: [
+        {
+          name: 'Ahmed Hasan',
+          role: 'Backend Software Engineer · Same team',
+          text: 'Nada is one of the strongest backend developers I’ve worked with. I trust her technical judgment, and I’ve seen the care she puts into getting even the smallest details right. If I needed someone to take ownership of a complex backend project, Nada would be my first choice.',
+        },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+        { name: '', role: '', text: '', empty: true },
+      ],
+    },
+    contact: {
+      status: 'Available for new projects',
+      title: "Got an idea? *Let's build it together.*",
+      subtitle: 'Tell me what you want to build, and I will come back with ideas, a rough plan and next steps.',
+      primary: 'Start a project',
+      secondary: 'See my work',
+      copyEmail: 'Copy email',
+      copied: 'Copied',
+      chips: ['Quick, direct contact', 'Remote', 'No-commitment first chat'],
     },
   },
 };
@@ -142,7 +1084,8 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+/** `pageTitle` names the tab on pages other than home; it must be the same function on every render */
+export function LanguageProvider({ children, pageTitle }: { children: ReactNode; pageTitle?: (t: Dictionary) => string }) {
   const [lang, setLang] = useState<Lang>(readStoredLang);
   const dir: Dir = lang === 'ar' ? 'rtl' : 'ltr';
   const t = translations[lang];
@@ -152,7 +1095,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.lang = lang;
     root.dir = dir;
-    document.title = t.docTitle;
+    document.title = pageTitle ? pageTitle(t) : t.docTitle;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', t.docDescription);
@@ -161,7 +1104,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // Storage can be unavailable (private mode); the language still works for this visit.
     }
-  }, [lang, dir, t]);
+  }, [lang, dir, t, pageTitle]);
 
   const toggle = useCallback(() => setLang((l) => (l === 'ar' ? 'en' : 'ar')), []);
 

@@ -1,19 +1,29 @@
 import { useEffect, useState } from 'react';
-import { useLanguage } from '../i18n';
-import { useAvailableSections } from '../lib/useAvailableSections';
+import { useLanguage, type NavId } from '../i18n';
+import { ABOUT_PAGE, CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib/paths';
 import Logo from './Logo';
 
+/** The same links on every page, each to a page of its own */
+const LINKS: NavId[] = ['about', 'experience', 'projects', 'contact'];
+
 /**
- * Floating pill header: logo mark, name and role on the start side, section links in the middle,
- * language switch on the end side. Section links appear only for sections that exist on the page,
- * so there are no dead links now, and links show up on their own as sections are added (give a
- * section the matching id: about, projects, skills, contact).
+ * Floating pill header: logo mark, name and role on the start side, page links in the middle,
+ * language switch on the end side.
  */
-export default function Header() {
+export default function Header({ page = 'home' }: { page?: 'home' | 'projects' | 'about' | 'experience' | 'contact' }) {
   const { lang, t, toggle } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const available = useAvailableSections();
+  const onHome = page === 'home';
+  const available = LINKS;
+  const hrefOf = (id: NavId) => {
+    if (id === 'about') return ABOUT_PAGE;
+    if (id === 'experience') return EXPERIENCE_PAGE;
+    if (id === 'projects') return PROJECTS_PAGE;
+    if (id === 'contact') return CONTACT_PAGE;
+    return `#${id}`;
+  };
+  const currentOf = (id: NavId) => (id === page ? ('page' as const) : undefined);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,8 +52,8 @@ export default function Header() {
       <div
         className={`relative rounded-[28px] border backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-200 ${
           solid
-            ? 'border-powder/60 bg-mist/90 shadow-[0_10px_32px_rgba(54,88,115,0.12)]'
-            : 'border-powder/50 bg-white/55 shadow-[0_6px_24px_rgba(54,88,115,0.07)]'
+            ? 'border-powder/60 bg-mist/90 shadow-[0_10px_32px_rgba(213,168,141,0.29)]'
+            : 'border-powder/50 bg-white/55 shadow-[0_6px_24px_rgba(213,168,141,0.17)]'
         }`}
       >
         {/* Light navy tint that fades in from both ends of the pill */}
@@ -53,7 +63,7 @@ export default function Header() {
         />
         <div className="relative flex h-14 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
           <a
-            href="#"
+            href={onHome ? '#' : '/'}
             onClick={() => setMenuOpen(false)}
             className="flex min-w-0 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
           >
@@ -76,8 +86,9 @@ export default function Header() {
               {available.map((id) => (
                 <a
                   key={id}
-                  href={`#${id}`}
-                  className="rounded-md transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                  href={hrefOf(id)}
+                  aria-current={currentOf(id)}
+                  className="rounded-md transition-colors aria-[current=page]:font-bold aria-[current=page]:text-navy hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                 >
                   {t.nav[id]}
                 </a>
@@ -131,7 +142,8 @@ export default function Header() {
               {available.map((id) => (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
+                    href={hrefOf(id)}
+                    aria-current={currentOf(id)}
                     onClick={() => setMenuOpen(false)}
                     className="block rounded-md py-3 text-base font-medium text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >

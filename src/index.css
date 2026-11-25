@@ -5,7 +5,7 @@
    4.5:1 on mist, so large text and icons only. muted is navy at 90% on mist (5.5:1) for small
    secondary text, because steel on mist is only 2.9:1. */
 @theme {
-  --color-navy: #365873;
+  --color-navy: #15236b;
   --color-steel: #7897ae;
   --color-powder: #afc8d9;
   --color-ice: #dceaf2;
@@ -13,6 +13,28 @@
   --color-mist: #f8f7f5;
   --color-royal: #4169e1;
   --color-muted: #496880;
+  /* sand: a soft warm accent next to the blues. Only for glows, tints, dots and small details,
+     never for text (about 2:1 on mist). */
+  --color-sand: #d5a88d;
+  /* Section backgrounds, so the page is not one flat sheet: cream is a warm off-white made from
+     sand (projects), ink a deep royal navy (saturated, no gray) for the one dark band (experience). On ink, text is white or
+     ice, and royal-light (#9fb8ff) replaces royal for small accents. */
+  /* hijab: the headscarf color of the character (the same as sand). It shows up in soft glows, the shadows
+     below, marker stripes on a few title words and small shapes; the cream is left as it was.
+     mist is left alone: the character image is matched to it. */
+  --color-hijab: #d5a88d;
+  --color-cream: #faf3ee;
+  /* Warm shadows (use as shadow-warm-sm / shadow-warm / shadow-warm-lg) */
+  --shadow-warm-sm: 0 4px 14px -4px rgba(213, 168, 141, 0.4), 0 1px 3px rgba(213, 168, 141, 0.2);
+  --shadow-warm: 0 12px 30px -8px rgba(213, 168, 141, 0.45), 0 2px 8px rgba(213, 168, 141, 0.2);
+  --shadow-warm-lg: 0 24px 56px -12px rgba(213, 168, 141, 0.5), 0 4px 14px rgba(213, 168, 141, 0.22);
+  --color-ink: #15236b;
+  --color-royal-light: #9fb8ff;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-sand) 35%, transparent);
+  color: var(--color-navy);
 }
 
 @layer base {
@@ -26,10 +48,214 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-mist);
+    /* The color of the closing section, so nothing white shows past the end of any page */
+    background-color: var(--color-cream);
     color: var(--color-navy);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Light bulb cursor (public/cursors). Hotspot sits in the middle of the bulb. Clickable things get
+   the lit bulb, and text fields keep the text cursor so typing stays easy. */
+* {
+  cursor: url("/cursors/bulb.svg") 16 12, auto;
+}
+
+a,
+button,
+summary,
+select,
+label[for],
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: url("/cursors/bulb-on.svg") 16 12, pointer;
+}
+
+input:not([type]),
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="password"],
+textarea {
+  cursor: text;
+}
+
+a:disabled,
+button:disabled,
+[aria-disabled="true"] {
+  cursor: url("/cursors/bulb.svg") 16 12, not-allowed;
+}
+
+/* Animated bulb (components/BulbCursor). While it runs, the native cursor is hidden on fine pointers,
+   except in text fields where the I-beam stays. */
+html.bulb-active,
+html.bulb-active * {
+  cursor: none !important;
+}
+
+html.bulb-active :is(input:not([type]), input[type="text"], input[type="email"], input[type="search"], input[type="url"], input[type="tel"], input[type="password"], textarea) {
+  cursor: text !important;
+}
+
+.bulb-cursor {
+  --glass: #fde68a;
+  --line: #365873;
+  --cap: #7897ae;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.bulb-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.bulb-cursor[data-text="true"] {
+  opacity: 0;
+}
+
+.bulb-cursor__body {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -12px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Over links and buttons the bulb lights up and tilts a little */
+.bulb-cursor[data-hot="true"] .bulb-cursor__body {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.bulb-cursor[data-hot="true"] {
+  --glass: #fffbe6;
+  --line: #4169e1;
+  --cap: #4169e1;
+}
+
+/* Press: the bulb squeezes, then a ring pulses out from the tip */
+.bulb-cursor[data-press="true"] .bulb-cursor__body {
+  transform: scale(0.86);
+}
+
+.bulb-cursor__halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(253 230 138 / 0.7), rgb(253 230 138 / 0));
+  opacity: 0.45;
+  animation: bulb-halo 2.6s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.bulb-cursor[data-hot="true"] .bulb-cursor__halo {
+  opacity: 1;
+}
+
+.bulb-cursor__svg {
+  position: relative;
+  display: block;
+  overflow: visible;
+  animation: bulb-bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgb(253 230 138 / 0.6));
+}
+
+.bulb-cursor[data-hot="true"] .bulb-cursor__svg {
+  filter: drop-shadow(0 0 6px rgb(65 105 225 / 0.45));
+}
+
+.bulb-cursor__glass {
+  fill: var(--glass);
+  stroke: var(--line);
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.bulb-cursor__filament {
+  stroke: var(--line);
+  transition: stroke 0.3s ease;
+}
+
+.bulb-cursor__cap {
+  fill: var(--cap);
+  transition: fill 0.3s ease;
+}
+
+.bulb-cursor__base {
+  fill: var(--line);
+  transition: fill 0.3s ease;
+}
+
+.bulb-cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -12px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-royal);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.bulb-cursor[data-press="true"] .bulb-cursor__ring {
+  animation: bulb-ring 0.5s ease-out;
+}
+
+@keyframes bulb-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+@keyframes bulb-halo {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+@keyframes bulb-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-cursor__svg,
+  .bulb-cursor__halo,
+  .bulb-cursor[data-press="true"] .bulb-cursor__ring {
+    animation: none;
   }
 }
 
@@ -229,5 +455,140 @@ section[id] {
     mask-image:
       linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
       linear-gradient(to bottom, transparent 0%, black 6%, black 90%, transparent 100%);
+  }
+}
+
+/* The warm halo (see HeroBackdrop): sand instead of the royal core, so the hero has one soft warm
+   side. Comes after .hero-halo so its background wins. */
+.hero-halo--warm {
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-powder) 70%, transparent),
+      color-mix(in srgb, var(--color-ice) 45%, transparent) 58%,
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 45% 50%,
+      color-mix(in srgb, var(--color-hijab) 34%, transparent),
+      transparent 62%
+    );
+}
+
+/* Projects player (see ProjectsPlayer): a tall screenshot scrolls from top to bottom and back on its
+   own, like someone browsing the page. It stops while the pointer is over it. */
+@keyframes player-scroll {
+  from {
+    object-position: 50% 0%;
+  }
+  to {
+    object-position: 50% 100%;
+  }
+}
+
+.player-shot {
+  animation: player-scroll 14s ease-in-out 1s infinite alternate;
+}
+
+.player-shot:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-shot {
+    animation: none;
+  }
+}
+
+/* Testimonials discs (see Testimonials): two big CD-like discs turn slowly, one each way. */
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disc-spin {
+  animation: disc-spin 90s linear infinite;
+}
+
+.disc-spin--back {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc-spin {
+    animation: none;
+  }
+}
+
+/* Sparkles (see Sparkles): the hero's glints and diamonds, softer and slower, for the other sections. */
+.sparkle-glint {
+  animation: sparkle-soft var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.sparkle-node {
+  animation: sparkle-drift var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes sparkle-soft {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05) rotate(12deg);
+  }
+}
+
+@keyframes sparkle-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-glint,
+  .sparkle-node {
+    animation: none;
+  }
+  .sparkle-glint {
+    opacity: 0.4;
+  }
+  .sparkle-node {
+    opacity: 0.5;
+  }
+}
+
+/* The wheels hold still while a testimonial is enlarged (see Contact) */
+[data-zoomed] .disc-spin {
+  animation-play-state: paused;
+}
+
+/* Skills background (see SkillsBackdrop): a short light runs along each winding line */
+.skill-flow {
+  stroke-dasharray: 80 920;
+  animation: skill-flow var(--dur, 9s) linear infinite;
+}
+
+@keyframes skill-flow {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-flow {
+    display: none;
   }
 }

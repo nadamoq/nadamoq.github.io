@@ -28,6 +28,19 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      // Four pages: home, every project, one project's details, about me, experience, and contact
+      rolldownOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          projects: path.resolve(__dirname, 'projects/index.html'),
+          about: path.resolve(__dirname, 'about/index.html'),
+          experience: path.resolve(__dirname, 'experience/index.html'),
+          contact: path.resolve(__dirname, 'contact/index.html'),
+          project: path.resolve(__dirname, 'project/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

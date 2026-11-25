@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Logo from './components/Logo';
+import Process from './components/Process';
+import ProjectsPlayer from './components/ProjectsPlayer';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import { useScrollToHash } from './lib/useScrollToHash';
+import ExperienceTimeline from './components/ExperienceTimeline';
 import {
   AnimationFrameState,
   computePeriodicBlink,
@@ -56,6 +64,8 @@ export default function App() {
 
   const [rigReady, setRigReady] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  useScrollToHash();
 
   const drawState = useCallback((state: AnimationFrameState) => {
     const canvas = canvasRef.current;
@@ -242,15 +252,31 @@ export default function App() {
             {loadError}
           </div>
         ) : (
-          <canvas
-            ref={canvasRef}
-            width={NATIVE_WIDTH}
-            height={NATIVE_HEIGHT}
-            aria-label="Animated character following cursor"
-            className="relative w-full h-full block hero-character-mask"
-          />
+          <>
+            <canvas
+              ref={canvasRef}
+              width={NATIVE_WIDTH}
+              height={NATIVE_HEIGHT}
+              aria-label="Animated character following cursor"
+              className="relative w-full h-full block hero-character-mask"
+            />
+            {/* Logo on the laptop lid. Percentages are of the character image (896 x 1189): the lid
+                spans x 75..840 and starts at y 755, so its middle is about 51% / 81.5%. */}
+            {rigReady && (
+              <Logo
+                variant="mark"
+                className="pointer-events-none absolute left-[51%] top-[81.5%] w-[13%] -translate-x-1/2 -translate-y-1/2 opacity-90"
+              />
+            )}
+          </>
         )}
       </Hero>
+      <Process />
+      <ProjectsPlayer />
+      <Skills />
+      <ExperienceTimeline />
+      <Contact />
+      <Footer />
     </>
   );
 }

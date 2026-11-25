@@ -1,10 +1,11 @@
 import type { ReactNode, RefObject } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MousePointer2, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { useAvailableSections } from '../lib/useAvailableSections';
 import AnimatedWords from './AnimatedWords';
 import HeroBackdrop from './HeroBackdrop';
+import { CONTACT_PAGE } from '../lib/paths';
 
 interface HeroProps {
   /** The pointer is tracked against this element, so the character follows it across the whole hero */
@@ -59,15 +60,8 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
       <div className="relative mx-auto flex w-full max-w-[1232px] flex-col px-5 pb-12 sm:px-6 xl:block xl:pb-0">
         {/* Start side: badge, greeting, the slogan under it, buttons */}
         <div className="relative z-10 flex flex-col items-start xl:absolute xl:start-6 xl:top-[40%] xl:w-[420px] xl:-translate-y-1/2">
-          <Reveal>
-            <span className="font-mono-tabular inline-flex items-center gap-2 rounded-full border border-powder bg-ice px-3.5 py-1.5 text-[11px] font-medium text-navy sm:text-xs ltr:uppercase ltr:tracking-[0.06em] sm:ltr:tracking-[0.12em]">
-              <Sparkles className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
-              {hero.badge}
-            </span>
-          </Reveal>
-
           <Reveal delay={0.08}>
-            <h1 className="hero-display mt-6 text-[2.75rem] leading-[1.15] font-bold text-navy sm:text-6xl">
+            <h1 className="hero-display text-[2.75rem] leading-[1.15] font-bold text-navy sm:text-6xl">
               {hero.greeting}{' '}
               {/* The name: royal blue with a light sweep that passes over it now and then, and two
                   small glints that twinkle beside it. The whole word is one piece (never split into
@@ -87,7 +81,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="hero-glint absolute -bottom-[0.05em] -start-[0.3em] h-[0.26em] w-[0.26em] text-steel"
+                  className="hero-glint absolute -bottom-[0.05em] -start-[0.3em] h-[0.26em] w-[0.26em] text-sand"
                   style={{ ['--dur' as string]: '3.9s', ['--delay' as string]: '2.9s' }}
                 >
                   <path d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" />
@@ -118,7 +112,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
               {available.includes('projects') && (
                 <a
                   href="#projects"
-                  className="group inline-flex items-center gap-3 rounded-full bg-navy py-2 ps-6 pe-2 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(54,88,115,0.22)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                  className="group inline-flex items-center gap-3 rounded-full bg-navy py-2 ps-6 pe-2 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(213,168,141,0.5)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                 >
                   {hero.ctaPrimary}
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-white/25">
@@ -128,7 +122,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
               )}
               {available.includes('contact') && (
                 <a
-                  href="#contact"
+                  href={CONTACT_PAGE}
                   className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-muted transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                 >
                   {hero.ctaSecondary}
@@ -156,7 +150,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
               {hero.now.map((item) => (
                 <li
                   key={item.title}
-                  className="flex items-center gap-3 rounded-2xl border border-powder/60 bg-white/80 px-4 py-3 backdrop-blur-sm"
+                  className="flex items-center gap-3 rounded-2xl border border-powder/60 bg-white/80 px-4 py-3 shadow-warm-sm backdrop-blur-sm"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-navy">{item.title}</p>
@@ -166,10 +160,6 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
                 </li>
               ))}
             </ul>
-            <p className="font-mono-tabular mt-5 hidden items-center gap-2 text-[11px] text-muted [@media(hover:hover)]:flex xl:justify-end ltr:uppercase ltr:tracking-[0.12em]">
-              <MousePointer2 className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
-              {hero.cursorHint}
-            </p>
           </aside>
         </Reveal>
 
