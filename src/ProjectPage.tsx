@@ -57,6 +57,11 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
   const previous = items[(index - 1 + items.length) % items.length];
   const next = items[(index + 1) % items.length];
 
+  const overviewParagraphs = extra?.overview?.[lang];
+  const architectureItems = extra?.architecture?.[lang];
+  const stackGroups = extra?.stackGroups?.[lang];
+  const valueParagraphs = extra?.value?.[lang];
+
   const facts = [
     { label: copy.yearLabel, value: p.year },
     { label: copy.roleLabel, value: p.role },
@@ -74,6 +79,11 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
     <article>
       <header className="mt-6 text-center">
         <h1 className="hero-display text-3xl leading-tight font-bold text-navy sm:text-5xl">{p.title}</h1>
+        {extra?.tagline && (
+          <p dir="ltr" className="font-editorial mt-2 text-base italic text-royal sm:text-lg">
+            {extra.tagline}
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           {links.live && (
             <a href={links.live} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-royal">
@@ -131,9 +141,19 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
 
       <motion.section {...reveal} className={`mt-5 p-5 sm:p-7 ${card}`}>
         <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.overview}</h2>
-        <p className="mt-3 text-base leading-loose text-muted">{p.text}</p>
+        {overviewParagraphs && overviewParagraphs.length > 0 ? (
+          <div className="mt-3 space-y-3">
+            {overviewParagraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-loose text-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 text-base leading-loose text-muted">{p.text}</p>
+        )}
         {p.highlights.length > 0 && (
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-5 grid gap-2 border-t border-powder/50 pt-4 sm:grid-cols-2">
             {p.highlights.map((h) => (
               <li key={h} className="flex items-start gap-2 text-sm text-navy">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-royal" strokeWidth={3} aria-hidden="true" />
@@ -148,14 +168,24 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         <motion.section {...reveal} className="mt-8">
           <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.features}</h2>
           <ol className="mt-4 grid gap-3 sm:grid-cols-2">
-            {features.map((f, i) => (
-              <li key={f} className={`flex gap-3 p-4 ${card}`}>
-                <span dir="ltr" className="font-mono-tabular text-lg font-bold text-royal">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-sm leading-relaxed text-navy">{f}</span>
-              </li>
-            ))}
+            {features.map((f, i) => {
+              const isRich = typeof f !== 'string';
+              return (
+                <li key={isRich ? f.title : f} className={`flex items-start gap-3 p-4 sm:p-5 ${card}`}>
+                  <span dir="ltr" className="font-mono-tabular shrink-0 text-lg leading-snug font-bold text-royal">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {isRich ? (
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold leading-snug text-navy sm:text-base">{f.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.text}</p>
+                    </div>
+                  ) : (
+                    <span className="text-sm leading-relaxed text-navy">{f}</span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </motion.section>
       )}
@@ -173,16 +203,72 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         </motion.section>
       )}
 
+      {architectureItems && architectureItems.length > 0 && (
+        <motion.section {...reveal} className="mt-8">
+          <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.architecture}</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {architectureItems.map((item) => (
+              <li key={item.title} className={`p-4 sm:p-5 ${card}`}>
+                <h3 className="text-sm font-bold leading-snug text-navy sm:text-base">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+      )}
+
       <motion.section {...reveal} className="mt-8">
         <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.stack}</h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {p.stack.map((s) => (
-            <li key={s} dir="ltr" className="font-mono-tabular rounded-full border border-powder bg-white px-4 py-2 text-[13px] font-medium text-navy">
-              {s}
-            </li>
-          ))}
-        </ul>
+        {stackGroups && stackGroups.length > 0 ? (
+          <div
+            className={`mt-4 grid gap-3 ${
+              stackGroups.length <= 2
+                ? 'sm:grid-cols-2'
+                : stackGroups.length === 3
+                  ? 'sm:grid-cols-3'
+                  : stackGroups.length === 6
+                    ? 'sm:grid-cols-2 lg:grid-cols-3'
+                    : 'sm:grid-cols-2 lg:grid-cols-4'
+            }`}
+          >
+            {stackGroups.map((group) => (
+              <div key={group.category} className={`p-4 ${card}`}>
+                <h3 dir="ltr" className="font-mono-tabular text-xs font-bold tracking-wide text-royal uppercase rtl:text-right">
+                  {group.category}
+                </h3>
+                <ul className="mt-3 space-y-1.5">
+                  {group.items.map((item) => (
+                    <li key={item} dir="ltr" className="font-mono-tabular text-sm font-medium text-navy rtl:text-right">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {p.stack.map((s) => (
+              <li key={s} dir="ltr" className="font-mono-tabular rounded-full border border-powder bg-white px-4 py-2 text-[13px] font-medium text-navy">
+                {s}
+              </li>
+            ))}
+          </ul>
+        )}
       </motion.section>
+
+      {valueParagraphs && valueParagraphs.length > 0 && (
+        <motion.section {...reveal} className={`mt-8 p-5 sm:p-7 ${card}`}>
+          <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.value}</h2>
+          <div className="mt-3 space-y-3">
+            {valueParagraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-loose text-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </motion.section>
+      )}
 
       <nav aria-label={copy.detail.more} className="mt-10 grid gap-3 sm:grid-cols-2">
         {[

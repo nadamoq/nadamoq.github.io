@@ -10,8 +10,8 @@ import Sparkles from './Sparkles';
 const SETTLE = [0.22, 1, 0.36, 1] as const;
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** A project's technologies with version numbers dropped, so "Laravel 12" counts as "Laravel" */
-const techOf = (p: ProjectItem) => p.stack.map((s) => s.replace(/\s+\d+$/, ''));
+/** A project's technologies with version numbers dropped, so "Laravel 12", "PHP 8.3+", and "Tailwind CSS v4" normalize cleanly */
+const techOf = (p: ProjectItem) => p.stack.map((s) => s.replace(/\s+(?:CSS\s+)?v?[\d.]+\+?$/i, ''));
 
 /**
  * Every project at once, as a grid of small browser windows. The chips above filter by technology;
