@@ -6,13 +6,13 @@ import type { ProjectId } from '../i18n';
 /** File name on the window tab at the top of each project card (same idea as the process window) */
 export const TABS: Record<ProjectId, string> = {
   rukn: 'rukn/api.php',
-  eyas: 'eyas/admin.php',
-  clinicflow: 'appointments.sql',
-  upclinic: 'up-clinic.json',
-  dawak: 'dawak.tsx',
+  eyas: 'eyas/home',
+  clinicflow: 'clinicflow/home',
+  upclinic: 'upclinic/reception',
+  dawak: 'my-medicine/home',
   bite: 'bite/menu.blade.php',
-  tasksai: 'tasks.ai',
-  inkode: 'posts/new.md',
+  tasksai: 'smarttask/ai-studio',
+  inkode: 'inkode/feed.blade.php',
 };
 
 /* ------------------------------------------------------------------ mockups, one per project */
@@ -261,7 +261,7 @@ function DawakArt() {
   );
 }
 
-/** Tasks with AI: three columns of cards, and the AI splitting a task into steps */
+/** SmartTask: three columns of cards, and the AI splitting a task into steps */
 function TasksAiArt() {
   const cols = [
     { name: 'todo', cards: 2 },
@@ -359,14 +359,29 @@ export const ARTS: Record<ProjectId, () => ReactNode> = {
  * public/projects) replaces the drawn mockup with a real screenshot.
  */
 export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; image?: string }>> = {
+  eyas: {
+    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-12-18-21_45_35_f51f26a3.png',
+  },
   dawak: {
-    live: 'https://idea-team4.great-site.net/Find-Mid/index_patient.html',
-    image: '/projects/dawak.jpg',
+    live: 'https://idea-team4.great-site.net/My-medicine/',
+    image: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-2026-12-18-22_18_31_fecbf4c7.png',
   },
   bite: { code: 'https://github.com/nadamoq/Bite', image: '/projects/bite.webp' },
-  clinicflow: { code: 'https://github.com/nadamoq/ClinicFlow' },
-  tasksai: { code: 'https://github.com/nadamoq/Smart_Task_withAi' },
-  inkode: { code: 'https://github.com/nadamoq/Inkode' },
+  clinicflow: {
+    code: 'https://github.com/nadamoq/ClinicFlow',
+    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-07-16-23_07_07_e15e4bdf.png',
+  },
+  upclinic: {
+    image: '/assets/aistudio/Screenshot_2025-07-01_184640_8ac7cf8c.png',
+  },
+  tasksai: {
+    code: 'https://github.com/nadamoq/Smart_Task_withAi',
+    image: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-08-00_20_31_2898323c.png',
+  },
+  inkode: {
+    code: 'https://github.com/nadamoq/Inkode',
+    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.png',
+  },
 };
 
 /** Size the mockups are drawn at; ArtFrame scales them to the card width */

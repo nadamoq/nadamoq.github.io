@@ -10,6 +10,26 @@ export interface ProjectStackGroup {
   items: string[];
 }
 
+export interface ProjectBrandIdentity {
+  logo: string;
+  /** Hides a tiny bottom-right generation sparkle on solid-black logo tiles without cropping the mark */
+  hideCornerMark?: boolean;
+  title: Record<Lang, string>;
+  formula?: { token: string; meaning: Record<Lang, string> }[];
+  text: Record<Lang, string>;
+}
+
+export interface ProjectShotItem {
+  src: string;
+  title: Record<Lang, string>;
+  caption?: Record<Lang, string>;
+  tab?: string;
+  layout?: 'wide' | 'tall' | 'poster';
+  aspect?: 'ultra' | 'landscape';
+  featured?: boolean;
+  scroll?: boolean;
+}
+
 /**
  * Extra content for a project's own page, on top of what the project cards already have in
  * i18n.tsx. Everything here is optional: a project with no entry still gets a full page from its
@@ -17,19 +37,21 @@ export interface ProjectStackGroup {
  *
  *   tagline      short English/bilingual subtitle under the page heading
  *   overview     multi-paragraph project overview, in both languages
+ *   brand        optional logo mark and naming origin showcase
  *   features     key features (either plain one-liners or { title, text } items), in both languages
  *   stackGroups  categorized technology stack (e.g. Backend, Frontend, Security, Testing)
  *   value        multi-paragraph section explaining the value the project delivers
- *   shots        more screenshots, files in public/projects (e.g. '/projects/inkode-editor.webp')
+ *   shots        curated screenshots/posters shown on the project's own page
  *   architecture engineering and architectural highlights
  */
 export interface ProjectDetail {
   tagline?: string;
   overview?: Record<Lang, string[]>;
+  brand?: ProjectBrandIdentity;
   features?: Record<Lang, (string | ProjectFeatureItem)[]>;
   stackGroups?: Record<Lang, ProjectStackGroup[]>;
   value?: Record<Lang, string[]>;
-  shots?: string[];
+  shots?: (string | ProjectShotItem)[];
   architecture?: Record<Lang, ProjectFeatureItem[]>;
 }
 
@@ -289,6 +311,36 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         { category: 'Testing', items: ['Pest'] },
       ],
     },
+    shots: [
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-offers-2026-12-18-21_46_07_24a009fd.png',
+        layout: 'tall',
+        scroll: true,
+        tab: 'eyas/offers',
+        title: {
+          ar: 'صفحة العروض الحصرية والباقات',
+          en: 'Exclusive Offers & Packages',
+        },
+        caption: {
+          ar: 'عرض باقات التسويق والإنتاج الإعلامي وتطوير المواقع مع تفاصيل كل عرض وخطوات الطلب.',
+          en: 'Structured showcase of marketing, media production, and web packages with details and a 3-step request flow.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-official-agencies-2026-12-18-21_45_21_46c671b3.png',
+        layout: 'tall',
+        scroll: true,
+        tab: 'eyas/official-agencies',
+        title: {
+          ar: 'الوكالات الرسمية والشراكات — VIP EYAS',
+          en: 'Official Agencies & Partnerships',
+        },
+        caption: {
+          ar: 'استعراض وكالات المجموعة، شركاء النجاح والاعتمادات الرسمية، أرقام الأثر، ومجالات التعاون.',
+          en: 'Overview of specialized group agencies, official strategic partners, impact metrics, and collaboration sectors.',
+        },
+      },
+    ],
     value: {
       ar: [
         'تحتاج الشركات الإعلامية إلى منصة موحدة لا تكتفي بالتعريف بخدماتها، بل تمنحها حضورًا رقميًا مستمرًا وقابلًا للتحديث، وتتيح للجمهور الوصول إلى محتواها الإعلامي ومتابعة البث المباشر بسهولة.',
@@ -318,7 +370,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
       ar: [
         {
           title: 'مساعد كتابة بالذكاء الاصطناعي',
-          text: 'دمج أدوات الذكاء الاصطناعي لمساندة الكُتّاب في إنشاء المحتوى وتطويره، وتحويل عملية الكتابة إلى تجربة أكثر إنتاجية.',
+          text: 'توليد محتوى المقال مباشرة من العنوان عبر بث فوري من الخادم بتقنية SSE، مع محرر نصوص متكامل، رفع صورة الغلاف، جدولة النشر، الوسوم، ومعاينة تحسين محركات البحث.',
         },
         {
           title: 'إدارة متكاملة للمحتوى',
@@ -344,7 +396,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
       en: [
         {
           title: 'AI Writing Assistant',
-          text: 'Integrated AI writing tools that assist authors in drafting and refining articles, making the writing process faster and more productive.',
+          text: 'Stream full article drafts from a title in real time over SSE, paired with a rich editor, cover uploads, publish scheduling, tags, and live SEO preview.',
         },
         {
           title: 'Content Management',
@@ -382,6 +434,86 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         { category: 'Testing', items: ['Pest 3', 'PHPUnit 11'] },
       ],
     },
+    brand: {
+      logo: '/assets/aistudio/Gemini_Generated_Image_8eit5o8eit5o8eit_25ea0d14.png',
+      hideCornerMark: true,
+      title: {
+        ar: 'قصة الاسم والشعار',
+        en: 'Name & Logo Identity',
+      },
+      formula: [
+        {
+          token: 'Ink',
+          meaning: { ar: 'الحبر والكتابة', en: 'Ink & writing' },
+        },
+        {
+          token: 'ode',
+          meaning: { ar: 'إشارة رمزية للذكاء الاصطناعي (Claude)', en: 'Symbolic nod to AI (Claude)' },
+        },
+        {
+          token: 'Inkode',
+          meaning: { ar: 'منصة نشر ذكية', en: 'Smart publishing' },
+        },
+      ],
+      text: {
+        ar: 'يجمع اسم Inkode بين كلمة Ink (الحبر بالإنجليزية) التي ترمز إلى الكتابة وصناعة المحتوى، ونهاية مستوحاة من اسم Claude كرمزية للذكاء الاصطناعي للإشارة إلى ميزة الكتابة بالذكاء الاصطناعي داخل المنصة. أما الشعار فيدمج بين سنّ قلم الحبر وزاوية الكود البرمجي بأسلوب عصري يعبّر عن التقاء الإبداع الكتابي بالتقنية.',
+        en: 'The name Inkode pairs Ink—representing writing and storytelling—with a suffix inspired by Claude as a symbolic nod to AI, highlighting the platform’s AI-powered writing feature. The logo fuses a fountain-pen nib with an angled code chevron to capture the meeting of creative writing and engineering.',
+      },
+    },
+    shots: [
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-16_215645_5af54063.png',
+        title: { ar: 'توليد المقال بالذكاء الاصطناعي عبر SSE', en: 'AI Article Generator (SSE Streaming)' },
+        caption: {
+          ar: 'بمجرد كتابة العنوان يبثّ الخادم محتوى المقال مباشرة إلى المحرر عبر استجابة SSE، إلى جانب الوسوم، صورة الغلاف، جدولة النشر، ومعاينة ظهور المقال في البحث.',
+          en: 'Entering a title streams the generated article straight into the editor via Server-Sent Events (SSE), alongside tags, cover image upload, scheduling, and SEO preview.',
+        },
+        tab: 'inkode/posts/create',
+        layout: 'wide',
+        aspect: 'landscape',
+        featured: true,
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-21_171911_a84b9c4b.png',
+        title: { ar: 'صفحة قراءة المقال', en: 'Article Reading View' },
+        caption: {
+          ar: 'تصميم نظيف للقراءة مع شريط تفاعل جانبي (إعجاب، تعليقات، حفظ، مشاركة) وبطاقة الكاتب ووقت القراءة.',
+          en: 'Distraction-free article layout with a sticky reaction rail, read time, author follow card, and related stories.',
+        },
+        tab: 'inkode/posts/ajax-guide',
+        layout: 'wide',
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-21_171716_3663722d.png',
+        title: { ar: 'صفحة الاستكشاف بالوضع الفاتح', en: 'Explore Feed (Light Mode)' },
+        caption: {
+          ar: 'استعراض المقالات والوسوم الشائعة مع قائمة الأكثر قراءة ضمن واجهة نهارية هادئة.',
+          en: 'Clean light-mode discovery layout featuring trending articles ranking and popular topic tags.',
+        },
+        tab: 'inkode/explore',
+        layout: 'wide',
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-u-test-2026-07-16-22_02_35_759528a4.png',
+        title: { ar: 'الملف الشخصي للكاتب', en: 'Author Profile & Published Work' },
+        caption: {
+          ar: 'إحصائيات المتابعين والمشاهدات والمقالات المنشورة مع شبكة استعراض أعمال الكاتب.',
+          en: 'Writer showcase combining follower, view, and post stats with a responsive grid of published articles.',
+        },
+        tab: 'inkode/u/nada',
+        layout: 'tall',
+        scroll: true,
+      },
+      {
+        src: '/assets/aistudio/Gemini_Generated_Image_ws655mws655mws65_8b4ed378.png',
+        title: { ar: 'مقارنة الوضعين الفاتح والداكن', en: 'Light & Dark Experience' },
+        caption: {
+          ar: 'نظرة بصرية شاملة تجمع بين تجربة القراءة النهارية والوضع الداكن وأدوات الذكاء الاصطناعي.',
+          en: 'Visual overview contrasting Inkode’s light and dark themes alongside its AI-assisted writing identity.',
+        },
+        layout: 'poster',
+      },
+    ],
     value: {
       ar: [
         'أهمية Inkode أنها لا تتعامل مع التدوين باعتباره مجرد نشر مقالات، بل تقدم منظومة متكاملة تربط بين الكاتب والقارئ.',
@@ -485,6 +617,63 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         { category: 'Localization', items: ['Spatie Translatable', 'Filament Language Switch'] },
       ],
     },
+    shots: [
+      {
+        src: '/assets/aistudio/Screenshot_2026-09-11_163924_c1ca2dc4.png',
+        layout: 'wide',
+        tab: 'bite/menu/customize',
+        title: {
+          ar: 'تخصيص الوجبة والإضافات',
+          en: 'Meal Customization & Add-ons',
+        },
+        caption: {
+          ar: 'نافذة اختيار الإضافات المتاحة مع تحديث السعر الإجمالي والكمية ديناميكيًا قبل الإضافة إلى السلة.',
+          en: 'Interactive customization modal letting customers pick add-ons and quantities with real-time total calculation.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-09-11_163939_55e9f551.png',
+        layout: 'wide',
+        tab: 'bite/cart',
+        title: {
+          ar: 'سلة الطلب وإتمام الشراء',
+          en: 'Cart Drawer & Checkout',
+        },
+        caption: {
+          ar: 'إدارة عناصر السلة والكميات، تطبيق كود الخصم، وعرض المجموع الفرعي والتوصيل والإجمالي النهائي.',
+          en: 'Slide-over cart with quantity controls, promo code support, subtotal, delivery fee, and final total.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-admin-orders-2026-09-11-16_40_44_443ee191.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        tab: 'bite/admin/orders',
+        title: {
+          ar: 'إدارة الطلبات — لوحة التحكم',
+          en: 'Orders Management (Filament)',
+        },
+        caption: {
+          ar: 'متابعة جميع الطلبات (توصيل، سفري، داخل المطعم) مع رقم الطاولة، الإجمالي، وحالة كل طلب.',
+          en: 'Unified order table tracking delivery, takeaway, and dine-in orders with table numbers, totals, and statuses.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-admin-menu-items-11-edit-2026-09-11-16_40_04_f3269c3c.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'bite/admin/menu-items/edit',
+        title: {
+          ar: 'تعديل الوجبات وربط الإضافات',
+          en: 'Edit Menu Item & Add-on Groups',
+        },
+        caption: {
+          ar: 'إدارة تفاصيل الوجبة باللغتين العربية والإنجليزية، الصورة التوضيحية، السعر، التصنيف، وأنواع الإضافات المرتبطة.',
+          en: 'Bilingual dish editor supporting AR/EN tabs, cover image, availability toggle, pricing, categories, and add-on groups.',
+        },
+      },
+    ],
     value: {
       ar: [
         'تكمن قوة Bite في توحيد تجربة الطلب داخل المطعم وخارجه ضمن منظومة واحدة، بدلًا من التعامل مع كل قناة باعتبارها عملية منفصلة.',
@@ -568,6 +757,114 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         { category: 'Backend', items: ['Node.js'] },
       ],
     },
+    shots: [
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184503_60fd1d96.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        featured: true,
+        scroll: true,
+        tab: 'upclinic/student/reports',
+        title: {
+          ar: 'إدارة التقارير — لوحة تحكم الطالب',
+          en: 'Reports Management (Student)',
+        },
+        caption: {
+          ar: 'متابعة الحالات السريرية المسندة للطالب مع الدرجة، بيانات المريض، وإرفاق التقرير والصور مباشرة.',
+          en: 'Students review assigned patient cases alongside scores, clinical notes, and upload reports with attached images.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184550_08c85975.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/doctor/participants',
+        title: {
+          ar: 'جميع المشاركين — لوحة الطبيب',
+          en: 'All Participants (Doctor)',
+        },
+        caption: {
+          ar: 'جدول يربط الطالب بالمريض والحالة المرضية مع البحث والتنقل بين الصفحات وفتح التقارير مباشرة.',
+          en: 'Doctor overview linking students, patients, and case types with search, pagination, and quick report access.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184605_63645c2b.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/doctor/case-report',
+        title: {
+          ar: 'تقرير الحالة والتقييم',
+          en: 'Case Report & Evaluation',
+        },
+        caption: {
+          ar: 'نافذة استعراض تقرير الطالب وتقييمه وإضافة الملاحظات أو تنزيل التقرير مع بيانات المريض الكاملة.',
+          en: 'Review submitted student reports with patient context, add supervisor feedback or scores, and download the report.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184645_b69455ad.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/reception/step-1',
+        title: {
+          ar: 'إضافة حالة جديدة — البيانات الشخصية',
+          en: 'Add Case — Step 1: Personal Info',
+        },
+        caption: {
+          ar: 'الخطوة الأولى من نموذج تسجيل الحالات متعدد الخطوات لإدخال رقم الحالة وبيانات المريض والتواصل.',
+          en: 'First step of the multi-step reception intake wizard capturing case number, demographics, and contact details.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184657_-_Copy_4908f188.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/reception/step-2',
+        title: {
+          ar: 'إضافة حالة جديدة — الحالة التشخيصية',
+          en: 'Add Case — Step 2: Diagnosis & Photo',
+        },
+        caption: {
+          ar: 'اختيار نوع العلاج أو الحالة التشخيصية وإرفاق صورة الحالة قبل اعتماد إضافتها للنظام.',
+          en: 'Selecting clinical diagnosis categories and uploading case images before submitting the patient record.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184806_7e82f366.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/admin/grades',
+        title: {
+          ar: 'معدل الطالب — لوحة الإدارة',
+          en: 'Student Grades (Admin)',
+        },
+        caption: {
+          ar: 'نافذة استعراض معدلات الطالب ونتائجه عبر المساقات السريرية المسجلة.',
+          en: 'Modal displaying a student’s grades and performance across enrolled clinical courses.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2025-07-01_184818_-_Copy_5df93f07.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'upclinic/admin/profile',
+        title: {
+          ar: 'الملف الشخصي — لوحة الإدارة',
+          en: 'Admin Profile Page',
+        },
+        caption: {
+          ar: 'عرض وتعديل البيانات الشخصية والعنوان والصورة الشخصية للمسؤول ضمن لوحة تحكم الآدمن.',
+          en: 'Administrator profile management screen for updating personal details, avatar, and address information.',
+        },
+      },
+    ],
     value: {
       ar: [
         'تكمن أهمية UP Clinic في أنه يعالج جانبين مترابطين داخل البيئة الجامعية: إدارة الخدمات السريرية، ومتابعة التطور الأكاديمي والعملي للطلاب.',
@@ -725,6 +1022,74 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         { category: 'Frontend', items: ['JavaScript', 'Bootstrap', 'AJAX'] },
       ],
     },
+    shots: [
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-16_225107_b052354c.png',
+        layout: 'wide',
+        featured: true,
+        tab: 'clinicflow/evaluations',
+        title: {
+          ar: 'التقييمات السريرية للطلبة',
+          en: 'Clinical Evaluations Dashboard',
+        },
+        caption: {
+          ar: 'متابعة التقييمات المعلّقة والحالات المكتملة وإجمالي الحالات تحت الإشراف مع التصفية حسب التاريخ وعرض العلامة والمراجعة.',
+          en: 'Track pending evaluations, completed cases, and total supervised sessions with filters, grades, and review actions.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-16_225028_34cf30f9.png',
+        layout: 'wide',
+        tab: 'clinicflow/supervisor/patients',
+        title: {
+          ar: 'إدارة المرضى — صلاحية المشرف',
+          en: 'Patient Management (Supervisor)',
+        },
+        caption: {
+          ar: 'البحث والتصفية حسب الجنس وحالة السكري، تصدير Excel، وخيارات التعديل والحذف للمشرفين.',
+          en: 'Search, gender and diabetes filters, Excel export, and full edit/delete controls scoped to supervisors.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-16_231524_b48025a9.png',
+        layout: 'wide',
+        tab: 'clinicflow/student/patients',
+        title: {
+          ar: 'إدارة المرضى — صلاحية الطالب',
+          en: 'Patient Management (Student)',
+        },
+        caption: {
+          ar: 'واجهة مقيدة بصلاحيات الطالب تتيح استعراض الحالات وتصدير البيانات وحجز المريض مباشرة.',
+          en: 'Role-scoped view allowing dental students to browse records, filter cases, export Excel, and pick patients.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-19_224040_917846b1.png',
+        layout: 'wide',
+        tab: 'clinicflow/appointments/create',
+        title: {
+          ar: 'جدولة المواعيد السريرية',
+          en: 'Schedule Appointment',
+        },
+        caption: {
+          ar: 'بطاقة بيانات المريض والإجراء المطلوب مع اقتراح موعد ذكي وحساب مدة الجلسة تلقائيًا وتأكيد الحجز.',
+          en: 'Patient summary card paired with a booking form featuring appointment suggestions and automatic duration calculation.',
+        },
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-07-16_231100_abb41064.png',
+        layout: 'wide',
+        tab: 'clinicflow/procedures',
+        title: {
+          ar: 'الإجراءات والعلاجات الطبية',
+          en: 'Medical Procedures',
+        },
+        caption: {
+          ar: 'عرض قائمة العلاجات المتاحة مع وصف كل إجراء ومدته الزمنية والتكلفة وبطاقات ملخص سريعة.',
+          en: 'Catalog of available dental treatments with descriptions, session durations, pricing, and quick summary metrics.',
+        },
+      },
+    ],
     value: {
       ar: [
         'يجمع ClinicFlow بين الإدارة التشغيلية والاحتياجات السريرية والتعليمية في نظام واحد، ويحوّل العمليات المتفرقة إلى سير عمل رقمي أكثر تنظيمًا، مع قابلية للتوسع وإضافة وظائف جديدة مستقبلًا.',
@@ -735,16 +1100,245 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
   },
   tasksai: {
-    features: {
+    tagline: 'AI-Powered Project & Task Management Platform.',
+    overview: {
       ar: [
-        'إدارة مشاريع بأسلوب Agile',
-        'الذكاء الاصطناعي بيحسب أولوية المهام وبيقسّمها لمهام فرعية',
-        'تحديثات فورية وصلاحيات مخصصة للمستخدمين',
+        'SmartTask هو تطبيق ذكي لإدارة المشاريع والمهام، صُمم لمساعدة الأفراد والفرق على تنظيم أعمالهم، وتحويل أفكارهم ومتطلباتهم إلى خطط عمل واضحة وقابلة للتنفيذ.',
+        'يتيح التطبيق للمستخدم إنشاء مشاريعه الخاصة، وإدارة مهامها ومتابعة تقدمها، مع إمكانية إنشاء مهام مستقلة أو ربطها بمشاريع محددة، وتعيين مواعيد نهائية لكل مهمة، أو جعلها عامة لتكون متاحة خارج نطاق المشاريع الخاصة.',
+        'ما يميز SmartTask هو دمج الذكاء الاصطناعي في عملية التخطيط نفسها؛ إذ يمكن للمستخدم وصف فكرة مشروعه ومتطلباته، ليقوم النظام بتوليد مجموعة من المهام المقترحة بناءً على الوصف، ثم يتيح له مراجعتها واختيار ما يناسبه وحفظها ضمن المشروع، بدلًا من البدء في تخطيط كل مهمة يدويًا.',
       ],
       en: [
-        'Agile project management',
-        'AI that calculates task priorities and breaks tasks into subtasks',
-        'Real-time updates and custom user permissions',
+        'SmartTask is an intelligent project and task management application designed to help individuals and teams organize their work and turn ideas and requirements into clear, actionable plans.',
+        'Users can create dedicated projects, manage tasks, and monitor progress—creating standalone tasks or linking them to specific projects, setting deadlines, or marking tasks as public outside private project scopes.',
+        'What sets SmartTask apart is embedding AI directly into the planning phase: describe your project idea and requirements, review the generated task suggestions, pick the ones that fit, and save them into your project instead of planning every task manually.',
+      ],
+    },
+    features: {
+      ar: [
+        {
+          title: 'إدارة المشاريع',
+          text: 'إنشاء المشاريع وتعديلها وإدارتها، مع عرض أحدث المشاريع للوصول السريع إليها، وتنظيم المهام وربطها بالمشروع المناسب، ومتابعة تقدم كل مشروع من خلال المهام المنجزة والمتبقية.',
+        },
+        {
+          title: 'إدارة المهام',
+          text: 'إنشاء المهام وتعديلها وحذفها، سواء كانت مستقلة أو مرتبطة بمشروع معين، مع تحديد موعد نهائي لكل مهمة، وخيار جعلها عامة أو إبقائها ضمن نطاق العمل الخاص، وتحديث حالتها ومتابعة إنجازها.',
+        },
+        {
+          title: 'توليد المهام بالذكاء الاصطناعي',
+          text: 'بدلًا من التخطيط اليدوي، يصف المستخدم مشروعه ومتطلباته ليحلل الذكاء الاصطناعي الوصف ويولّد مهام مناسبة لطبيعة المشروع، مع إمكانية مراجعة المهام المقترحة واختيار ما يريد اعتماده وحفظه ضمن المشروع.',
+        },
+        {
+          title: 'التخطيط المرن بالسبرينتات ومسارات العمل',
+          text: 'خيارات مرنة لتنظيم المشروع وفق أسلوب العمل المناسب: تخطيط Agile لتقسيم المشروع إلى عدد محدد من السبرينتات وتحديد طبيعة العمل داخل كل مرحلة وتوزيع المهام عليها، أو التخطيط وفق تسلسل مراحل العمل بما يتناسب مع خطوات المشروع ومتطلباته.',
+        },
+      ],
+      en: [
+        {
+          title: 'Project Management',
+          text: 'Create, edit, and manage projects with quick access to recent projects, link tasks to the right project, and track overall progress through completed and remaining tasks.',
+        },
+        {
+          title: 'Task Management',
+          text: 'Create, edit, and delete standalone or project-linked tasks with deadlines, public or private visibility options, status updates, and completion tracking.',
+        },
+        {
+          title: 'AI Task Generation',
+          text: 'Describe your project and requirements so AI analyzes the scope and generates relevant task suggestions—letting you review, select, and save approved tasks directly into your project.',
+        },
+        {
+          title: 'Agile & Workflow Planning',
+          text: 'Flexible planning modes tailored to how you work: Sprint-based Agile planning that divides a project into a chosen number of sprints with categorized work, or Workflow-based planning that generates tasks along sequential project stages.',
+        },
+      ],
+    },
+    shots: [
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-projects-2026-07-14-18_03_40_c9696eb7.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        tab: 'smarttask/projects',
+        title: {
+          ar: 'إدارة جميع المشاريع',
+          en: 'All Projects Management',
+        },
+        caption: {
+          ar: 'جدول المشاريع مع الأوصاف، عدد المهام وروابط السبرنتات، وإجراءات الإنشاء والتعديل والحذف.',
+          en: 'Projects table displaying descriptions, task counts, sprint links, and quick create, edit, and delete controls.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-tasks-48-2026-07-24-16_00_50_2852ed69.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'smarttask/tasks/48',
+        title: {
+          ar: 'تفاصيل المهمة وخطوات التنفيذ',
+          en: 'Task Details & Execution Steps',
+        },
+        caption: {
+          ar: 'عرض وصف المهمة، المرفقات، خطوات التنفيذ، تاريخ الاستحقاق، الوسوم، المتعاونين، وسجل النشاط والتعليقات.',
+          en: 'View task brief, creative assets, execution checklist, due date, tags, collaborators, and activity comments.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-14-17_55_17_7f3f9e84.png',
+        layout: 'tall',
+        scroll: true,
+        tab: 'smarttask/ai-studio/agile',
+        title: {
+          ar: 'مولّد خطة عمل Agile',
+          en: 'AI Agile Backlog Generator',
+        },
+        caption: {
+          ar: 'توليد ٣ سبرنتات متكاملة مع قصص المستخدم والأولويات وحفظها مباشرة داخل المشروع.',
+          en: 'Generating 3 complete sprints with numbered user stories and priority badges ready to save to the system.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-projects-6-sprints-2026-07-14-17_56_31_fbc385c1.png',
+        layout: 'tall',
+        scroll: true,
+        tab: 'smarttask/projects/sprints',
+        title: {
+          ar: 'استعراض السبرنتات المحفوظة',
+          en: 'Saved Project Sprints',
+        },
+        caption: {
+          ar: 'تنظيم سبرنتات المشروع بعد حفظها مع قصص المستخدم، عددها، ومستوى أولوية كل مهمة.',
+          en: 'Saved sprint breakdown showing grouped user stories, counts, priority indicators, and quick access to all tasks.',
+        },
+      },
+    ],
+    value: {
+      ar: [
+        'يجمع SmartTask بين التخطيط الذكي والتنفيذ العملي؛ فهو لا يكتفي بتخزين المهام ومتابعة حالتها، بل يساعد المستخدم على تحديد ما يحتاج مشروعه إلى إنجازه منذ البداية، وتنظيم هذه المتطلبات في صورة خطة عمل واضحة، مع الحفاظ على المرونة في اختيار المهام وتعديلها وإدارة أولويات التنفيذ.',
+      ],
+      en: [
+        'SmartTask bridges smart planning and practical execution—going beyond storing tasks and tracking statuses to help users define what their project actually needs from day one, structure requirements into a clear action plan, and keep full flexibility to select, refine, and prioritize tasks.',
+      ],
+    },
+  },
+  dawak: {
+    tagline: 'My Medicine · Medicine Search & Pharmacy Management Platform.',
+    overview: {
+      ar: [
+        'في ظل صعوبة العثور على الأدوية وتفاوت توفرها بين الصيدليات، يأتي دواك بإيدك ليحوّل رحلة البحث عن الدواء من عملية مرهقة وعشوائية إلى تجربة رقمية أكثر سهولة وموثوقية.',
+        'منصة ذكية تربط الباحثين عن الأدوية بالصيدليات، وتتيح لهم معرفة أماكن توفر الدواء وكمياته، والوصول إلى الصيدلية المناسبة عبر خريطة تفاعلية، مع إمكانية حجز الدواء مباشرة. وفي المقابل، توفر للصيادلة نظاماً متكاملاً لإدارة المخزون ومتابعة الكميات وتواريخ انتهاء الصلاحية، بما يساعد على تحسين العمليات اليومية ورفع كفاءة إدارة الصيدلية.',
+      ],
+      en: [
+        'Amid the challenge of locating medicines and varying availability across pharmacies, Dawak Bi-Idak (My Medicine) turns searching for medication from a stressful, uncertain process into a reliable digital experience.',
+        'The platform connects patients with registered pharmacies to check stock and availability, find the nearest suitable branch on an interactive map, and reserve medication directly—while giving pharmacists an integrated system to track stock quantities and expiration dates.',
+      ],
+    },
+    features: {
+      ar: [
+        {
+          title: 'البحث عن الأدوية',
+          text: 'البحث بالاسم التجاري أو المادة الفعالة، واستعراض الصيدليات التي يتوفر لديها الدواء.',
+        },
+        {
+          title: 'الخريطة التفاعلية للصيدليات',
+          text: 'استكشاف مواقع الصيدليات، ومعرفة المسافة إليها للوصول إلى أقرب خيار مناسب.',
+        },
+        {
+          title: 'تأكيد التوفر وحجز الأدوية',
+          text: 'تمكين الصيدلي من تأكيد توفر الدواء والكميات المتاحة، وإتاحة حجزه مباشرة عبر المنصة.',
+        },
+        {
+          title: 'إدارة المخزون الدوائي',
+          text: 'تنظيم بيانات الأدوية والمنتجات الصيدلانية، وتحديث الكميات ومتابعة مستويات المخزون.',
+        },
+        {
+          title: 'مراقبة الصلاحية والتنبيهات',
+          text: 'متابعة تواريخ انتهاء صلاحية الأدوية وإرسال تنبيهات بالمنتجات القريبة من انتهاء صلاحيتها.',
+        },
+        {
+          title: 'الإشراف والبلاغات الإدارية',
+          text: 'تمكين المستخدمين من الإبلاغ عن التجاوزات أو إساءات الصيادلة، وإتاحة البلاغات للإدارة لمراجعتها واتخاذ الإجراءات المناسبة.',
+        },
+      ],
+      en: [
+        {
+          title: 'Medicine Search',
+          text: 'Search by brand name or active ingredient and browse pharmacies that carry the medication.',
+        },
+        {
+          title: 'Interactive Pharmacy Map',
+          text: 'Explore pharmacy locations and view distance estimates to reach the nearest suitable option.',
+        },
+        {
+          title: 'Availability Confirmation & Booking',
+          text: 'Enable pharmacists to confirm actual stock and quantities, letting patients reserve medication directly on the platform.',
+        },
+        {
+          title: 'Pharmaceutical Inventory Management',
+          text: 'Organize medicine and product records, update available quantities, and monitor stock levels.',
+        },
+        {
+          title: 'Expiration Monitoring & Alerts',
+          text: 'Track medication expiration dates and send alerts for items approaching expiry.',
+        },
+        {
+          title: 'Oversight & Administrative Reports',
+          text: 'Allow users to report violations or pharmacist misconduct, routing reports to administrators for review and appropriate action.',
+        },
+      ],
+    },
+    shots: [
+      {
+        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-index-admin-html-2026-12-18-22_21_21_5355baf8.png',
+        layout: 'wide',
+        featured: true,
+        tab: 'my-medicine/admin',
+        title: {
+          ar: 'مركز التحكم والرقابة — لوحة الإدارة',
+          en: 'Control & Oversight Dashboard (Admin)',
+        },
+        caption: {
+          ar: 'مؤشرات الصيدليات المعتمدة والتراخيص المعلّقة، وتوزيع الصيدليات عبر محافظات القطاع، وتدفق الطلبات اللحظي وتصدير التقارير.',
+          en: 'Overview of verified pharmacies, pending licenses, governorate distribution, live order streams, and report exports.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-index-pharmacy-html-2026-12-18-22_20_51_e2c609de.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'my-medicine/pharmacy',
+        title: {
+          ar: 'بوابة الصيدلي وإدارة المخزون',
+          en: 'Pharmacist Portal & Inventory',
+        },
+        caption: {
+          ar: 'مراجعة طلبات الحجز الواردة، استيراد المخزون عبر ملفات Excel وCSV، متابعة الأصناف، وسجل الطلبات المؤكدة.',
+          en: 'Verify incoming reservations, import stock from Excel/CSV, track inventory levels, and review confirmed orders.',
+        },
+      },
+      {
+        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-contact-html-2026-12-18-22_18_56_8f8f83d3.png',
+        layout: 'wide',
+        aspect: 'landscape',
+        scroll: true,
+        tab: 'my-medicine/pharmacies-join',
+        title: {
+          ar: 'انضمام الصيدليات والدعم الفني',
+          en: 'Pharmacy Onboarding & Support',
+        },
+        caption: {
+          ar: 'نموذج تسجيل الصيدليات الجديدة مع رقم الترخيص والمحافظة وساعات العمل، إلى جانب بيانات الدعم وأرقام الطوارئ.',
+          en: 'New pharmacy onboarding request form capturing license number, governorate, and hours alongside support and emergency contacts.',
+        },
+      },
+    ],
+    value: {
+      ar: [
+        'لا يقتصر دور المنصة على تسهيل الوصول إلى الدواء، بل يعالج فجوة رقمية في منظومة توفير الأدوية من خلال الجمع بين احتياجات المرضى والعمليات التشغيلية للصيدليات في مكان واحد: للمرضى بتقليل الوقت والجهد في البحث، وللصيادلة بتنظيم المخزون والكميات والصلاحية، وللمنظومة الصحية بتعزيز التواصل والحد من هدر الموارد.',
+        'يجعل دواك بإيدك الوصول إلى الدواء أكثر تنظيماً ووضوحاً، ويمنح الصيدليات وسيلة رقمية لإدارة مواردها بكفاءة أكبر في تجربة مترابطة تبدأ من البحث ولا تنتهي إلا بالوصول إلى الصيدلية المناسبة.',
+      ],
+      en: [
+        'Rather than simply listing medicines, the platform bridges a digital gap by uniting patient needs with daily pharmacy operations—saving patients time and travel, helping pharmacists manage stock and expiration dates, and reducing resource waste across the healthcare network.',
+        'Dawak Bi-Idak makes finding medication clearer and more organized, creating an end-to-end journey that starts with a search and finishes at the right pharmacy.',
       ],
     },
   },

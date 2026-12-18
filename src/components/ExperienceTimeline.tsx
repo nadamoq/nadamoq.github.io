@@ -3,6 +3,7 @@ import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScrol
 import { ArrowRight, Award, MapPin } from 'lucide-react';
 import { useLanguage, type ExperienceItem } from '../i18n';
 import { EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib/paths';
+import { DegreeCertificateButton } from './DegreeCertificate';
 import JourneyPanel from './JourneyPanel';
 
 /** How many jobs the home page shows; the rest are on the experience page. The degree always closes the line. */
@@ -216,6 +217,9 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
               {full && edu.projects[0] && (
                 <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-ice/75">{edu.projects[0].text}</p>
               )}
+              <div className="mt-3 flex justify-start border-t border-white/10 pt-3">
+                <DegreeCertificateButton />
+              </div>
             </motion.article>
           </li>
         </ol>

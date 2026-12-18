@@ -8,13 +8,19 @@ const SLOTS = 8;
 const ORBIT_R = 330;
 const CARD_W = 190;
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
+const initials = (name: string) => {
+  const parts = name.trim().split(/\s+/);
+  if (/[\u0600-\u06FF]/.test(name)) {
+    const first = parts[0]?.charAt(0) ?? '';
+    const last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+    return [first, last].filter(Boolean).join(' ');
+  }
+  return parts
     .slice(0, 2)
     .map((w) => w.charAt(0))
     .join('')
     .toUpperCase();
+};
 
 /** One testimonial: the quote mark, the words, and who said them. `small` is the size used on the orbits. */
 export function TestimonialCard({ item, sampleLabel, small = false }: { item: TestimonialItem; sampleLabel: string; small?: boolean }) {
@@ -54,7 +60,7 @@ export function TestimonialCard({ item, sampleLabel, small = false }: { item: Te
           </span>
         )}
       </div>
-      <blockquote dir="auto" className={`flex-1 leading-relaxed text-muted ${small ? 'mt-1.5 line-clamp-4 text-xs' : 'mt-2 text-[13px] sm:text-sm'}`}>
+      <blockquote dir="auto" className={`min-h-0 flex-1 leading-relaxed text-muted ${small ? 'mt-1.5 line-clamp-4 text-xs' : 'mt-2 overflow-y-auto text-[13px] sm:text-sm'}`}>
         {item.text}
       </blockquote>
       <figcaption className={`flex items-center gap-2.5 ${small ? 'mt-2.5' : 'mt-4 gap-3'}`}>
@@ -207,7 +213,7 @@ export function FanCarousel() {
           setTouchX(null);
           if (Math.abs(dx) > 40) go(active + ((isRtl ? dx > 0 : dx < 0) ? 1 : -1));
         }}
-        className="relative mx-auto mt-6 h-[370px] touch-pan-y sm:h-[360px]"
+        className="relative mx-auto mt-6 h-[400px] touch-pan-y sm:h-[390px]"
       >
         {items.map((item, i) => {
           let o = i - active;
@@ -234,7 +240,7 @@ export function FanCarousel() {
               transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 90, damping: 18, mass: 0.9 }}
               style={{ zIndex: 10 - abs, pointerEvents: shown ? 'auto' : 'none', width: w, marginLeft: -w / 2 }}
               onClick={() => o !== 0 && go(i)}
-              className={`absolute top-0 left-1/2 h-[320px] origin-bottom sm:h-[310px] ${o !== 0 ? 'cursor-pointer' : ''}`}
+              className={`absolute top-0 left-1/2 h-[350px] origin-bottom sm:h-[340px] ${o !== 0 ? 'cursor-pointer' : ''}`}
             >
               <TestimonialCard item={item} sampleLabel={copy.sample} />
             </motion.div>

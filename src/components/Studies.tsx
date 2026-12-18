@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Award, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { projectHref } from '../lib/paths';
+import { DegreeCertificateThumb } from './DegreeCertificate';
 import Hl from './Hl';
 
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
@@ -56,10 +57,13 @@ export default function Studies() {
             </>
           )}
         </div>
-        <p className="rounded-2xl border border-white/15 bg-white/5 px-8 py-5 text-center">
-          <span dir="ltr" className="font-mono-tabular block text-4xl font-bold">{edu.gpa}</span>
-          <span className="text-xs text-ice/70">{edu.gpaLabel}</span>
-        </p>
+        <div className="flex flex-col items-center gap-3 md:items-stretch">
+          <p className="rounded-2xl border border-white/15 bg-white/5 px-8 py-5 text-center">
+            <span dir="ltr" className="font-mono-tabular block text-4xl font-bold">{edu.gpa}</span>
+            <span className="text-xs text-ice/70">{edu.gpaLabel}</span>
+          </p>
+          <DegreeCertificateThumb />
+        </div>
       </Reveal>
 
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

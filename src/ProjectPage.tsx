@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, Expand, Mail, X } from 'lucide-react';
 import Header from './components/Header';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -7,7 +8,7 @@ import Sparkles from './components/Sparkles';
 import { ARTS, ArtFrame, LINKS, TABS } from './components/Projects';
 import { useLanguage, type ProjectItem } from './i18n';
 import { CONTACT_PAGE, PROJECTS_PAGE, projectHref } from './lib/paths';
-import { PROJECT_DETAILS } from './lib/projectDetails';
+import { PROJECT_DETAILS, type ProjectShotItem } from './lib/projectDetails';
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
@@ -58,9 +59,28 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
   const next = items[(index + 1) % items.length];
 
   const overviewParagraphs = extra?.overview?.[lang];
+  const brand = extra?.brand;
   const architectureItems = extra?.architecture?.[lang];
   const stackGroups = extra?.stackGroups?.[lang];
   const valueParagraphs = extra?.value?.[lang];
+  const [lightbox, setLightbox] = useState<{ src: string; title: string; caption?: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
+  const normalizedShots: ProjectShotItem[] = (extra?.shots ?? []).map((s, i) =>
+    typeof s === 'string'
+      ? { src: s, title: { ar: `${p.title} ${i + 1}`, en: `${p.title} ${i + 1}` }, layout: 'wide' }
+      : s
+  );
+  const wideShots = normalizedShots.filter((s) => (s.layout ?? 'wide') === 'wide');
+  const verticalShots = normalizedShots.filter((s) => s.layout === 'tall' || s.layout === 'poster');
 
   const facts = [
     { label: copy.yearLabel, value: p.year },
@@ -164,6 +184,66 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         )}
       </motion.section>
 
+      {brand && (
+        <motion.section
+          {...reveal}
+          className="relative mt-8 overflow-hidden rounded-[24px] bg-navy p-5 text-white shadow-[0_24px_56px_-18px_rgba(21,35,107,0.45)] sm:p-8"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 end-0 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(65,105,225,0.32),transparent)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 start-0 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(159,184,255,0.18),transparent)]"
+          />
+          <div className="relative grid gap-6 md:grid-cols-[200px_1fr] md:items-center md:gap-8">
+            <button
+              type="button"
+              onClick={() => setLightbox({ src: brand.logo, title: brand.title[lang], caption: brand.text[lang] })}
+              aria-label={brand.title[lang]}
+              className="group relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-[20px] bg-black ring-1 ring-white/15 transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:mx-0 md:w-full"
+            >
+              <img
+                src={brand.logo}
+                alt={`${p.title} logo`}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-contain p-3"
+              />
+              {brand.hideCornerMark && (
+                <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 h-9 w-9 bg-black" />
+              )}
+            </button>
+
+            <div className="min-w-0">
+              <h2 className="hero-display text-xl font-bold text-white sm:text-2xl">{brand.title[lang]}</h2>
+
+              {brand.formula && brand.formula.length > 0 && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-white/14 py-3.5">
+                  {brand.formula.map((part, i) => (
+                    <div key={part.token} className="flex items-center gap-4">
+                      {i > 0 && (
+                        <span aria-hidden="true" className="font-mono-tabular text-lg font-bold text-royal-light">
+                          {i === brand.formula!.length - 1 ? '=' : '+'}
+                        </span>
+                      )}
+                      <div>
+                        <span dir="ltr" className="font-editorial block text-xl font-semibold text-white sm:text-2xl">
+                          {part.token}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-ice/80">{part.meaning[lang]}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-4 max-w-[60ch] text-sm leading-loose text-ice sm:text-base">{brand.text[lang]}</p>
+            </div>
+          </div>
+        </motion.section>
+      )}
+
       {features.length > 0 && (
         <motion.section {...reveal} className="mt-8">
           <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.features}</h2>
@@ -190,16 +270,112 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         </motion.section>
       )}
 
-      {extra?.shots && extra.shots.length > 0 && (
+      {normalizedShots.length > 0 && (
         <motion.section {...reveal} className="mt-8">
           <h2 className="hero-display text-xl font-bold text-navy">{copy.detail.shots}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {extra.shots.map((src, i) => (
-              <a key={src} href={src} target="_blank" rel="noreferrer" className={`block overflow-hidden ${card}`}>
-                <img src={src} alt={`${p.title} ${i + 1}`} loading="lazy" decoding="async" className="aspect-[560/360] w-full object-cover object-top" />
-              </a>
-            ))}
-          </div>
+
+          {wideShots.length > 0 && (
+            <div className={`mt-4 grid gap-4 ${wideShots.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+              {wideShots.map((shot) => {
+                const title = shot.title[lang];
+                const caption = shot.caption?.[lang];
+                return (
+                  <figure key={shot.src} className={`group overflow-hidden ${card} ${shot.featured ? 'sm:col-span-2' : ''}`}>
+                    <button
+                      type="button"
+                      onClick={() => setLightbox({ src: shot.src, title, caption })}
+                      className="block w-full text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy"
+                    >
+                      <div dir="ltr" className="flex h-8 items-center gap-1.5 bg-cloud px-3">
+                        <span className="h-2 w-2 rounded-full bg-[#ff7a70]" />
+                        <span className="h-2 w-2 rounded-full bg-[#ffcd5c]" />
+                        <span className="h-2 w-2 rounded-full bg-[#5ccf7e]" />
+                        {shot.tab && (
+                          <span className="font-mono-tabular ms-2 truncate text-[10px] text-muted">{shot.tab}</span>
+                        )}
+                        <Expand className="ms-auto h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-navy" aria-hidden="true" />
+                      </div>
+                      <div className={`relative w-full overflow-hidden bg-mist ${shot.aspect === 'landscape' ? 'aspect-[16/10]' : 'aspect-[1892/903]'}`}>
+                        <img
+                          src={shot.src}
+                          alt={title}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className={`h-full w-full object-cover object-top transition-transform duration-500 ${
+                            shot.scroll ? 'player-shot' : 'group-hover:scale-[1.02] motion-reduce:transform-none'
+                          }`}
+                        />
+                      </div>
+                    </button>
+                    <figcaption className="border-t border-powder/50 px-4 py-3.5 sm:px-5">
+                      <h3 className="text-sm font-bold text-navy">{title}</h3>
+                      {caption && <p className="mt-1 text-xs leading-relaxed text-muted sm:text-[13px]">{caption}</p>}
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          )}
+
+          {verticalShots.length > 0 && (
+            <div className={`mt-4 grid gap-4 ${verticalShots.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+              {verticalShots.map((shot) => {
+                const title = shot.title[lang];
+                const caption = shot.caption?.[lang];
+                const isPoster = shot.layout === 'poster';
+                return (
+                  <figure key={shot.src} className={`group flex flex-col overflow-hidden ${card}`}>
+                    <button
+                      type="button"
+                      onClick={() => setLightbox({ src: shot.src, title, caption })}
+                      className="flex flex-col w-full text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy"
+                    >
+                      {!isPoster && (
+                        <div dir="ltr" className="flex h-8 w-full items-center gap-1.5 bg-cloud px-3">
+                          <span className="h-2 w-2 rounded-full bg-[#ff7a70]" />
+                          <span className="h-2 w-2 rounded-full bg-[#ffcd5c]" />
+                          <span className="h-2 w-2 rounded-full bg-[#5ccf7e]" />
+                          {shot.tab && (
+                            <span className="font-mono-tabular ms-2 truncate text-[10px] text-muted">{shot.tab}</span>
+                          )}
+                          <Expand className="ms-auto h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-navy" aria-hidden="true" />
+                        </div>
+                      )}
+                      <div className={`relative w-full overflow-hidden ${isPoster ? 'aspect-[4/5] bg-[#0b1026]' : 'aspect-[4/5] bg-mist'}`}>
+                        <img
+                          src={shot.src}
+                          alt={title}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className={`absolute inset-0 h-full w-full ${
+                            isPoster
+                              ? 'object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none'
+                              : shot.scroll
+                                ? 'player-shot object-cover object-top'
+                                : 'object-cover object-top'
+                          }`}
+                        />
+                        {isPoster && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute end-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-navy shadow-sm transition-transform group-hover:scale-105"
+                          >
+                            <Expand className="h-3.5 w-3.5" />
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                    <figcaption className="mt-auto border-t border-powder/50 px-4 py-3.5 sm:px-5">
+                      <h3 className="text-sm font-bold text-navy">{title}</h3>
+                      {caption && <p className="mt-1 text-xs leading-relaxed text-muted sm:text-[13px]">{caption}</p>}
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          )}
         </motion.section>
       )}
 
@@ -290,6 +466,56 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
           </a>
         ))}
       </nav>
+
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.title}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/85 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.22, ease: SETTLE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90svh] w-full max-w-5xl flex-col overflow-hidden rounded-[22px] bg-white shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-powder/60 px-5 py-3.5">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-navy sm:text-base">{lightbox.title}</p>
+                  {lightbox.caption && (
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted sm:text-[13px]">{lightbox.caption}</p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(null)}
+                  aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-powder text-navy transition-colors hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="overflow-auto bg-[#0b1026] p-2 sm:p-4">
+                <img
+                  src={lightbox.src}
+                  alt={lightbox.title}
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-[75svh] w-auto rounded-lg object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </article>
   );
 }
