@@ -6,17 +6,16 @@ import {
   siDocker,
   siFigma,
   siFilament,
-  siFirebase,
   siGit,
   siGithub,
   siGitlab,
   siGooglegemini,
-  siInertia,
   siJavascript,
   siLaravel,
   siMysql,
   siPhp,
   siPostman,
+  siReact,
   siRedis,
   siTailwindcss,
   type SimpleIcon,
@@ -44,8 +43,8 @@ interface Lane {
 // they show on phones). The middle one swings wide and passes behind it.
 const LANES: Lane[] = [
   { middle: () => 52, swing: [14, 26], shift: 0, color: 'text-royal', speed: 34, marks: [siLaravel, 'OpenAI', siJavascript, siClaude, siPostman, siGit] },
-  { middle: (h) => h / 2, swing: [150, 170], shift: 2.1, color: 'text-sand', speed: 28, back: true, marks: [siPhp, siMysql, siTailwindcss, siFilament, siAlpinedotjs, siInertia] },
-  { middle: (h) => h - 54, swing: [16, 28], shift: 4.2, color: 'text-steel', speed: 38, marks: [siGithub, siGooglegemini, siGitlab, siDocker, siRedis, siFirebase, siFigma] },
+  { middle: (h) => h / 2, swing: [150, 170], shift: 2.1, color: 'text-sand', speed: 28, back: true, marks: [siPhp, siMysql, siTailwindcss, siFilament, siAlpinedotjs, siReact] },
+  { middle: (h) => h - 54, swing: [16, 28], shift: 4.2, color: 'text-steel', speed: 38, marks: [siGithub, siGooglegemini, siGitlab, siDocker, siRedis, siFigma] },
 ];
 
 /** How far past each side the lines run, so a logo is out of sight when it jumps back */

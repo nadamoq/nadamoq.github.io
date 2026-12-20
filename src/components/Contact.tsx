@@ -12,7 +12,7 @@ const SETTLE = [0.22, 1, 0.36, 1] as const;
 
 /** Size of the enlarged testimonial card; the height is a safe room for it when placing it */
 const ZOOM_W = 380;
-const ZOOM_H = 290;
+const ZOOM_H = 360;
 
 /**
  * The closing section: the call to action is a dark card in the middle, and on each side a soft arc
