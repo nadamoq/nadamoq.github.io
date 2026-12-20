@@ -16,15 +16,24 @@ const field =
 const handleOf = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url;
 
 /**
+ * Address of the Google Apps Script that emails the form to me (see google-apps-script/README.md).
+ * It is public, and baked in at build time. When it is not set, the form falls back to opening the
+ * visitor's own email app with the message filled in.
+ */
+const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim();
+
+type Status = 'idle' | 'sending' | 'sent' | 'limited' | 'error';
+
+/**
  * The contact page, served at /contact/ (see contact/index.html): the ways to reach me and what
- * happens next on one side, a message form on the other. The site has no server, so the form opens
- * the visitor's own email app with the message filled in; nothing is sent from the page itself.
+ * happens next on one side, a message form on the other.
  */
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const copy = t.contactPage;
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   const copyEmail = async () => {
     try {
@@ -36,12 +45,36 @@ export default function ContactPage() {
     }
   };
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get('name')).trim();
-    const body = `${String(data.get('message')).trim()}\n\n${name}\n${String(data.get('email')).trim()}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${copy.subject} ${name}`)}&body=${encodeURIComponent(body)}`;
+    const email = String(data.get('email')).trim();
+    const message = String(data.get('message')).trim();
+
+    if (!ENDPOINT) {
+      const body = `${message}\n\n${name}\n${email}`;
+      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${copy.subject} ${name}`)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      // The body is JSON sent as plain text (UTF-8): form-style bodies come out as ??? for Arabic.
+      // Plain text also keeps this a simple request, so the browser sends no preflight (the script
+      // cannot answer one) and the reply can be read.
+      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ name, email, message, lang }) });
+      const reply: { ok?: boolean; error?: string } | null = await res.json().catch(() => null);
+      if (reply?.ok) {
+        form.reset();
+        setStatus('sent');
+      } else {
+        setStatus(reply?.error === 'limited' ? 'limited' : 'error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   const profiles = [
@@ -131,24 +164,34 @@ export default function ContactPage() {
               </section>
             </motion.div>
 
-            <motion.form {...enter(0.2)} onSubmit={send} className={`space-y-4 p-5 sm:p-7 ${card}`}>
+            <motion.form {...enter(0.2)} onSubmit={send} className={`relative space-y-4 p-5 sm:p-7 ${card}`}>
+              {/* No hidden anti-bot field here: autofill can fill one in, and a real message is then
+                  dropped without a trace. The script's own limits hold back spam. */}
               <label className="block text-sm font-bold text-navy">
                 {copy.name}
-                <input name="name" type="text" required autoComplete="name" placeholder={copy.namePlaceholder} className={field} />
+                <input name="name" type="text" required maxLength={100} autoComplete="name" placeholder={copy.namePlaceholder} className={field} />
               </label>
               <label className="block text-sm font-bold text-navy">
                 {copy.emailLabel}
-                <input name="email" type="email" required autoComplete="email" dir="ltr" placeholder="you@example.com" className={`${field} rtl:text-right`} />
+                <input name="email" type="email" required maxLength={150} autoComplete="email" dir="ltr" placeholder="you@example.com" className={`${field} rtl:text-right`} />
               </label>
               <label className="block text-sm font-bold text-navy">
                 {copy.message}
-                <textarea name="message" required rows={6} placeholder={copy.messagePlaceholder} className={`${field} resize-y`} />
+                <textarea name="message" required maxLength={5000} rows={6} placeholder={copy.messagePlaceholder} className={`${field} resize-y`} />
               </label>
-              <button type="submit" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white transition-colors hover:bg-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              {/* Above the button, so the result is on screen where the visitor just clicked */}
+              <p role="status" className={`text-center text-sm font-semibold empty:hidden ${status === 'error' ? 'text-[#c0392b]' : status === 'limited' ? 'text-[#b26a00]' : 'text-[#2f8f55]'}`}>
+                {status === 'sent' ? copy.sent : status === 'limited' ? copy.limited : status === 'error' ? copy.error : ''}
+              </p>
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white transition-colors hover:bg-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-60"
+              >
                 <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-                {copy.send}
+                {status === 'sending' ? copy.sending : copy.send}
               </button>
-              <p className="text-center text-xs leading-relaxed text-muted">{copy.note}</p>
+              <p className="text-center text-xs leading-relaxed text-muted">{ENDPOINT ? copy.noteDirect : copy.note}</p>
             </motion.form>
           </div>
         </div>

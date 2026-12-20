@@ -243,7 +243,15 @@ export interface Dictionary {
     message: string;
     messagePlaceholder: string;
     send: string;
+    sending: string;
+    sent: string;
+    /** The message was held back by the sending limits (one a minute, no repeats) */
+    limited: string;
+    error: string;
+    /** Under the button when the form opens the visitor's email app (no send address is set up) */
     note: string;
+    /** Under the button when the form sends the message itself */
+    noteDirect: string;
     /** Starts the email's subject line; the sender's name follows */
     subject: string;
   };
@@ -270,7 +278,7 @@ export const translations: Record<Lang, Dictionary> = {
     docTitle: 'ندى المقيد | مهندسة برمجيات ومطوّرة Backend',
     docDescription: 'ندى المقيد، مهندسة برمجيات ومطوّرة Backend متخصصة في PHP وLaravel وبناء الـ API وقواعد البيانات.',
     name: 'ندى المقيد',
-    role: 'مهندسة برمجيات · مطوّرة Backend',
+    role: 'مهندسة برمجيات · مطوّرة ويب',
     switchTo: 'EN',
     switchLabel: 'التبديل إلى اللغة الإنجليزية',
     navLabel: 'التنقل الرئيسي',
@@ -369,7 +377,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'Rukn · رُكن',
           kind: 'Your Space, Your Next Move. · إدارة وتأجير العقارات',
           text: 'منصة رقمية متكاملة لإدارة وتأجير العقارات السكنية والتجارية، تربط المُلّاك بالمستأجرين من خلال تجربة موحدة تبدأ باستكشاف العقارات وإرسال طلبات الاستئجار، وتمتد إلى إدارة العقود والفواتير والمدفوعات. توفر المنصة لوحات تحكم مخصصة للمستأجرين والمُلّاك والإدارة، مع أدوات لمتابعة التحصيلات المالية وأتمتة مراحل دورة الإيجار.',
-          role: 'تصميم قاعدة البيانات وبناء الـ API',
+          role: 'Backend Developer',
           year: '2026',
           stack: ['Laravel', 'PHP 8.3+', 'MySQL 8+', 'Laravel Passport', 'REST API', 'Pest', 'PHPUnit'],
           highlights: [
@@ -492,7 +500,12 @@ export const translations: Record<Lang, Dictionary> = {
       message: "الرسالة",
       messagePlaceholder: "احكيلي باختصار عن مشروعك وكيف بقدر أساعد…",
       send: "ابعت الرسالة",
+      sending: "عم تنبعت…",
+      sent: "وصلتني رسالتك، برجعلك قريباً.",
+      limited: "ما انبعتت: إمّا بعتّ رسالة قبل شوي أو هاي الرسالة انبعتت من قبل. استنى دقيقة وجرّب كمان مرة.",
+      error: "صار خطأ بالإرسال. جرّب كمان مرة أو ابعتلي على الإيميل مباشرة.",
       note: "الزر بيفتح تطبيق الإيميل عندك والرسالة جاهزة، وبتبعتها من هناك.",
+      noteDirect: "رسالتك بتوصلني على الإيميل مباشرة.",
       subject: "رسالة من الموقع —",
     },
     experiencePage: {
@@ -693,7 +706,7 @@ export const translations: Record<Lang, Dictionary> = {
     docTitle: 'Nada Almoqayad | Software Engineer & Back-End Developer',
     docDescription: 'Nada Almoqayad, software engineer and back-end developer specializing in PHP, Laravel, databases, and APIs.',
     name: 'Nada Almoqayad',
-    role: 'Software Engineer · Back-End Developer',
+    role: 'Software Engineer · Web Developer',
     switchTo: 'AR',
     switchLabel: 'Switch to Arabic',
     navLabel: 'Main navigation',
@@ -792,7 +805,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'Rukn',
           kind: 'Your Space, Your Next Move. · Property Management & Rentals',
           text: 'An integrated digital platform for managing and renting residential and commercial properties, connecting landlords and tenants in a unified workflow from property discovery and rental requests through lease contracts, automated invoicing, and payment tracking across dedicated dashboards.',
-          role: 'Database design and API',
+          role: 'Backend Developer',
           year: '2026',
           stack: ['Laravel', 'PHP 8.3+', 'MySQL 8+', 'Laravel Passport', 'REST API', 'Pest', 'PHPUnit'],
           highlights: [
@@ -915,7 +928,12 @@ export const translations: Record<Lang, Dictionary> = {
       message: "Message",
       messagePlaceholder: "Briefly describe your project and how I can help…",
       send: "Send message",
+      sending: "Sending…",
+      sent: "Your message reached me. I'll get back to you soon.",
+      limited: "Not sent: you sent a message a moment ago, or this exact message was already sent. Wait a minute and try again.",
+      error: "Something went wrong sending it. Try again, or email me directly.",
       note: "The button opens your email app with the message ready; you send it from there.",
+      noteDirect: "Your message comes straight to my inbox.",
       subject: "Message from your site —",
     },
     experiencePage: {

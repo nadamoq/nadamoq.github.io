@@ -36,6 +36,7 @@ export interface ProjectDetail {
 export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
   rukn: {
     tagline: 'Your Space, Your Next Move.',
+    shots: ['/projects/rukn-listings.webp', '/projects/rukn-favorites.png'],
     overview: {
       ar: [
         'منصة رقمية متكاملة لإدارة وتأجير العقارات السكنية والتجارية، تهدف إلى تبسيط رحلة التأجير وربط المُلّاك بالمستأجرين ضمن منظومة رقمية موحدة، تبدأ من استكشاف العقارات وتنتهي بإدارة عقود الإيجار والفواتير والمدفوعات.',

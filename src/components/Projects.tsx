@@ -359,6 +359,7 @@ export const ARTS: Record<ProjectId, () => ReactNode> = {
  * public/projects) replaces the drawn mockup with a real screenshot.
  */
 export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; image?: string }>> = {
+  rukn: { image: '/projects/rukn-home.webp' },
   dawak: {
     live: 'https://idea-team4.great-site.net/Find-Mid/index_patient.html',
     image: '/projects/dawak.jpg',
