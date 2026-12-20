@@ -314,7 +314,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-offers-2026-12-18-21_46_07_24a009fd.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-offers-2026-12-18-21_46_07_24a009fd.jpg',
         layout: 'tall',
         scroll: true,
         tab: 'eyas/offers',
@@ -328,7 +328,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-official-agencies-2026-12-18-21_45_21_46c671b3.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-official-agencies-2026-12-18-21_45_21_46c671b3.jpg',
         layout: 'tall',
         scroll: true,
         tab: 'eyas/official-agencies',
@@ -463,7 +463,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/Screenshot_2026-07-16_215645_5af54063.png',
+        src: '/assets/aistudio/web/Screenshot_2026-07-16_215645_5af54063.jpg',
         title: { ar: 'توليد المقال بالذكاء الاصطناعي عبر SSE', en: 'AI Article Generator (SSE Streaming)' },
         caption: {
           ar: 'بمجرد كتابة العنوان يبثّ الخادم محتوى المقال مباشرة إلى المحرر عبر استجابة SSE، إلى جانب الوسوم، صورة الغلاف، جدولة النشر، ومعاينة ظهور المقال في البحث.',
@@ -475,7 +475,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         featured: true,
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-21_171911_a84b9c4b.png',
+        src: '/assets/aistudio/web/Screenshot_2026-07-21_171911_a84b9c4b.jpg',
         title: { ar: 'صفحة قراءة المقال', en: 'Article Reading View' },
         caption: {
           ar: 'تصميم نظيف للقراءة مع شريط تفاعل جانبي (إعجاب، تعليقات، حفظ، مشاركة) وبطاقة الكاتب ووقت القراءة.',
@@ -485,7 +485,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         layout: 'wide',
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-21_171716_3663722d.png',
+        src: '/assets/aistudio/web/Screenshot_2026-07-21_171716_3663722d.jpg',
         title: { ar: 'صفحة الاستكشاف بالوضع الفاتح', en: 'Explore Feed (Light Mode)' },
         caption: {
           ar: 'استعراض المقالات والوسوم الشائعة مع قائمة الأكثر قراءة ضمن واجهة نهارية هادئة.',
@@ -495,7 +495,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         layout: 'wide',
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-u-test-2026-07-16-22_02_35_759528a4.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-u-test-2026-07-16-22_02_35_759528a4.jpg',
         title: { ar: 'الملف الشخصي للكاتب', en: 'Author Profile & Published Work' },
         caption: {
           ar: 'إحصائيات المتابعين والمشاهدات والمقالات المنشورة مع شبكة استعراض أعمال الكاتب.',
@@ -620,7 +620,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/Screenshot_2026-09-11_163924_c1ca2dc4.png',
+        src: '/assets/aistudio/web/Screenshot_2026-09-11_163924_c1ca2dc4.jpg',
         layout: 'wide',
         tab: 'bite/menu/customize',
         title: {
@@ -633,7 +633,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-09-11_163939_55e9f551.png',
+        src: '/assets/aistudio/web/Screenshot_2026-09-11_163939_55e9f551.jpg',
         layout: 'wide',
         tab: 'bite/cart',
         title: {
@@ -646,7 +646,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-admin-orders-2026-09-11-16_40_44_443ee191.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-orders-2026-09-11-16_40_44_443ee191.jpg',
         layout: 'wide',
         aspect: 'landscape',
         tab: 'bite/admin/orders',
@@ -660,7 +660,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-admin-menu-items-11-edit-2026-09-11-16_40_04_f3269c3c.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-menu-items-11-edit-2026-09-11-16_40_04_f3269c3c.jpg',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -760,7 +760,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184503_60fd1d96.png',
+        src: '/assets/aistudio/web/Screenshot_2025-07-01_184503_60fd1d96.jpg',
         layout: 'wide',
         aspect: 'landscape',
         featured: true,
@@ -791,7 +791,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184605_63645c2b.png',
+        src: '/assets/aistudio/web/Screenshot_2025-07-01_184605_63645c2b.jpg',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1039,7 +1039,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-16_225028_34cf30f9.png',
+        src: '/assets/aistudio/web/Screenshot_2026-07-16_225028_34cf30f9.jpg',
         layout: 'wide',
         tab: 'clinicflow/supervisor/patients',
         title: {
@@ -1154,7 +1154,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-projects-2026-07-14-18_03_40_c9696eb7.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-2026-07-14-18_03_40_c9696eb7.jpg',
         layout: 'wide',
         aspect: 'landscape',
         tab: 'smarttask/projects',
@@ -1168,7 +1168,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-tasks-48-2026-07-24-16_00_50_2852ed69.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-tasks-48-2026-07-24-16_00_50_2852ed69.jpg',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1183,7 +1183,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-14-17_55_17_7f3f9e84.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-14-17_55_17_7f3f9e84.jpg',
         layout: 'tall',
         scroll: true,
         tab: 'smarttask/ai-studio/agile',
@@ -1197,7 +1197,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-projects-6-sprints-2026-07-14-17_56_31_fbc385c1.png',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-6-sprints-2026-07-14-17_56_31_fbc385c1.jpg',
         layout: 'tall',
         scroll: true,
         tab: 'smarttask/projects/sprints',
@@ -1288,7 +1288,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-index-admin-html-2026-12-18-22_21_21_5355baf8.png',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-admin-html-2026-12-18-22_21_21_5355baf8.jpg',
         layout: 'wide',
         featured: true,
         tab: 'my-medicine/admin',
@@ -1302,7 +1302,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-index-pharmacy-html-2026-12-18-22_20_51_e2c609de.png',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-pharmacy-html-2026-12-18-22_20_51_e2c609de.jpg',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1317,7 +1317,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-contact-html-2026-12-18-22_18_56_8f8f83d3.png',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-contact-html-2026-12-18-22_18_56_8f8f83d3.jpg',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,

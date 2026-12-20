@@ -361,27 +361,27 @@ export const ARTS: Record<ProjectId, () => ReactNode> = {
 export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; image?: string }>> = {
   rukn: { image: '/projects/rukn-home.webp' },
   eyas: {
-    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-12-18-21_45_35_f51f26a3.png',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-12-18-21_45_35_f51f26a3.jpg',
   },
   dawak: {
     live: 'https://idea-team4.great-site.net/My-medicine/',
-    image: '/assets/aistudio/screencapture-idea-team4-great-site-net-My-medicine-2026-12-18-22_18_31_fecbf4c7.png',
+    image: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-2026-12-18-22_18_31_fecbf4c7.jpg',
   },
   bite: { code: 'https://github.com/nadamoq/Bite', image: '/projects/bite.webp' },
   clinicflow: {
     code: 'https://github.com/nadamoq/ClinicFlow',
-    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-07-16-23_07_07_e15e4bdf.png',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-23_07_07_e15e4bdf.jpg',
   },
   upclinic: {
-    image: '/assets/aistudio/Screenshot_2025-07-01_184640_8ac7cf8c.png',
+    image: '/assets/aistudio/web/Screenshot_2025-07-01_184640_8ac7cf8c.jpg',
   },
   tasksai: {
     code: 'https://github.com/nadamoq/Smart_Task_withAi',
-    image: '/assets/aistudio/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-08-00_20_31_2898323c.png',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-08-00_20_31_2898323c.jpg',
   },
   inkode: {
     code: 'https://github.com/nadamoq/Inkode',
-    image: '/assets/aistudio/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.png',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.jpg',
   },
 };
 
