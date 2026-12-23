@@ -7,6 +7,8 @@
  *  - Spoofing: invisible and direction-overriding characters (which can disguise text) are removed.
  *  - Flooding: one message a minute per sender, no repeats, a cap per hour, and a reserve of
  *    Gmail's daily quota is always kept for you.
+ *  - Bots: a hidden decoy field (hp) and the time the form was open (t) are checked; automated
+ *    posts that fill the decoy or arrive too fast are dropped.
  *  - Oversized or malformed requests are dropped before they are parsed.
  *  - Mail is plain text only, so nothing a visitor types can run or render in your inbox.
  *  - The recipient is fixed here; nothing in a request can change it.
@@ -23,6 +25,7 @@ var CONFIG = {
   MAX_NAME: 100,
   MAX_EMAIL: 150,
   MAX_MESSAGE: 5000,
+  MIN_FILL_MS: 3000, // a post that arrives sooner than this after the form opened is not a person
   SENDER_COOLDOWN_SEC: 60, // the same address can send once a minute
   REPEAT_BLOCK_SEC: 3600, // an identical message is ignored for an hour
   HOURLY_LIMIT: 20, // messages accepted per hour, from everyone together
@@ -45,6 +48,11 @@ function doPost(e) {
 
     var data = parseJson(raw);
     if (!data) return reply('invalid');
+
+    // The decoy field is filled in only by bots: answer "sent" and drop it, so they learn nothing
+    if (data.hp) return reply();
+    // The form reports how long it was open; a person needs a few seconds to write a message
+    if (!(Number(data.t) >= CONFIG.MIN_FILL_MS)) return reply('invalid');
 
     var name = singleLine(data.name, CONFIG.MAX_NAME);
     var email = singleLine(data.email, CONFIG.MAX_EMAIL).toLowerCase();

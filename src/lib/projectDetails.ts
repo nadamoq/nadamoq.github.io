@@ -58,7 +58,7 @@ export interface ProjectDetail {
 export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
   rukn: {
     tagline: 'Your Space, Your Next Move.',
-    shots: ['/projects/rukn-listings.webp', '/projects/rukn-favorites.png'],
+    shots: ['/projects/rukn-listings.webp', '/projects/rukn-favorites.webp'],
     overview: {
       ar: [
         'منصة رقمية متكاملة لإدارة وتأجير العقارات السكنية والتجارية، تهدف إلى تبسيط رحلة التأجير وربط المُلّاك بالمستأجرين ضمن منظومة رقمية موحدة، تبدأ من استكشاف العقارات وتنتهي بإدارة عقود الإيجار والفواتير والمدفوعات.',
@@ -314,7 +314,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-offers-2026-12-18-21_46_07_24a009fd.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-offers-2026-12-18-21_46_07_24a009fd.webp',
         layout: 'tall',
         scroll: true,
         tab: 'eyas/offers',
@@ -328,7 +328,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-official-agencies-2026-12-18-21_45_21_46c671b3.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-official-agencies-2026-12-18-21_45_21_46c671b3.webp',
         layout: 'tall',
         scroll: true,
         tab: 'eyas/official-agencies',
@@ -436,7 +436,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
       ],
     },
     brand: {
-      logo: '/assets/aistudio/Gemini_Generated_Image_8eit5o8eit5o8eit_25ea0d14.png',
+      logo: '/assets/aistudio/Gemini_Generated_Image_8eit5o8eit5o8eit_25ea0d14.webp',
       hideCornerMark: true,
       title: {
         ar: 'قصة الاسم والشعار',
@@ -463,7 +463,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/Screenshot_2026-07-16_215645_5af54063.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-07-16_215645_5af54063.webp',
         title: { ar: 'توليد المقال بالذكاء الاصطناعي عبر SSE', en: 'AI Article Generator (SSE Streaming)' },
         caption: {
           ar: 'بمجرد كتابة العنوان يبثّ الخادم محتوى المقال مباشرة إلى المحرر عبر استجابة SSE، إلى جانب الوسوم، صورة الغلاف، جدولة النشر، ومعاينة ظهور المقال في البحث.',
@@ -475,7 +475,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         featured: true,
       },
       {
-        src: '/assets/aistudio/web/Screenshot_2026-07-21_171911_a84b9c4b.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-07-21_171911_a84b9c4b.webp',
         title: { ar: 'صفحة قراءة المقال', en: 'Article Reading View' },
         caption: {
           ar: 'تصميم نظيف للقراءة مع شريط تفاعل جانبي (إعجاب، تعليقات، حفظ، مشاركة) وبطاقة الكاتب ووقت القراءة.',
@@ -485,7 +485,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         layout: 'wide',
       },
       {
-        src: '/assets/aistudio/web/Screenshot_2026-07-21_171716_3663722d.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-07-21_171716_3663722d.webp',
         title: { ar: 'صفحة الاستكشاف بالوضع الفاتح', en: 'Explore Feed (Light Mode)' },
         caption: {
           ar: 'استعراض المقالات والوسوم الشائعة مع قائمة الأكثر قراءة ضمن واجهة نهارية هادئة.',
@@ -495,7 +495,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         layout: 'wide',
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-u-test-2026-07-16-22_02_35_759528a4.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-u-test-2026-07-16-22_02_35_759528a4.webp',
         title: { ar: 'الملف الشخصي للكاتب', en: 'Author Profile & Published Work' },
         caption: {
           ar: 'إحصائيات المتابعين والمشاهدات والمقالات المنشورة مع شبكة استعراض أعمال الكاتب.',
@@ -506,7 +506,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         scroll: true,
       },
       {
-        src: '/assets/aistudio/Gemini_Generated_Image_ws655mws655mws65_8b4ed378.png',
+        src: '/assets/aistudio/Gemini_Generated_Image_ws655mws655mws65_8b4ed378.webp',
         title: { ar: 'مقارنة الوضعين الفاتح والداكن', en: 'Light & Dark Experience' },
         caption: {
           ar: 'نظرة بصرية شاملة تجمع بين تجربة القراءة النهارية والوضع الداكن وأدوات الذكاء الاصطناعي.',
@@ -576,7 +576,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/projects/abc-quest-main.jpg',
+        src: '/projects/abc-quest-main.webp',
         title: { ar: 'اللعب', en: 'Gameplay' },
         caption: {
           ar: 'الكلمة أعلى الشاشة بمعناها، والبطل يقفز لالتقاط الحرف الصحيح، مع رسالة فورية للإجابة الصحيحة وأزرار التحكم على الشاشة.',
@@ -588,7 +588,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         featured: true,
       },
       {
-        src: '/projects/abc-quest-start.jpg',
+        src: '/projects/abc-quest-start.webp',
         title: { ar: 'شاشة البداية', en: 'Start screen' },
         caption: {
           ar: 'اختيار وضع التعلّم أو تحدّي الذاكرة، مع أفضل نتيجة وعدد الحروف المتقنة.',
@@ -599,7 +599,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         aspect: 'landscape',
       },
       {
-        src: '/projects/abc-quest-guide.jpg',
+        src: '/projects/abc-quest-guide.webp',
         title: { ar: 'دليل الحروف', en: 'Letter guide' },
         caption: {
           ar: 'كل حروف A–Z بكلمة لكل حرف، وعلامة على ما أتقنه اللاعب.',
@@ -610,7 +610,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         aspect: 'landscape',
       },
       {
-        src: '/projects/abc-quest-letter.jpg',
+        src: '/projects/abc-quest-letter.webp',
         title: { ar: 'مختبر الحرف', en: 'Letter lab' },
         caption: {
           ar: 'نطق الحرف، كلمة مثال بجملتها وترجمتها، كلمات إضافية، ولوحة للتدرّب على الرسم.',
@@ -697,7 +697,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/projects/portfolio-home.jpg',
+        src: '/projects/portfolio-home.webp',
         title: { ar: 'الصفحة الرئيسية', en: 'Home page' },
         caption: {
           ar: 'الشخصية هي أنا، وعيناها تتبعان المصباح، واللابتوب يحمل شعاري، تحت عنوان «عيني على فكرتك، وبإيدي أحوّلها لواقع».',
@@ -709,7 +709,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         featured: true,
       },
       {
-        src: '/projects/portfolio-loader.jpg',
+        src: '/projects/portfolio-loader.webp',
         title: { ar: 'شاشة التحميل', en: 'Loading screen' },
         caption: {
           ar: 'لوحة دوائر تتحرك فيها الإشارات من وإلى شعاري، ثم يهبط المصباح وينير العنوان.',
@@ -720,7 +720,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         aspect: 'landscape',
       },
       {
-        src: '/projects/portfolio-projects.jpg',
+        src: '/projects/portfolio-projects.webp',
         title: { ar: 'صفحة أعمالي', en: 'Projects page' },
         caption: {
           ar: 'كل مشاريعي في مكان واحد مع فلترة حسب التقنية.',
@@ -731,7 +731,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         aspect: 'landscape',
       },
       {
-        src: '/projects/portfolio-about.jpg',
+        src: '/projects/portfolio-about.webp',
         title: { ar: 'صفحة عني', en: 'About page' },
         caption: {
           ar: 'نبذة عني وصورتي، وزر لتواصل معي وحسابي على GitHub.',
@@ -742,7 +742,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         aspect: 'landscape',
       },
       {
-        src: '/projects/portfolio-contact.jpg',
+        src: '/projects/portfolio-contact.webp',
         title: { ar: 'صفحة التواصل', en: 'Contact page' },
         caption: {
           ar: 'نموذج تصل رسائله إلى بريدي، مع طرق التواصل الأخرى وخطوات ما بعد الرسالة.',
@@ -860,7 +860,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/Screenshot_2026-09-11_163924_c1ca2dc4.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-09-11_163924_c1ca2dc4.webp',
         layout: 'wide',
         tab: 'bite/menu/customize',
         title: {
@@ -873,7 +873,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/Screenshot_2026-09-11_163939_55e9f551.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-09-11_163939_55e9f551.webp',
         layout: 'wide',
         tab: 'bite/cart',
         title: {
@@ -886,7 +886,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-orders-2026-09-11-16_40_44_443ee191.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-orders-2026-09-11-16_40_44_443ee191.webp',
         layout: 'wide',
         aspect: 'landscape',
         tab: 'bite/admin/orders',
@@ -900,7 +900,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-menu-items-11-edit-2026-09-11-16_40_04_f3269c3c.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-admin-menu-items-11-edit-2026-09-11-16_40_04_f3269c3c.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1000,7 +1000,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/Screenshot_2025-07-01_184503_60fd1d96.jpg',
+        src: '/assets/aistudio/web/Screenshot_2025-07-01_184503_60fd1d96.webp',
         layout: 'wide',
         aspect: 'landscape',
         featured: true,
@@ -1016,7 +1016,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184550_08c85975.png',
+        src: '/assets/aistudio/Screenshot_2025-07-01_184550_08c85975.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1031,7 +1031,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/Screenshot_2025-07-01_184605_63645c2b.jpg',
+        src: '/assets/aistudio/web/Screenshot_2025-07-01_184605_63645c2b.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1046,7 +1046,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184645_b69455ad.png',
+        src: '/assets/aistudio/Screenshot_2025-07-01_184645_b69455ad.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1061,7 +1061,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184657_-_Copy_4908f188.png',
+        src: '/assets/aistudio/Screenshot_2025-07-01_184657_-_Copy_4908f188.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1076,7 +1076,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184806_7e82f366.png',
+        src: '/assets/aistudio/Screenshot_2025-07-01_184806_7e82f366.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1091,7 +1091,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2025-07-01_184818_-_Copy_5df93f07.png',
+        src: '/assets/aistudio/Screenshot_2025-07-01_184818_-_Copy_5df93f07.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1265,7 +1265,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/Screenshot_2026-07-16_225107_b052354c.png',
+        src: '/assets/aistudio/Screenshot_2026-07-16_225107_b052354c.webp',
         layout: 'wide',
         featured: true,
         tab: 'clinicflow/evaluations',
@@ -1279,7 +1279,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/Screenshot_2026-07-16_225028_34cf30f9.jpg',
+        src: '/assets/aistudio/web/Screenshot_2026-07-16_225028_34cf30f9.webp',
         layout: 'wide',
         tab: 'clinicflow/supervisor/patients',
         title: {
@@ -1292,7 +1292,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-16_231524_b48025a9.png',
+        src: '/assets/aistudio/Screenshot_2026-07-16_231524_b48025a9.webp',
         layout: 'wide',
         tab: 'clinicflow/student/patients',
         title: {
@@ -1305,7 +1305,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-19_224040_917846b1.png',
+        src: '/assets/aistudio/Screenshot_2026-07-19_224040_917846b1.webp',
         layout: 'wide',
         tab: 'clinicflow/appointments/create',
         title: {
@@ -1318,7 +1318,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/Screenshot_2026-07-16_231100_abb41064.png',
+        src: '/assets/aistudio/Screenshot_2026-07-16_231100_abb41064.webp',
         layout: 'wide',
         tab: 'clinicflow/procedures',
         title: {
@@ -1394,7 +1394,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-2026-07-14-18_03_40_c9696eb7.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-2026-07-14-18_03_40_c9696eb7.webp',
         layout: 'wide',
         aspect: 'landscape',
         tab: 'smarttask/projects',
@@ -1408,7 +1408,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-tasks-48-2026-07-24-16_00_50_2852ed69.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-tasks-48-2026-07-24-16_00_50_2852ed69.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1423,7 +1423,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-14-17_55_17_7f3f9e84.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-14-17_55_17_7f3f9e84.webp',
         layout: 'tall',
         scroll: true,
         tab: 'smarttask/ai-studio/agile',
@@ -1437,7 +1437,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-6-sprints-2026-07-14-17_56_31_fbc385c1.jpg',
+        src: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-projects-6-sprints-2026-07-14-17_56_31_fbc385c1.webp',
         layout: 'tall',
         scroll: true,
         tab: 'smarttask/projects/sprints',
@@ -1528,7 +1528,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
     },
     shots: [
       {
-        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-admin-html-2026-12-18-22_21_21_5355baf8.jpg',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-admin-html-2026-12-18-22_21_21_5355baf8.webp',
         layout: 'wide',
         featured: true,
         tab: 'my-medicine/admin',
@@ -1542,7 +1542,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-pharmacy-html-2026-12-18-22_20_51_e2c609de.jpg',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-index-pharmacy-html-2026-12-18-22_20_51_e2c609de.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,
@@ -1557,7 +1557,7 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
         },
       },
       {
-        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-contact-html-2026-12-18-22_18_56_8f8f83d3.jpg',
+        src: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-contact-html-2026-12-18-22_18_56_8f8f83d3.webp',
         layout: 'wide',
         aspect: 'landscape',
         scroll: true,

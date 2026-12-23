@@ -87,12 +87,15 @@ export function TestimonialCard({ item, sampleLabel, small = false }: { item: Te
 export function Orbit({
   side,
   items,
+  offset,
   sampleLabel,
   reduce,
   onZoom,
 }: {
   side: 'left' | 'right';
   items: TestimonialItem[];
+  /** Which testimonial sits in the first slot, so the two sides show different ones */
+  offset: number;
   sampleLabel: string;
   reduce: boolean;
   /** The pointer is over a card with words on it; `box` is where that card is on screen */
@@ -102,11 +105,6 @@ export function Orbit({
   const wheel = reduce ? '' : side === 'left' ? 'disc-spin' : 'disc-spin disc-spin--back';
   const counter = reduce ? '' : side === 'left' ? 'disc-spin disc-spin--back' : 'disc-spin';
   if (items.length === 0) return null;
-  // Each testimonial sits on one side only and appears once: the left wheel takes the 1st, 3rd, 5th...
-  // and the right one the 2nd, 4th, 6th... They are spread evenly and the spare slots stay blank.
-  const mine = items.filter((_, i) => i % 2 === (side === 'left' ? 0 : 1));
-  const blank: TestimonialItem = { name: '', role: '', text: '', empty: true };
-  const itemAt = (k: number) => mine.find((_, j) => Math.round((j * SLOTS) / mine.length) % SLOTS === k) ?? blank;
   return (
     <div
       aria-hidden="true"
@@ -133,7 +131,7 @@ export function Orbit({
         {/* The cards */}
         {Array.from({ length: SLOTS }, (_, k) => {
           const angle = (360 / SLOTS) * k;
-          const item = itemAt(k);
+          const item = items[(k + offset) % items.length];
           return (
             <div
               key={k}

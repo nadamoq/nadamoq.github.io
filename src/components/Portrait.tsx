@@ -7,7 +7,7 @@ export default function Portrait({ className = '' }: { className?: string }) {
     <div className={`relative ${className}`}>
       <span aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full rounded-b-[24px] bg-sand/45" />
       <img
-        src="/nada.jpg"
+        src="/nada.webp"
         alt={t.name}
         width={800}
         height={800}

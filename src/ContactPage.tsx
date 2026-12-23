@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import Header from './components/Header';
@@ -25,6 +25,26 @@ const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.
 
 type Status = 'idle' | 'sending' | 'sent' | 'limited' | 'error';
 
+/** A visitor who just sent a message waits this long before sending another (the script also limits) */
+const COOLDOWN_MS = 60_000;
+const SENT_AT_KEY = 'portfolio-contact-sent';
+
+function sentRecently(): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem(SENT_AT_KEY)) < COOLDOWN_MS;
+  } catch {
+    return false; // storage blocked: only the script's own limits apply
+  }
+}
+
+function rememberSent() {
+  try {
+    localStorage.setItem(SENT_AT_KEY, String(Date.now()));
+  } catch {
+    /* ignore */
+  }
+}
+
 /**
  * The contact page, served at /contact/ (see contact/index.html): the ways to reach me and what
  * happens next on one side, a message form on the other.
@@ -35,6 +55,10 @@ export default function ContactPage() {
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+  // When the form appeared (a person needs a few seconds to write; a bot does not) and a lock
+  // that closes at once, before React has had time to disable the button
+  const openedAt = useRef(Date.now());
+  const busy = useRef(false);
 
   const copyEmail = async () => {
     try {
@@ -60,21 +84,32 @@ export default function ContactPage() {
       return;
     }
 
+    if (busy.current) return;
+    if (sentRecently()) {
+      setStatus('limited');
+      return;
+    }
+    busy.current = true;
     setStatus('sending');
     try {
       // The body is JSON sent as plain text (UTF-8): form-style bodies come out as ??? for Arabic.
       // Plain text also keeps this a simple request, so the browser sends no preflight (the script
-      // cannot answer one) and the reply can be read.
-      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ name, email, message, lang }) });
+      // cannot answer one) and the reply can be read. `hp` is the decoy field (people leave it
+      // empty) and `t` is how long the form was open: the script drops what fails either check.
+      const payload = { name, email, message, lang, hp: String(data.get('contact_hp') ?? ''), t: Date.now() - openedAt.current };
+      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
       const reply: { ok?: boolean; error?: string } | null = await res.json().catch(() => null);
       if (reply?.ok) {
         form.reset();
+        rememberSent();
         setStatus('sent');
       } else {
         setStatus(reply?.error === 'limited' ? 'limited' : 'error');
       }
     } catch {
       setStatus('error');
+    } finally {
+      busy.current = false;
     }
   };
 
@@ -166,8 +201,12 @@ export default function ContactPage() {
             </motion.div>
 
             <motion.form {...enter(0.2)} onSubmit={send} className={`relative space-y-4 p-5 sm:p-7 ${card}`}>
-              {/* No hidden anti-bot field here: autofill can fill one in, and a real message is then
-                  dropped without a trace. The script's own limits hold back spam. */}
+              {/* Decoy for bots: people never see it. Its name is not one browsers know, and autofill is
+                  switched off for it, so a real message should not trip it. Along with the time the
+                  form was open, the script uses it to drop automated posts. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <input name="contact_hp" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+              </div>
               <label className="block text-sm font-bold text-navy">
                 {copy.name}
                 <input name="name" type="text" required maxLength={100} autoComplete="name" placeholder={copy.namePlaceholder} className={field} />

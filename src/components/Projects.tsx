@@ -367,30 +367,30 @@ export const ARTS: Record<ProjectId, () => ReactNode> = {
 export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; image?: string }>> = {
   rukn: { image: '/projects/rukn-home.webp' },
   eyas: {
-    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-12-18-21_45_35_f51f26a3.jpg',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-12-18-21_45_35_f51f26a3.webp',
   },
   dawak: {
     live: 'https://idea-team4.great-site.net/My-medicine/',
-    image: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-2026-12-18-22_18_31_fecbf4c7.jpg',
+    image: '/assets/aistudio/web/screencapture-idea-team4-great-site-net-My-medicine-2026-12-18-22_18_31_fecbf4c7.webp',
   },
   bite: { code: 'https://github.com/nadamoq/Bite', image: '/projects/bite.webp' },
   clinicflow: {
     code: 'https://github.com/nadamoq/ClinicFlow',
-    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-23_07_07_e15e4bdf.jpg',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-23_07_07_e15e4bdf.webp',
   },
   upclinic: {
-    image: '/assets/aistudio/web/Screenshot_2025-07-01_184640_8ac7cf8c.jpg',
+    image: '/assets/aistudio/web/Screenshot_2025-07-01_184640_8ac7cf8c.webp',
   },
   tasksai: {
     code: 'https://github.com/nadamoq/Smart_Task_withAi',
-    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-08-00_20_31_2898323c.jpg',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-dashboard-ai-2026-07-08-00_20_31_2898323c.webp',
   },
   inkode: {
     code: 'https://github.com/nadamoq/Inkode',
-    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.jpg',
+    image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.webp',
   },
-  abcquest: { image: '/projects/abc-quest-main.jpg' },
-  portfolio: { image: '/projects/portfolio-home.jpg' },
+  abcquest: { image: '/projects/abc-quest-main.webp' },
+  portfolio: { image: '/projects/portfolio-home.webp' },
 };
 
 /** Size the mockups are drawn at; ArtFrame scales them to the card width */

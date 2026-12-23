@@ -1,7 +1,28 @@
 rules_version = '2';
 
+// The like heart (see src/lib/likes.ts) keeps its total in one document, likes/site, field "count".
+// Anyone can read it. A write must move the count by exactly one (a like or taking it back), keep
+// it a whole number that is not negative, and touch nothing else. The first like creates the
+// document. Nothing can be deleted, and every other path is closed.
+//
+// Deploy with:  firebase deploy --only firestore:rules
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /likes/site {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count == 1;
+
+      allow update: if request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count is int
+                    && request.resource.data.count >= 0
+                    && math.abs(request.resource.data.count - resource.data.count) == 1;
+
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

@@ -28,6 +28,7 @@ message. No server and no third-party form service (so no sign-up or captcha).
 | Email header injection (`Bcc:` tricks in name or address) | Line breaks and control characters are removed from every single-line field; the address must be valid |
 | Disguised text (right-to-left override, zero-width characters) | Removed from all fields. Joiners that Arabic, Persian and Indic scripts need are kept |
 | Flooding and spam | One message a minute per sender, identical messages ignored for an hour, 20 an hour in total, and 10 emails of Gmail's daily quota always kept for you |
+| Bots posting directly | A hidden decoy field (`hp`) and the time the form was open (`t`, at least 3 seconds) are checked. The page also waits a minute between messages and ignores double clicks. **Update the script and rebuild the site together:** a page built before this change sends no `t`, and the new script rejects it |
 | Oversized or malformed requests | Dropped before parsing (20,000 characters); name 100, address 150, message 5,000 |
 | Script or HTML in your inbox | Mail is plain text only |
 | Mail sent to someone else | The recipient is fixed in the script; a request cannot change it |
