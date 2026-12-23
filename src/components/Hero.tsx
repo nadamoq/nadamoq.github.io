@@ -1,10 +1,12 @@
 import type { ReactNode, RefObject } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Hand, MousePointer2 } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { useAvailableSections } from '../lib/useAvailableSections';
 import AnimatedWords from './AnimatedWords';
 import HeroBackdrop from './HeroBackdrop';
+import IdeaBulb from './IdeaBulb';
+import { useBulbPulse } from '../lib/useBulbPulse';
 import { CONTACT_PAGE } from '../lib/paths';
 
 interface HeroProps {
@@ -39,6 +41,21 @@ function Reveal({
   );
 }
 
+/** The faint line under the slogan that tells the visitor to move the mouse; it fades away at the first move. */
+function CursorHint({ text, touch }: { text: string; touch: boolean }) {
+  const { moved } = useBulbPulse();
+  const Icon = touch ? Hand : MousePointer2;
+  return (
+    <p
+      aria-hidden="true"
+      className={`mt-3 flex items-center gap-2 text-xs text-muted transition-opacity duration-700 ${moved ? 'opacity-0' : 'opacity-100'}`}
+    >
+      <Icon className="h-3.5 w-3.5 animate-pulse text-royal" aria-hidden="true" />
+      {text}
+    </p>
+  );
+}
+
 /**
  * Hero: on wide screens "who I am" (greeting, slogan and the stack line) sits on the start side,
  * the character in the middle, and "what I do" (I build websites, with the list of what I am
@@ -50,10 +67,12 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
   const { t } = useLanguage();
   const { hero } = t;
   const available = useAvailableSections();
+  const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
   return (
     <main
       ref={stageRef}
+      data-hero-stage
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-end overflow-x-clip bg-mist pt-24 sm:pt-28"
     >
       <HeroBackdrop />
@@ -94,12 +113,16 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
           {/* The slogan comes in word by word, the soft line first, then the strong one */}
           <p className="mt-5 text-2xl leading-snug sm:text-3xl">
             <span className="hero-soft block text-navy/80">
-              <AnimatedWords key={hero.taglineSoft} text={hero.taglineSoft} delay={0.6} />
+              <AnimatedWords key={hero.taglineSoft} text={hero.taglineSoft} delay={0.6} endAdornment={<IdeaBulb />} />
             </span>
             <span className="block font-bold text-navy">
               <AnimatedWords key={hero.taglineStrong} text={hero.taglineStrong} delay={1.1} />
             </span>
           </p>
+
+          <Reveal delay={1.9}>
+            <CursorHint text={touch ? hero.touchHint : hero.cursorHint} touch={touch} />
+          </Reveal>
 
           <Reveal delay={0.24}>
             <p className="mt-5 max-w-[32ch] text-base leading-relaxed text-balance text-muted sm:text-lg">
@@ -140,7 +163,11 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
           className="relative z-10 order-3 mt-6 w-full max-w-sm xl:absolute xl:end-6 xl:top-[40%] xl:mt-0 xl:w-[340px] xl:max-w-none xl:-translate-y-1/2 xl:text-end"
         >
           <p className="text-2xl leading-snug font-bold text-balance text-navy sm:text-3xl xl:text-2xl">
-            {hero.intro}
+            {hero.intro.split('\n').map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </p>
           <aside aria-label={hero.nowLabel} className="mt-6">
             <p className="font-mono-tabular mb-3 text-[11px] text-muted ltr:uppercase ltr:tracking-[0.16em]">
@@ -165,6 +192,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
 
         {/* Middle: the character, on a soft powder-blue glow */}
         <div
+          data-hero-character
           className="relative order-2 mx-auto mt-8 w-[min(100%,520px,58svh)] select-none xl:mt-0"
           style={{ aspectRatio: characterAspect }}
         >

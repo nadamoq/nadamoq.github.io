@@ -4,6 +4,7 @@ import { Github, Mail } from 'lucide-react';
 import Header from './components/Header';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import Portrait from './components/Portrait';
 import Hl from './components/Hl';
@@ -53,7 +54,11 @@ export default function AboutPage() {
             <div className="text-center md:text-start">
               <h1 className="hero-display text-3xl font-bold text-navy sm:text-4xl">{t.name}</h1>
               <p className="mt-1 text-sm font-semibold text-royal sm:text-base">{copy.jobTitle}</p>
-              <p className="mt-4 text-base leading-loose text-muted">{copy.summary}</p>
+              {copy.summary.split('\n').map((paragraph, i) => (
+                <p key={paragraph} className={`${i === 0 ? 'mt-4' : 'mt-3'} text-base leading-loose text-muted`}>
+                  {paragraph}
+                </p>
+              ))}
               <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
                 <a href={CONTACT_PAGE} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-royal">
                   <Mail className="h-4 w-4" aria-hidden="true" />
@@ -104,6 +109,7 @@ export default function AboutPage() {
         </div>
       </main>
       <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <FloatingActions />
       <Footer />
     </>
   );

@@ -32,7 +32,9 @@ export interface HeroCopy {
   ctaSecondary: string;
   nowLabel: string;
   now: { title: string; meta: string }[];
+  /** The faint line under the slogan, for a mouse and for a touch screen */
   cursorHint: string;
+  touchHint: string;
 }
 
 /** Copy for the process section under the hero: how a project goes from idea to a working system. */
@@ -47,7 +49,7 @@ export interface ProcessCopy {
 }
 
 /** Which mockup the demo window draws for a project (see Projects.tsx) */
-export type ProjectId = 'rukn' | 'eyas' | 'clinicflow' | 'upclinic' | 'dawak' | 'bite' | 'tasksai' | 'inkode';
+export type ProjectId = 'rukn' | 'eyas' | 'clinicflow' | 'upclinic' | 'dawak' | 'bite' | 'tasksai' | 'inkode' | 'abcquest' | 'portfolio';
 
 /** One project in the projects section */
 export interface ProjectItem {
@@ -96,7 +98,7 @@ export interface ProjectsCopy {
   prev: string;
   next: string;
   /** The gallery with every project (ProjectsGallery.tsx) */
-  all: { label: string; title: string; intro: string; viewAll: string; filterLabel: string; filterAll: string };
+  all: { label: string; title: string; viewAll: string; filterLabel: string; filterAll: string };
   items: ProjectItem[];
 }
 
@@ -250,15 +252,13 @@ export interface Dictionary {
     error: string;
     /** Under the button when the form opens the visitor's email app (no send address is set up) */
     note: string;
-    /** Under the button when the form sends the message itself */
-    noteDirect: string;
     /** Starts the email's subject line; the sender's name follows */
     subject: string;
   };
   /** The experience page's heading (ExperiencePage.tsx) */
   experiencePage: { title: string; intro: string };
   /** The footer under every page (Footer.tsx) */
-  footer: { toTop: string };
+  footer: { toTop: string; like: string; unlike: string; likeHint: string };
   /** About me */
   about: AboutCopy;
   /** Skills section */
@@ -295,7 +295,7 @@ export const translations: Record<Lang, Dictionary> = {
       badge: 'مهندسة برمجيات × مطوّرة Backend',
       greeting: 'أهلاً، أنا',
       firstName: 'ندى',
-      intro: 'أبني أنظمة Backend وواجهات API',
+      intro: 'أُهندس الحلول\nلتكبر مع أفكارك',
       taglineSoft: 'عيني على فكرتك،',
       taglineStrong: 'وبإيدي أحوّلها لواقع.',
       sub: 'تطبيقات ويب، لوحات تحكم، وحلول برمجية كلها بمكان واحد.',
@@ -304,9 +304,10 @@ export const translations: Record<Lang, Dictionary> = {
       nowLabel: 'أعمل عليه الآن',
       now: [
         { title: 'Rukn', meta: 'منصة تأجير عقارات · Laravel API' },
-        { title: 'موقعي الشخصي', meta: 'React · TypeScript' },
+        { title: 'موقعي الشخصي', meta: 'بورتفوليو ثنائي اللغة · React · TypeScript' },
       ],
-      cursorHint: 'حرّك الماوس لتلقي التحية',
+      cursorHint: 'حرّك الماوس وشوف',
+      touchHint: 'المس الشاشة وشوف',
     },
     process: {
       label: 'الرحلة',
@@ -335,7 +336,7 @@ export const translations: Record<Lang, Dictionary> = {
           tag: 'Laravel · الاختبار',
         },
       ],
-      closing: 'نتيجة نظيفة… بجودة عالية… ونظام مستقر.',
+      closing: 'نتيجة متقنة… بجودة عالية… ونظام مستقر.',
       scrollHint: 'كمّلي التمرير',
     },
     projects: {
@@ -365,8 +366,7 @@ export const translations: Record<Lang, Dictionary> = {
       next: 'المشروع التالي',
       all: {
         label: 'كل المشاريع',
-        title: 'كل اللي *بنيته* بمكان واحد.',
-        intro: 'فلترة حسب التقنية، ولكل مشروع دوري فيه وروابطه.',
+        title: 'جزء من اللي *بنيته* بمكان واحد.',
         viewAll: 'شوف كل المشاريع',
         filterLabel: 'فلترة حسب التقنية',
         filterAll: 'الكل',
@@ -407,7 +407,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'ClinicFlow',
           kind: 'Dental Clinic Management System · إدارة العيادات الجامعية',
           text: 'نظام رقمي متكامل لتنظيم عمليات العيادات الجامعية لطب الأسنان، يربط الجوانب الإدارية والسريرية والتعليمية ضمن منظومة واحدة. يوفّر إدارة مركزية للمرضى والمواعيد والإجراءات العلاجية وتقييم الطلبة، مع صلاحيات متعددة وواجهات API ومعالجة خلفية للمهام.',
-          role: 'تطوير Backend وAPI · Laravel',
+          role: 'Full-stack',
           year: '',
           stack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Laravel Fortify', 'JavaScript', 'Bootstrap', 'AJAX'],
           highlights: [
@@ -422,7 +422,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'UP Clinic',
           kind: 'Smarter Clinical Management, Better Learning · مشروع تخرج جامعي',
           text: 'نظام رقمي متكامل لإدارة العيادات الجامعية، يربط بين الطلاب والأطباء والإدارة ضمن بيئة موحدة لتنظيم الحجوزات ومتابعة الحالات السريرية. يتيح النظام للطلاب حجز مرضى محددين، مع توفير ملف سريري خاص لكل طالب يوثق حالاته ونتائجه وعلاماته الأكاديمية، إلى جانب أدوات إدارية لإدارة الطلاب والأطباء وتنظيم العمليات داخل العيادات.',
-          role: 'فريق من 5 مطورين',
+          role: 'تحليل المتطلبات وتنفيذ الواجهات والاختبارات',
           year: '2025',
           stack: ['React.js', 'Node.js'],
           highlights: [
@@ -437,7 +437,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'دواك بإيدك',
           kind: 'My Medicine · البحث عن الأدوية وإدارة الصيدليات',
           text: 'منصة ذكية تربط الباحثين عن الأدوية بالصيدليات لمعرفة أماكن توفر الدواء وكمياته عبر خريطة تفاعلية وحجزه مباشرة، وتمنح الصيادلة نظاماً متكاملاً لإدارة المخزون وتواريخ انتهاء الصلاحية.',
-          role: 'Full-stack',
+          role: 'Backend Developer',
           year: '',
           stack: ['Laravel', 'MySQL', 'REST API'],
           highlights: [
@@ -492,6 +492,36 @@ export const translations: Record<Lang, Dictionary> = {
             'إدارة الصلاحيات والمستخدمين (RBAC)',
           ],
         },
+        {
+          id: 'abcquest',
+          title: 'ABC Quest',
+          kind: 'لعبة تفاعلية لتعلّم الحروف والكلمات ونطقها',
+          text: 'لعبة ويب تفاعلية بنيتها لعميل لتعليم حروف اللغة الإنجليزية وكلماتها ونطقها، وصُمّمت بأسلوب شبيه بلعبة ماريو حسب طلب العميل. يتحكم اللاعب ببطل صغير يقفز ليلتقط الحرف الصحيح من الكلمة المعروضة أعلى الشاشة، وكل خطوة مدعومة بالصوت والتحفيز ومؤثرات مختلفة للإجابة الصحيحة والخاطئة. تدعم الجوال بأزرار تحكم على الشاشة للقفز واختيار الحرف الصحيح.',
+          role: 'Web Developer',
+          year: '',
+          stack: ['HTML', 'CSS', 'JavaScript'],
+          highlights: [
+            'وضعان للّعب: التعلّم وتحدّي الذاكرة',
+            'نطق صوتي للحروف والكلمات والجمل',
+            'تدعم الجوال بأزرار للقفز واختيار الحرف',
+            'نقاط ونجوم ومؤثرات صوتية للصح والخطأ',
+          ],
+        },
+        {
+          id: 'portfolio',
+          title: 'Nada Portfolio · بورتفوليو ندى',
+          kind: 'موقعي الشخصي · بورتفوليو ثنائي اللغة',
+          text: 'موقعي الشخصي الذي صمّمته وبنيته بنفسي ليعرّف بي وبأعمالي بهوية رقمية واضحة. الشخصية فيه هي شخصيتي أنا، وعيناها تتبعان المصباح الذي يرمز للفكرة، ليدعم شعاري «عيني على فكرتك، وبإيدي أحوّلها لواقع»، واللابتوب الذي أمامها يحمل شعاري. الموقع بلغتين (عربي وإنجليزي)، فيه زر إعجاب مربوط بـ Firebase، ونموذج تواصل تصل رسائله إلى بريدي، وصفحة خاصة لكل مشروع.',
+          role: 'Designer & Developer',
+          year: '',
+          stack: ['React', 'TypeScript', 'Tailwind', 'Firebase'],
+          highlights: [
+            'شخصيتي أنا، وعيناها تتبعان مصباح الفكرة',
+            'شعار مصمَّم ليناسب هويتي الرقمية',
+            'زر إعجاب بعدّاد عام مربوط بـ Firebase',
+            'نموذج تواصل تصل رسائله إلى بريدي',
+          ],
+        },
       ],
     },
     contactPage: {
@@ -515,7 +545,6 @@ export const translations: Record<Lang, Dictionary> = {
       limited: "ما انبعتت: إمّا بعتّ رسالة قبل شوي أو هاي الرسالة انبعتت من قبل. استنى دقيقة وجرّب كمان مرة.",
       error: "صار خطأ بالإرسال. جرّب كمان مرة أو ابعتلي على الإيميل مباشرة.",
       note: "الزر بيفتح تطبيق الإيميل عندك والرسالة جاهزة، وبتبعتها من هناك.",
-      noteDirect: "رسالتك بتوصلني على الإيميل مباشرة.",
       subject: "رسالة من الموقع —",
     },
     experiencePage: {
@@ -524,10 +553,14 @@ export const translations: Record<Lang, Dictionary> = {
     },
     footer: {
       toTop: 'لفوق',
+      like: 'عجبني الموقع',
+      unlike: 'إلغاء الإعجاب',
+      likeHint: 'إذا عجبك الموقع، ادعمني واضغط لايك بالزاوية.',
     },
     about: {
-      jobTitle: "مهندسة برمجيات · مطوّرة Backend بـ Laravel",
-      summary: "خريجة هندسة برمجيات ومطوّرة Backend متخصصة في PHP و Laravel وبناء RESTful APIs. بهتم بالكود النظيف وأنماط التصميم وتحسين قواعد البيانات، وبشتغل على ربط خدمات الذكاء الاصطناعي.",
+      jobTitle: "مطوّرة ويب",
+      summary:
+        "أُهندس الحلول البرمجية من الفكرة إلى التنفيذ. مهندسة برمجيات أعمل على تطوير تطبيقات الويب وبناء حلول تقنية متكاملة، باستخدام مجموعة من التقنيات والأدوات، من PHP وLaravel إلى تطوير واجهات RESTful APIs وتكامل الأنظمة.\nأهتم بالتفاصيل التي تصنع الفرق؛ من هندسة البرمجيات والكود النظيف، إلى تصميم قواعد البيانات وتحسين الأداء، واستكشاف آفاق الذكاء الاصطناعي.",
       contact: "تواصل معي",
       jump: { story: "قصتي", experience: "خبراتي", certificates: "شهاداتي" },
       storyTitle: "قصتي",
@@ -565,7 +598,7 @@ export const translations: Record<Lang, Dictionary> = {
     },
     experience: {
       label: 'تاريخي العملي والأكاديمي',
-      title: 'من أول سطر كود… لقيادة الـ *Backend*.',
+      title: 'رحلتي *المهنية والتقنية*.',
       intro: 'الأدوار اللي اشتغلت فيها، وشو بنيت فيها، والتقنيات اللي استخدمتها، وآخرها دراستي الأكاديمية.',
       types: {
         work: 'عمل',
@@ -621,6 +654,20 @@ export const translations: Record<Lang, Dictionary> = {
             "إشعارات فورية بـ Pusher و Queues",
           ],
           stack: ['Laravel', 'Sanctum', 'Fortify', 'Pusher', 'Queues', 'Docker', 'Nginx', 'GitHub Actions'],
+        },
+        {
+          period: 'مارس 2026 – أبريل 2026',
+          type: 'training',
+          role: 'تدريب العمل الحر وريادة الأعمال',
+          org: 'شباب بلا حدود · Youth Without Borders (YWB) · مركز الابتكار للشباب',
+          text: 'مشاركة في برنامج تدريبي شامل في مركز الابتكار للشباب لتطوير المهارات المهنية والتقنية وريادة الأعمال، مع تعرّف عملي على العمل الحر وفرص العمل الرقمي، وبناء العلامة الشخصية، وتطوير الأعمال، والتواصل، وإدارة الوقت، بهدف رفع فرص التوظيف والاستعداد للعمل المستقل.',
+          points: [
+            'التعرّف عملياً على العمل الحر وفرص العمل الرقمي',
+            'بناء العلامة الشخصية وتطوير الأعمال',
+            'تطوير مهارات التواصل وإدارة الوقت',
+            'الاستعداد للعمل المستقل ورفع فرص التوظيف',
+          ],
+          stack: ['Freelancing', 'Entrepreneurship', 'Personal Branding', 'Business Development', 'Communication', 'Time Management'],
         },
         {
           period: '2025',
@@ -710,6 +757,16 @@ export const translations: Record<Lang, Dictionary> = {
           role: 'Backend Software Engineer · من نفس الفريق',
           text: 'Nada is one of the strongest backend developers I’ve worked with. I trust her technical judgment, and I’ve seen the care she puts into getting even the smallest details right. If I needed someone to take ownership of a complex backend project, Nada would be my first choice.',
         },
+        {
+          name: 'حسام الدين محيسن',
+          role: 'مدير التسويق الرقمي وإدارة المشاريع · مرشد ندى',
+          text: 'المهندسة ندى من المهندسات في البرمجيات الرائعات وطموحة ومتابعة لكل جديد ولديها أعمال رائعة وحلول متقنة أنصح بالتعامل معها وأرجو لها التوفيق',
+        },
+        {
+          name: 'Husam B.',
+          role: 'عميل',
+          text: 'ندى فهمت العمل كويس وانجزته أسرع مما توقعت وسيكون هناك تعاونات اخرى',
+        },
       ],
     },
     contact: {
@@ -744,7 +801,7 @@ export const translations: Record<Lang, Dictionary> = {
       badge: 'Software Engineer × Back-End Developer',
       greeting: "Hi, I'm",
       firstName: 'Nada',
-      intro: 'I build back-end systems and APIs',
+      intro: 'I engineer solutions\nthat grow with your ideas',
       taglineSoft: 'Eyes on your idea,',
       taglineStrong: 'hands on the build.',
       sub: 'Web apps, dashboards, and software solutions all in one place.',
@@ -753,9 +810,10 @@ export const translations: Record<Lang, Dictionary> = {
       nowLabel: 'Building right now',
       now: [
         { title: 'Rukn', meta: 'Rental platform · Laravel API' },
-        { title: 'My portfolio', meta: 'React · TypeScript' },
+        { title: 'My portfolio', meta: 'Bilingual portfolio · React · TypeScript' },
       ],
-      cursorHint: 'Move your cursor to say hi',
+      cursorHint: 'Move your mouse and see',
+      touchHint: 'Touch the screen and see',
     },
     process: {
       label: 'The process',
@@ -784,7 +842,7 @@ export const translations: Record<Lang, Dictionary> = {
           tag: 'Laravel · Testing',
         },
       ],
-      closing: 'A clean result… built to a high standard… and stable.',
+      closing: 'A polished result… built to a high standard… and stable.',
       scrollHint: 'Keep scrolling',
     },
     projects: {
@@ -814,8 +872,7 @@ export const translations: Record<Lang, Dictionary> = {
       next: 'Next project',
       all: {
         label: 'All projects',
-        title: 'Everything I’ve *built*, in one place.',
-        intro: 'Filter by technology. Each project shows my role and its links.',
+        title: 'Part of what I’ve *built*, in one place.',
         viewAll: 'See all projects',
         filterLabel: 'Filter by technology',
         filterAll: 'All',
@@ -856,7 +913,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'ClinicFlow',
           kind: 'Dental Clinic Management System',
           text: 'A comprehensive digital system designed to streamline dental university clinic operations by connecting administrative workflows with clinical training activities. Provides centralized patient and appointment management, clinical procedure tracking, student evaluations, role-based access, REST APIs, and automated background workflows.',
-          role: 'Back-End & API · Laravel',
+          role: 'Full-stack',
           year: '',
           stack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Laravel Fortify', 'JavaScript', 'Bootstrap', 'AJAX'],
           highlights: [
@@ -871,7 +928,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'UP Clinic',
           kind: 'Smarter Clinical Management, Better Learning · University Graduation Project',
           text: 'An integrated university clinic management platform connecting students, supervising doctors, and administration in one unified system to organize bookings and track clinical cases. Enables students to reserve assigned patients and build a dedicated clinical portfolio documenting cases, evaluations, and grades alongside management tools for students, doctors, and daily clinic operations.',
-          role: 'Team of 5 developers',
+          role: 'Requirements analysis, UI implementation & testing',
           year: '2025',
           stack: ['React.js', 'Node.js'],
           highlights: [
@@ -886,7 +943,7 @@ export const translations: Record<Lang, Dictionary> = {
           title: 'Dawak Bi-Idak',
           kind: 'My Medicine · Medicine Search & Pharmacy Platform',
           text: 'A smart platform connecting patients with pharmacies to check medicine availability and stock on an interactive map and reserve directly, paired with an inventory and expiry tracking system for pharmacists.',
-          role: 'Full-stack',
+          role: 'Backend Developer',
           year: '',
           stack: ['Laravel', 'MySQL', 'REST API'],
           highlights: [
@@ -941,6 +998,36 @@ export const translations: Record<Lang, Dictionary> = {
             'Role-Based Access Control (RBAC)',
           ],
         },
+        {
+          id: 'abcquest',
+          title: 'ABC Quest',
+          kind: 'Interactive game for learning letters, words and pronunciation',
+          text: 'An interactive web game I built for a client to teach English letters, words and how to pronounce them, designed in a Mario-like style at the client’s request. The player steers a small hero who jumps to catch the right letter of the word shown at the top of the screen, with sound, encouragement and different effects for right and wrong answers at every step. It works on phones, with on-screen controls for jumping and choosing the right letter.',
+          role: 'Web Developer',
+          year: '',
+          stack: ['HTML', 'CSS', 'JavaScript'],
+          highlights: [
+            'Two modes: learning and a memory challenge',
+            'Spoken letters, words and sentences',
+            'Phone-friendly: buttons to jump and pick the letter',
+            'Points, stars and sound effects for right and wrong',
+          ],
+        },
+        {
+          id: 'portfolio',
+          title: 'Nada Portfolio · بورتفوليو ندى',
+          kind: 'My personal site · a bilingual portfolio',
+          text: 'My personal website, which I designed and built myself to introduce me and my work with a clear digital identity. The character on it is me, and her eyes follow the bulb that stands for the idea, backing my line “Eyes on your idea, hands on the build”, while the laptop in front of her carries my logo. The site comes in two languages (Arabic and English), with a like button wired to Firebase, a contact form whose messages reach my email, and a page for every project.',
+          role: 'Designer & Developer',
+          year: '',
+          stack: ['React', 'TypeScript', 'Tailwind', 'Firebase'],
+          highlights: [
+            'The character is me, and her eyes follow the idea bulb',
+            'A logo designed to fit my digital identity',
+            'A like button with a public counter on Firebase',
+            'A contact form whose messages reach my email',
+          ],
+        },
       ],
     },
     contactPage: {
@@ -964,7 +1051,6 @@ export const translations: Record<Lang, Dictionary> = {
       limited: "Not sent: you sent a message a moment ago, or this exact message was already sent. Wait a minute and try again.",
       error: "Something went wrong sending it. Try again, or email me directly.",
       note: "The button opens your email app with the message ready; you send it from there.",
-      noteDirect: "Your message comes straight to my inbox.",
       subject: "Message from your site —",
     },
     experiencePage: {
@@ -973,10 +1059,14 @@ export const translations: Record<Lang, Dictionary> = {
     },
     footer: {
       toTop: 'Back to top',
+      like: 'I like this site',
+      unlike: 'Remove my like',
+      likeHint: 'If you like the site, support me and tap the like in the corner.',
     },
     about: {
-      jobTitle: "Software Engineer · Laravel Back-End Developer",
-      summary: "Software engineering graduate and back-end developer specializing in PHP, Laravel and RESTful APIs. I care about clean code, design patterns and well-tuned databases, and I integrate AI services.",
+      jobTitle: "Web Developer",
+      summary:
+        "I engineer software solutions from idea to delivery. As a software engineer, I develop web applications and build complete technical solutions with a range of technologies and tools, from PHP and Laravel to RESTful APIs and system integration.\nI care about the details that make the difference: from software engineering and clean code to database design and performance tuning, and exploring what AI can do.",
       contact: "Get in touch",
       jump: { story: "My story", experience: "Experience", certificates: "Certificates" },
       storyTitle: "My story",
@@ -1014,7 +1104,7 @@ export const translations: Record<Lang, Dictionary> = {
     },
     experience: {
       label: 'Experience & education',
-      title: 'From my first line of code… to leading the *backend*.',
+      title: 'My *professional and technical* journey.',
       intro: 'The roles I have had, what I built in them, the tools I used, and finally my academic foundation.',
       types: {
         work: 'Work',
@@ -1070,6 +1160,20 @@ export const translations: Record<Lang, Dictionary> = {
             "Real-time notifications with Pusher and queues",
           ],
           stack: ['Laravel', 'Sanctum', 'Fortify', 'Pusher', 'Queues', 'Docker', 'Nginx', 'GitHub Actions'],
+        },
+        {
+          period: 'Mar 2026 – Apr 2026',
+          type: 'training',
+          role: 'Freelancing & Entrepreneurship Training',
+          org: 'Youth Without Borders (YWB) · Youth Innovation Hub',
+          text: 'Took part in a comprehensive training program at the Youth Innovation Hub, focused on developing professional, technical, and entrepreneurial skills. Gained practical exposure to freelancing, digital work opportunities, personal branding, business development, communication, and time management, with an emphasis on improving employability and preparing for independent work.',
+          points: [
+            'Practical exposure to freelancing and digital work opportunities',
+            'Personal branding and business development',
+            'Communication and time management skills',
+            'Improving employability and preparing for independent work',
+          ],
+          stack: ['Freelancing', 'Entrepreneurship', 'Personal Branding', 'Business Development', 'Communication', 'Time Management'],
         },
         {
           period: '2025',
@@ -1158,6 +1262,16 @@ export const translations: Record<Lang, Dictionary> = {
           name: 'Ahmed Hasan',
           role: 'Backend Software Engineer · Same team',
           text: 'Nada is one of the strongest backend developers I’ve worked with. I trust her technical judgment, and I’ve seen the care she puts into getting even the smallest details right. If I needed someone to take ownership of a complex backend project, Nada would be my first choice.',
+        },
+        {
+          name: 'حسام الدين محيسن',
+          role: 'Digital Marketing & Project Manager · Nada’s Mentor',
+          text: 'المهندسة ندى من المهندسات في البرمجيات الرائعات وطموحة ومتابعة لكل جديد ولديها أعمال رائعة وحلول متقنة أنصح بالتعامل معها وأرجو لها التوفيق',
+        },
+        {
+          name: 'Husam B.',
+          role: 'Client',
+          text: 'Nada understood the work well and delivered it faster than I expected. There will be more collaborations to come.',
         },
       ],
     },

@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { projectHref } from '../lib/paths';
+import { homeProjects } from '../lib/homeProjects';
 import { ARTS, ArtFrame, LINKS } from './Projects';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -17,7 +18,7 @@ export default function ProjectsSwipe() {
   const { t } = useLanguage();
   const copy = t.projects;
   const reduce = useReducedMotion();
-  const items = copy.items;
+  const items = homeProjects(copy.items);
   const rowRef = useRef<HTMLUListElement>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [index, setIndex] = useState(0);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,6 +11,7 @@ import { useLanguage, type ProjectId } from '../i18n';
 import { ARTS, ArtFrame, LINKS, TABS } from './Projects';
 import { PROJECTS_PAGE, projectHref } from '../lib/paths';
 import Hl from './Hl';
+import { homeProjects } from '../lib/homeProjects';
 import ProjectsSwipe from './ProjectsSwipe';
 import Sparkles from './Sparkles';
 
@@ -45,7 +46,11 @@ export default function ProjectsPlayer() {
   const isRtl = lang === 'ar';
   const [index, setIndex] = useState(0);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const items = copy.items;
+  // The screenshot only starts scrolling once the screen is in view, so it always begins at the top
+  // of the page (running it from page load would leave it part-way down by the time she scrolls here)
+  const screenRef = useRef<HTMLDivElement>(null);
+  const screenSeen = useInView(screenRef, { amount: 0.5 });
+  const items = homeProjects(copy.items);
   const item = items[Math.min(index, items.length - 1)];
 
   // If the list shrinks (another language, fewer items), stay inside it
@@ -141,7 +146,7 @@ export default function ProjectsPlayer() {
                 </div>
 
                 {/* The page. The loading line runs along its top edge whenever the project changes. */}
-                <div id="player-screen" role="tabpanel" aria-live="polite" className="relative aspect-[560/360] w-full overflow-hidden bg-mist">
+                <div ref={screenRef} id="player-screen" role="tabpanel" aria-live="polite" className="relative aspect-[560/360] w-full overflow-hidden bg-mist">
                   {!reduce && (
                     <motion.span
                       key={`load-${item.id}`}
@@ -167,6 +172,7 @@ export default function ProjectsPlayer() {
                           src={links.image}
                           alt=""
                           decoding="async"
+                          data-play={screenSeen}
                           className="player-shot absolute inset-0 h-full w-full object-cover object-top"
                         />
                       ) : (

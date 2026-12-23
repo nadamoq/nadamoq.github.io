@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import Hl from './components/Hl';
 import { useLanguage } from './i18n';
@@ -191,11 +192,12 @@ export default function ContactPage() {
                 <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                 {status === 'sending' ? copy.sending : copy.send}
               </button>
-              <p className="text-center text-xs leading-relaxed text-muted">{ENDPOINT ? copy.noteDirect : copy.note}</p>
+              {!ENDPOINT && <p className="text-center text-xs leading-relaxed text-muted">{copy.note}</p>}
             </motion.form>
           </div>
         </div>
       </main>
+      <FloatingActions />
       <Footer />
     </>
   );

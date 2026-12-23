@@ -1,8 +1,8 @@
 import { useReducedMotion } from 'motion/react';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Github, Heart, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { CONTACT } from '../lib/contact';
-import { ABOUT_PAGE, CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib/paths';
+import { LIKES_ENABLED } from '../lib/likes';
 
 /** The top edge: one flowing stroke in the manner of the N logo, across the whole width.
  * (viewBox 1440 x 100, stretched to fit) */
@@ -11,18 +11,12 @@ const EDGE = 'M0 74 C 150 74, 210 18, 330 22 S 520 96, 690 78 S 910 6, 1080 26 S
 /**
  * The end of every page: a navy band whose top edge is the logo's flowing line, finished with the
  * logo's diamond node. On it, my own slogan signs the page, with
- * the page links, the contact icons and one line of copyright.
+ * a line asking for a like, the contact icons and one line of copyright.
  */
 export default function Footer() {
   const { t } = useLanguage();
   const copy = t.footer;
   const reduce = useReducedMotion();
-  const pages = [
-    { label: t.nav.about, href: ABOUT_PAGE },
-    { label: t.nav.experience, href: EXPERIENCE_PAGE },
-    { label: t.nav.projects, href: PROJECTS_PAGE },
-    { label: t.nav.contact, href: CONTACT_PAGE },
-  ];
   const links = [
     { label: 'GitHub', href: CONTACT.github, Icon: Github },
     { label: 'LinkedIn', href: CONTACT.linkedin, Icon: Linkedin },
@@ -58,20 +52,16 @@ export default function Footer() {
           </span>
         </p>
 
-        <nav aria-label={t.navLabel} className="mt-6">
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            {pages.map((page, i) => (
-              <li key={page.href} className="flex items-center gap-5">
-                {i > 0 && <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 rounded-[2px] bg-royal-light/50 max-sm:hidden" />}
-                <a href={page.href} className="rounded-md text-sm font-medium text-ice/85 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                  {page.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mx-auto mt-7 max-w-[960px] border-t border-white/10 pt-5">
+        {/* Right under the line, in the middle. Only when the like heart is on the page, since the line points at it */}
+        {LIKES_ENABLED && (
+          <p className="mb-5 flex items-center justify-center gap-2 text-sm text-ice/80">
+            <Heart className="h-4 w-4 shrink-0 fill-rose-400 text-rose-400" aria-hidden="true" />
+            {copy.likeHint}
+          </p>
+        )}
 
-        <div className="mx-auto mt-7 flex max-w-[960px] flex-col-reverse items-center gap-4 border-t border-white/10 pt-5 sm:flex-row sm:justify-between">
+        <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
           <p className="text-xs text-ice/60">
             © <bdi>{new Date().getFullYear()}</bdi> {t.name}
           </p>
@@ -98,6 +88,7 @@ export default function Footer() {
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
+        </div>
         </div>
       </div>
     </footer>

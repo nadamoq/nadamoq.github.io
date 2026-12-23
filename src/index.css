@@ -486,7 +486,8 @@ section[id] {
   }
 }
 
-.player-shot {
+/* It runs only while the screen is on view (data-play), so it always starts from the top */
+.player-shot[data-play="true"] {
   animation: player-scroll 14s ease-in-out 1s infinite alternate;
 }
 

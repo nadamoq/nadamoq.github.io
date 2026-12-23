@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { currentBulbPoint, isLoaderDone, touchBulb } from '../lib/bulbStory';
 
 /** Things that light the bulb up on hover. */
 const INTERACTIVE =
@@ -21,11 +22,53 @@ export default function BulbCursor() {
 
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    if (!fine.matches) return;
-
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const el = wrapRef.current;
     if (!el) return;
+
+    if (!fine.matches) {
+      // No mouse (phone, tablet): on the home page the bulb drifts around the character on its own,
+      // and follows a finger while it is on the screen. Everywhere else there is no bulb.
+      const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+      const character = document.querySelector<HTMLElement>('[data-hero-character]');
+      if (!stage || !character) return;
+
+      let bx = 0;
+      let by = 0;
+      let started = false;
+      let frame = 0;
+
+      const onTouch = (e: PointerEvent) => {
+        if (e.pointerType === 'mouse') return;
+        touchBulb.x = e.clientX;
+        touchBulb.y = e.clientY;
+        touchBulb.until = performance.now() + 3500;
+      };
+      const loop = () => {
+        const stageRect = stage.getBoundingClientRect();
+        const onScreen = stageRect.bottom > 160 && stageRect.top < window.innerHeight * 0.85;
+        const p = currentBulbPoint(performance.now(), character.getBoundingClientRect(), reduceMotion);
+        if (!started) {
+          bx = p.x;
+          by = p.y;
+          started = true;
+        }
+        bx += (p.x - bx) * 0.14;
+        by += (p.y - by) * 0.14;
+        el.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
+        el.dataset.visible = String(onScreen && isLoaderDone());
+        frame = requestAnimationFrame(loop);
+      };
+
+      window.addEventListener('pointerdown', onTouch, { passive: true });
+      window.addEventListener('pointermove', onTouch, { passive: true });
+      frame = requestAnimationFrame(loop);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('pointerdown', onTouch);
+        window.removeEventListener('pointermove', onTouch);
+      };
+    }
 
     const root = document.documentElement;
     root.classList.add('bulb-active');

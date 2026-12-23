@@ -4,6 +4,8 @@ interface LogoProps {
    * mark: a heavier cut for small sizes (header), where the thin lines of the full logo would vanish.
    */
   variant?: 'full' | 'mark';
+  /** dark: the mark recolored for a navy background (only used by the mark variant) */
+  tone?: 'light' | 'dark';
   className?: string;
   /** Accessible name. Leave it out when the name is already written next to the logo. */
   title?: string;
@@ -38,8 +40,28 @@ function Node({ cx, cy, size, className }: { cx: number; cy: number; size: numbe
  * Blue for the supporting traces, Royal Blue for the end node. The glow and the white strokes of
  * the original are for dark backgrounds, so they are not used here.
  */
-export default function Logo({ variant = 'full', className, title }: LogoProps) {
+export default function Logo({ variant = 'full', tone = 'light', className, title }: LogoProps) {
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true as const };
+
+  if (variant === 'mark' && tone === 'dark') {
+    return (
+      <svg
+        viewBox="144 166 306 218"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        focusable="false"
+        {...a11y}
+      >
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d={TAIL_STROKE} strokeWidth={10} className="stroke-steel" />
+          <path d={SECOND_STROKE} strokeWidth={9} className="stroke-royal-light" />
+          <path d={MAIN_STROKE} strokeWidth={16} className="stroke-white" />
+        </g>
+        <Node cx={166} cy={362} size={28} className="fill-powder" />
+        <Node cx={432} cy={192} size={30} className="fill-sand" />
+      </svg>
+    );
+  }
 
   if (variant === 'mark') {
     return (

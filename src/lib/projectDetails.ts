@@ -528,6 +528,246 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
       ],
     },
   },
+  abcquest: {
+    tagline: 'Learn the letters. Hear them. Play with them.',
+    overview: {
+      ar: [
+        'لعبة ويب تفاعلية بنيتها لعميل لمساعدة المتعلّمين على إتقان حروف اللغة الإنجليزية وكلماتها ونطقها، من خلال اللعب بدل الحفظ الجاف، وبأسلوب شبيه بلعبة ماريو حسب طلب العميل.',
+        'يتحكم اللاعب ببطل صغير يتحرك ويقفز ليصطدم بمكعب الحرف الصحيح من الكلمة المعروضة أعلى الشاشة، وكل خطوة مدعومة بالصوت والتحفيز، مع مؤثرات مختلفة للإجابة الصحيحة والخاطئة.',
+        'تدعم اللعبة الجوال بأزرار تحكم على الشاشة للحركة والقفز واختيار الحرف الصحيح، فتشتغل بالسهولة نفسها على الكمبيوتر والهاتف.',
+      ],
+      en: [
+        'An interactive web game I built for a client to help learners master English letters, words and pronunciation by playing instead of memorizing, in a Mario-like style at the client’s request.',
+        'The player moves and jumps a small hero to hit the block with the right letter of the word shown at the top of the screen. Every step is backed by sound and encouragement, with different effects for right and wrong answers.',
+        'The game works on phones, with on-screen buttons for moving, jumping and choosing the right letter, so it plays as easily on a phone as on a computer.',
+      ],
+    },
+    features: {
+      ar: [
+        { title: 'وضعان للّعب', text: 'وضع التعلّم لاكتشاف الحروف والكلمات، وتحدّي الذاكرة لاختبار ما تعلّمه اللاعب.' },
+        { title: 'نطق صوتي', text: 'زر لسماع الحرف، وآخر لسماع الكلمة والجملة، مع النطق بالعربية بجانب كل حرف.' },
+        { title: 'دليل الحروف A–Z', text: 'شبكة بكل الحروف تعرض ما أتقنه اللاعب منها (مثلاً 14 من 26)، وبالضغط على أي حرف يفتح مختبره.' },
+        { title: 'مختبر الحرف', text: 'كل حرف له كلمة مثال بجملتها وترجمتها، وكلمات إضافية، وملاحظة عن نطقه مثل الحروف الصامتة.' },
+        { title: 'تدرّب على الرسم', text: 'لوحة لرسم الحرف فوق خط إرشادي، بالشكل الكبير أو الصغير، مع زر لمسح اللوحة.' },
+        { title: 'تحفيز ومؤثرات', text: 'أرواح ونجوم ومضاعِف نقاط وأفضل نتيجة، مع أصوات مختلفة للإجابة الصحيحة والخاطئة.' },
+        { title: 'يعمل على الجوال', text: 'أزرار على الشاشة للتحرك والقفز واختيار الحرف الصحيح.' },
+      ],
+      en: [
+        { title: 'Two game modes', text: 'A learning mode to discover letters and words, and a memory challenge to test what the player learned.' },
+        { title: 'Spoken pronunciation', text: 'One button plays the letter, another plays the word and the sentence, with the Arabic pronunciation shown beside each letter.' },
+        { title: 'A–Z letter guide', text: 'A grid of every letter showing which ones the player has mastered (for example 14 of 26); tapping a letter opens its lab.' },
+        { title: 'Letter lab', text: 'Each letter has an example word with its sentence and translation, extra words, and a note on how it sounds, such as silent letters.' },
+        { title: 'Drawing practice', text: 'A board to trace the letter over a guide line, in capital or small form, with a button to clear it.' },
+        { title: 'Motivation and effects', text: 'Lives, stars, a score multiplier and a best score, with different sounds for right and wrong answers.' },
+        { title: 'Works on phones', text: 'On-screen buttons to move, jump and pick the right letter.' },
+      ],
+    },
+    stackGroups: {
+      ar: [
+        { category: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML5 (Canvas)', 'CSS'] },
+        { category: 'Frontend', items: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'] },
+        { category: 'Browser APIs', items: ['Web Audio API', 'Web Speech API'] },
+      ],
+      en: [
+        { category: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML5 (Canvas)', 'CSS'] },
+        { category: 'Frontend', items: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'] },
+        { category: 'Browser APIs', items: ['Web Audio API', 'Web Speech API'] },
+      ],
+    },
+    shots: [
+      {
+        src: '/projects/abc-quest-main.jpg',
+        title: { ar: 'اللعب', en: 'Gameplay' },
+        caption: {
+          ar: 'الكلمة أعلى الشاشة بمعناها، والبطل يقفز لالتقاط الحرف الصحيح، مع رسالة فورية للإجابة الصحيحة وأزرار التحكم على الشاشة.',
+          en: 'The word sits at the top with its meaning, and the hero jumps to catch the right letter, with instant feedback on a right answer and on-screen controls.',
+        },
+        tab: 'abc-quest/play',
+        layout: 'wide',
+        aspect: 'landscape',
+        featured: true,
+      },
+      {
+        src: '/projects/abc-quest-start.jpg',
+        title: { ar: 'شاشة البداية', en: 'Start screen' },
+        caption: {
+          ar: 'اختيار وضع التعلّم أو تحدّي الذاكرة، مع أفضل نتيجة وعدد الحروف المتقنة.',
+          en: 'Pick learning mode or the memory challenge, with the best score and the number of mastered letters.',
+        },
+        tab: 'abc-quest/island',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/abc-quest-guide.jpg',
+        title: { ar: 'دليل الحروف', en: 'Letter guide' },
+        caption: {
+          ar: 'كل حروف A–Z بكلمة لكل حرف، وعلامة على ما أتقنه اللاعب.',
+          en: 'Every A–Z letter with a word for each, and a mark on the ones the player has mastered.',
+        },
+        tab: 'abc-quest/guide',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/abc-quest-letter.jpg',
+        title: { ar: 'مختبر الحرف', en: 'Letter lab' },
+        caption: {
+          ar: 'نطق الحرف، كلمة مثال بجملتها وترجمتها، كلمات إضافية، ولوحة للتدرّب على الرسم.',
+          en: 'The letter’s pronunciation, an example word with its sentence and translation, extra words, and a drawing board.',
+        },
+        tab: 'abc-quest/letter',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+    ],
+  },
+  portfolio: {
+    tagline: 'Eyes on your idea, hands on the build.',
+    overview: {
+      ar: [
+        'موقعي الشخصي الذي صمّمته وبنيته بنفسي من الصفر، ليكون واجهتي أمام العملاء وأصحاب العمل: يعرّف بي وبخبراتي وأعمالي، ويفتح باب التواصل بسهولة، بهوية رقمية واضحة تشبهني.',
+        'فكرة الموقع كلها تدور حول شعاري «عيني على فكرتك، وبإيدي أحوّلها لواقع». الشخصية في الصفحة الرئيسية هي شخصيتي أنا، وعيناها تتبعان المصباح الذي يرمز للفكرة، أما اللابتوب الذي أمامها فهو يدي التي تنفّذ، ويحمل شعاري.',
+        'الموقع بلغتين (عربي وإنجليزي) يتبدّل اتجاهه بين RTL وLTR، وفيه زر إعجاب بعدّاد عام مربوط بـ Firebase، ونموذج تواصل تصل رسائله إلى بريدي مباشرة، وصفحة خاصة لكل مشروع من مشاريعي.',
+      ],
+      en: [
+        'My personal website, designed and built entirely by me from scratch to be my front door for clients and employers: it introduces me, my experience and my work, and makes getting in touch easy, with a clear digital identity that looks like me.',
+        'The whole idea of the site circles around my line “Eyes on your idea, hands on the build”. The character on the home page is me, and her eyes follow the bulb that stands for the idea, while the laptop in front of her is the hands that carry it out, and it carries my logo.',
+        'The site comes in Arabic and English and flips its direction between RTL and LTR. It has a like button with a public counter on Firebase, a contact form whose messages reach my inbox directly, and a dedicated page for each of my projects.',
+      ],
+    },
+    brand: {
+      logo: '/favicon.svg',
+      title: { ar: 'الشعار والهوية الرقمية', en: 'Logo & Digital Identity' },
+      formula: [
+        { token: 'N', meaning: { ar: 'اسمي: ندى', en: 'My name, Nada' } },
+        { token: 'Flow', meaning: { ar: 'خطوط تنساب من الفكرة إلى التنفيذ', en: 'Traces flowing from idea to build' } },
+        { token: 'Logo', meaning: { ar: 'هوية رقمية تشبهني', en: 'A digital identity that fits me' } },
+      ],
+      text: {
+        ar: 'شعار مصمَّم ليناسب هويتي الرقمية: حرف N لاسمي بخطوط انسيابية تشبه مسارات الدوائر الإلكترونية، تنساب من الفكرة إلى التنفيذ وتنتهي بعُقد صغيرة. ألوانه الأزرق الملكي والكحلي مع لمسة رملية دافئة، وهي نفسها ألوان الموقع كله. يظهر الشعار في الشريط العلوي وشاشة التحميل وعلى لابتوب الشخصية.',
+        en: 'A logo designed to fit my digital identity: an N for my name, drawn with flowing lines that echo circuit traces, running from the idea to the build and ending in small nodes. Its royal blue and navy with a warm sand touch are the colors of the whole site. The logo appears in the header, on the loading screen and on the character’s laptop.',
+      },
+    },
+    features: {
+      ar: [
+        { title: 'الشخصية هي أنا', text: 'شخصية بملامحي ترحّب بالزائر في الصفحة الرئيسية، وتتفاعل مع حركته بدل أن تكون صورة جامدة.' },
+        { title: 'العيون تتبع المصباح', text: 'المصباح هو المؤشر ويرمز للفكرة، وعينا الشخصية تلحقانه أينما تحرّك، لتدعم شعار «عيني على فكرتك».' },
+        { title: 'اللابتوب هو يدي', text: 'اللابتوب أمامها يحمل شعاري، ويمثّل الجزء الثاني من الشعار: «وبإيدي أحوّلها لواقع».' },
+        { title: 'إضاءة المصباح', text: 'المصباح ينير وجه الشخصية وما حولها بإضاءة ناعمة مرسومة على Canvas، وعلى الجوال يتحرك المصباح وحده حولها ويتبع إصبع الزائر.' },
+        { title: 'شعار وهوية رقمية', text: 'شعار N بخطوط انسيابية وألوان موحّدة تمتد من الشريط العلوي إلى شاشة التحميل والخلفيات والأزرار.' },
+        { title: 'شاشة تحميل بقصة', text: 'لوحة دوائر إلكترونية تتحرك فيها الإشارات من وإلى شعاري، وفي نهايتها يهبط المصباح على العنوان وينيره.' },
+        { title: 'ثنائي اللغة', text: 'زر واحد يبدّل بين العربية والإنجليزية في كل نص بالموقع، مع قلب اتجاه الصفحة بين RTL وLTR.' },
+        { title: 'زر إعجاب بـ Firebase', text: 'عدّاد عام للإعجابات على Firestore، يتذكّر إعجاب كل زائر ويقبل التراجع عنه، وقواعد الحماية تسمح بزيادة أو إنقاص واحد فقط في كل مرة.' },
+        { title: 'نموذج تواصل يوصل للإيميل', text: 'تصل الرسائل إلى بريدي عبر Google Apps Script بدون خادم أو خدمة خارجية، مع حماية من البريد المزعج وحقن الترويسات والطلبات الكبيرة.' },
+        { title: 'صفحة أعمالي', text: 'مشاريعي مع فلترة حسب التقنية، وعلى الكمبيوتر يعرضها لابتوب تتحرك لقطاته تلقائياً، وعلى الجوال تنتقل بالسحب، ولكل مشروع صفحته الخاصة.' },
+        { title: 'خبراتي وشهاداتي', text: 'خط زمني متحرك لخبراتي ودراستي، وشهادة التخرج، وصفحة «عني» بقصتي ومهاراتي.' },
+        { title: 'المهارات والأدوات', text: 'مهاراتي مجمّعة في مجموعات (Backend، الواجهة، البيانات، الأدوات)، بخلفية من أيقونات التقنيات التي أعمل بها.' },
+        { title: 'يعمل على كل الشاشات', text: 'تصميم متجاوب للكمبيوتر والتابلت والجوال، مع تقليل الحركة لمن يفضّل ذلك، وتسميات واضحة لقارئات الشاشة.' },
+        { title: 'سريع وجاهز للبحث', text: 'صور مضغوطة، وFirebase يُحمَّل عند الحاجة فقط، وخريطة موقع وصورة معاينة عند مشاركة الرابط.' },
+      ],
+      en: [
+        { title: 'The character is me', text: 'A character with my features welcomes visitors on the home page and reacts to their movement instead of being a still picture.' },
+        { title: 'Eyes follow the bulb', text: 'The bulb is the cursor and stands for the idea. The character’s eyes follow it wherever it goes, backing the line “Eyes on your idea”.' },
+        { title: 'The laptop is my hands', text: 'The laptop in front of her carries my logo and stands for the second half of the line: “hands on the build”.' },
+        { title: 'Bulb lighting', text: 'The bulb lights the character’s face and surroundings with a soft glow drawn on a Canvas. On phones it drifts around her by itself and follows a finger.' },
+        { title: 'Logo and digital identity', text: 'An N logo with flowing lines and one set of colors that runs from the header to the loader, backgrounds and buttons.' },
+        { title: 'A loader with a story', text: 'A circuit board where signals travel to and from my logo, and at the end the bulb lands on the headline and lights it.' },
+        { title: 'Bilingual', text: 'One button switches every text on the site between Arabic and English, flipping the page direction between RTL and LTR.' },
+        { title: 'Like button on Firebase', text: 'A public like counter on Firestore that remembers each visitor’s like and lets them take it back, with security rules that allow only one up or down at a time.' },
+        { title: 'Contact form to email', text: 'Messages reach my inbox through Google Apps Script, with no server or third-party service, and protection against spam, header injection and oversized requests.' },
+        { title: 'Projects page', text: 'My projects with filters by technology: a laptop with auto-scrolling screenshots on desktop, swipe on phones, and a page for every project.' },
+        { title: 'Experience and certificates', text: 'An animated timeline of my experience and studies, the graduation certificate, and an About page with my story and skills.' },
+        { title: 'Skills and tools', text: 'My skills grouped by area (Backend, frontend, data, tools) over a backdrop of the technology icons I work with.' },
+        { title: 'Works on every screen', text: 'A responsive layout for desktop, tablet and phone, reduced motion for those who prefer it, and clear labels for screen readers.' },
+        { title: 'Fast and search-ready', text: 'Compressed images, Firebase loaded only when needed, and a sitemap and share preview image for the link.' },
+      ],
+    },
+    stackGroups: {
+      ar: [
+        { category: 'الواجهة', items: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Motion', 'Canvas'] },
+        { category: 'البيانات والخدمات', items: ['Firebase Firestore', 'Google Apps Script'] },
+        { category: 'البناء والنشر', items: ['Vite', 'موقع ثابت متعدد الصفحات', 'Sitemap وصورة معاينة'] },
+      ],
+      en: [
+        { category: 'Frontend', items: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Motion', 'Canvas'] },
+        { category: 'Data and services', items: ['Firebase Firestore', 'Google Apps Script'] },
+        { category: 'Build and hosting', items: ['Vite', 'Multi-page static site', 'Sitemap and share image'] },
+      ],
+    },
+    shots: [
+      {
+        src: '/projects/portfolio-home.jpg',
+        title: { ar: 'الصفحة الرئيسية', en: 'Home page' },
+        caption: {
+          ar: 'الشخصية هي أنا، وعيناها تتبعان المصباح، واللابتوب يحمل شعاري، تحت عنوان «عيني على فكرتك، وبإيدي أحوّلها لواقع».',
+          en: 'The character is me, her eyes follow the bulb, and the laptop carries my logo, under the line “Eyes on your idea, hands on the build”.',
+        },
+        tab: 'nada/home',
+        layout: 'wide',
+        aspect: 'landscape',
+        featured: true,
+      },
+      {
+        src: '/projects/portfolio-loader.jpg',
+        title: { ar: 'شاشة التحميل', en: 'Loading screen' },
+        caption: {
+          ar: 'لوحة دوائر تتحرك فيها الإشارات من وإلى شعاري، ثم يهبط المصباح وينير العنوان.',
+          en: 'A circuit board with signals moving to and from my logo, then the bulb lands and lights the headline.',
+        },
+        tab: 'nada/loader',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/portfolio-projects.jpg',
+        title: { ar: 'صفحة أعمالي', en: 'Projects page' },
+        caption: {
+          ar: 'كل مشاريعي في مكان واحد مع فلترة حسب التقنية.',
+          en: 'All my projects in one place, filterable by technology.',
+        },
+        tab: 'nada/projects',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/portfolio-about.jpg',
+        title: { ar: 'صفحة عني', en: 'About page' },
+        caption: {
+          ar: 'نبذة عني وصورتي، وزر لتواصل معي وحسابي على GitHub.',
+          en: 'A short intro and my photo, with buttons to contact me and to my GitHub.',
+        },
+        tab: 'nada/about',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/portfolio-contact.jpg',
+        title: { ar: 'صفحة التواصل', en: 'Contact page' },
+        caption: {
+          ar: 'نموذج تصل رسائله إلى بريدي، مع طرق التواصل الأخرى وخطوات ما بعد الرسالة.',
+          en: 'A form whose messages reach my inbox, with the other ways to reach me and what happens next.',
+        },
+        tab: 'nada/contact',
+        layout: 'wide',
+        aspect: 'landscape',
+      },
+    ],
+    architecture: {
+      ar: [
+        { title: 'Firebase عند الحاجة فقط', text: 'مكتبة Firestore الخفيفة تُحمَّل في ملف منفصل بعد ظهور الصفحة، فلا تُبطئ التحميل الأول، ويختفي الزر تلقائياً إن لم تُضبط المفاتيح.' },
+        { title: 'قواعد حماية للإعجابات', text: 'قواعد Firestore تسمح بالقراءة للجميع، وبتعديل العدّاد بزيادة أو إنقاص واحد فقط ودون أن ينزل عن الصفر، وتمنع الحذف.' },
+        { title: 'إيميل بلا خادم', text: 'نص Google Apps Script يستقبل النموذج ويرسله بالإيميل، والمستلم ثابت داخل النص ولا يمكن تغييره من الطلب.' },
+        { title: 'موقع ثابت متعدد الصفحات', text: 'صفحات الرئيسية والأعمال والخبرات والتواصل وكل مشروع تُبنى ملفات جاهزة، مع خريطة موقع وصورة معاينة للمشاركة.' },
+      ],
+      en: [
+        { title: 'Firebase only when needed', text: 'The light Firestore library loads in a separate file after the page shows, so it does not slow the first load, and the button hides itself when the keys are not set.' },
+        { title: 'Security rules for likes', text: 'Firestore rules let anyone read, allow the counter to change by only one up or down and never below zero, and block deletion.' },
+        { title: 'Email without a server', text: 'A Google Apps Script receives the form and emails it. The recipient is fixed inside the script and a request cannot change it.' },
+        { title: 'A multi-page static site', text: 'The home, projects, experience, contact and every project page build to ready files, with a sitemap and a share preview image.' },
+      ],
+    },
+  },
   bite: {
     tagline: 'A Better Taste of Digital Dining.',
     overview: {

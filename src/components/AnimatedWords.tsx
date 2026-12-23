@@ -1,7 +1,9 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 interface AnimatedWordsProps {
   text: string;
+  /** Something that sits right after the last word and comes in with it */
+  endAdornment?: ReactNode;
   /** Seconds before the first word appears */
   delay?: number;
   /** Seconds between one word and the next */
@@ -14,7 +16,7 @@ interface AnimatedWordsProps {
  * ordinary inline text, so line wrapping, right-to-left order and screen readers all work as for
  * plain text. The animation is in CSS (.word-in) and is switched off for reduced motion.
  */
-export default function AnimatedWords({ text, delay = 0, step = 0.09 }: AnimatedWordsProps) {
+export default function AnimatedWords({ text, endAdornment, delay = 0, step = 0.09 }: AnimatedWordsProps) {
   const words = text.split(' ').filter(Boolean);
 
   return (
@@ -27,6 +29,7 @@ export default function AnimatedWords({ text, delay = 0, step = 0.09 }: Animated
             style={{ ['--d' as string]: `${delay + i * step}s` } as CSSProperties}
           >
             {word}
+            {i === words.length - 1 ? endAdornment : null}
           </span>
         </span>
       ))}

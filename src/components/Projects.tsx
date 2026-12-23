@@ -13,6 +13,8 @@ export const TABS: Record<ProjectId, string> = {
   bite: 'bite/menu.blade.php',
   tasksai: 'smarttask/ai-studio',
   inkode: 'inkode/feed.blade.php',
+  abcquest: 'abc-quest/island',
+  portfolio: 'nada/home',
 };
 
 /* ------------------------------------------------------------------ mockups, one per project */
@@ -348,6 +350,10 @@ export const ARTS: Record<ProjectId, () => ReactNode> = {
   bite: () => null,
   tasksai: TasksAiArt,
   inkode: InkodeArt,
+  // ABC Quest shows a real screenshot (see LINKS), so it has no drawn mockup
+  abcquest: () => null,
+  // The portfolio shows a real screenshot of itself (see LINKS)
+  portfolio: () => null,
 };
 
 /* ------------------------------------------------------------------ the cards */
@@ -383,6 +389,8 @@ export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; im
     code: 'https://github.com/nadamoq/Inkode',
     image: '/assets/aistudio/web/screencapture-127-0-0-1-8000-2026-07-16-20_49_29_7db9b828.jpg',
   },
+  abcquest: { image: '/projects/abc-quest-main.jpg' },
+  portfolio: { image: '/projects/portfolio-home.jpg' },
 };
 
 /** Size the mockups are drawn at; ArtFrame scales them to the card width */

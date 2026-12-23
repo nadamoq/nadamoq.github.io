@@ -4,7 +4,7 @@ import { ABOUT_PAGE, CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib
 import Logo from './Logo';
 
 /** The same links on every page, each to a page of its own */
-const LINKS: NavId[] = ['about', 'experience', 'projects', 'contact'];
+const LINKS: NavId[] = ['experience', 'projects', 'contact', 'about'];
 
 /**
  * Floating pill header: logo mark, name and role on the start side, page links in the middle,
@@ -81,14 +81,14 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
           {hasNav && (
             <nav
               aria-label={t.navLabel}
-              className="hidden items-center gap-7 text-sm font-medium text-muted md:flex"
+              className="hidden items-center gap-1 text-sm font-medium text-muted md:flex"
             >
               {available.map((id) => (
                 <a
                   key={id}
                   href={hrefOf(id)}
                   aria-current={currentOf(id)}
-                  className="rounded-md transition-colors aria-[current=page]:font-bold aria-[current=page]:text-navy hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                  className="rounded-full px-3.5 py-1.5 transition-[color,background-color,transform] duration-200 aria-[current=page]:font-bold aria-[current=page]:text-navy hover:bg-royal/10 hover:text-royal motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                 >
                   {t.nav[id]}
                 </a>
@@ -145,7 +145,7 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
                     href={hrefOf(id)}
                     aria-current={currentOf(id)}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-md py-3 text-base font-medium text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="block rounded-md px-2 py-3 text-base font-medium text-navy transition-colors hover:bg-royal/10 hover:text-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     {t.nav[id]}
                   </a>

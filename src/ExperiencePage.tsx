@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import Header from './components/Header';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import Studies from './components/Studies';
 import Hl from './components/Hl';
@@ -68,6 +69,7 @@ export default function ExperiencePage() {
         </div>
       </main>
       <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <FloatingActions />
       <Footer />
     </>
   );

@@ -39,18 +39,18 @@ export default function Studies() {
 
       <Reveal className="mt-8 grid gap-5 rounded-[22px] bg-ink p-6 text-white shadow-warm-lg md:grid-cols-[1fr_auto] md:items-center sm:p-8">
         <div>
-          <p className="flex items-center gap-2 text-sm text-royal-light">
+          <p className="flex items-center gap-2 text-sm leading-relaxed text-royal-light">
             <GraduationCap className="h-5 w-5" aria-hidden="true" />
             {edu.school} · <span dir="ltr">{edu.period}</span>
           </p>
-          <h3 className="mt-2 text-xl font-bold sm:text-2xl">{edu.degree}</h3>
-          <p className="mt-1 text-sm text-[#f0d6c6]">{edu.honors}</p>
+          <h3 className="mt-4 text-xl leading-relaxed font-bold sm:text-2xl sm:leading-relaxed">{edu.degree}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#f0d6c6]">{edu.honors}</p>
           {project && (
             <>
-              <p className="mt-3 max-w-[60ch] text-sm leading-loose text-ice/80">
+              <p className="mt-5 max-w-[60ch] text-sm leading-[2.15] text-ice/80">
                 <span className="font-bold text-white">{project.name}</span> ({project.tag}): {project.text}
               </p>
-              <a href={projectHref('upclinic')} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-royal-light hover:underline">
+              <a href={projectHref('upclinic')} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-royal-light hover:underline">
                 {edu.seeProject}
                 <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>

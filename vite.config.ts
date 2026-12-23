@@ -6,7 +6,7 @@ import {defineConfig, loadEnv, type Plugin} from 'vite';
 const root = import.meta.dirname;
 
 /** The projects that have their own page, for the sitemap (the ids in src/i18n.tsx) */
-const PROJECT_IDS = ['rukn', 'eyas', 'clinicflow', 'upclinic', 'dawak', 'bite', 'tasksai', 'inkode'];
+const PROJECT_IDS = ['rukn', 'eyas', 'clinicflow', 'upclinic', 'dawak', 'bite', 'tasksai', 'inkode', 'abcquest', 'portfolio'];
 
 /**
  * What sharing and search engines need. Link previews and the sitemap need full addresses, so they

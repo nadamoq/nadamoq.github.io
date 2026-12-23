@@ -97,8 +97,8 @@ export default function Contact({
         className="pointer-events-none absolute -bottom-[25%] right-[6%] h-[70%] w-[42%] rounded-full bg-[radial-gradient(closest-side,rgba(213,168,141,0.22),transparent)]"
       />
       <Sparkles tone="light" count={14} />
-      <Orbit side="left" items={tm.items} offset={0} sampleLabel={tm.sample} reduce={reduce} onZoom={zoomIn} />
-      <Orbit side="right" items={tm.items} offset={2} sampleLabel={tm.sample} reduce={reduce} onZoom={zoomIn} />
+      <Orbit side="left" items={tm.items} sampleLabel={tm.sample} reduce={reduce} onZoom={zoomIn} />
+      <Orbit side="right" items={tm.items} sampleLabel={tm.sample} reduce={reduce} onZoom={zoomIn} />
 
       {zoom && (
         <motion.div
@@ -119,8 +119,8 @@ export default function Contact({
       <ul className="sr-only">
         {tm.items
           .filter((item) => !item.empty)
-          .map((item) => (
-            <li key={item.name}>
+          .map((item, i) => (
+            <li key={`${item.name}-${i}`}>
               {item.text} — {item.name}, {item.role}
             </li>
           ))}

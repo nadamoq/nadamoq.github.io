@@ -42,7 +42,6 @@ export default function ProjectsGallery() {
         <h1 id="all-projects-title" className="hero-display text-2xl leading-[1.25] font-bold text-navy sm:text-4xl">
           <Hl text={copy.all.title} />
         </h1>
-        <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted">{copy.all.intro}</p>
 
         <div role="group" aria-label={copy.all.filterLabel} className="mt-7 flex flex-wrap gap-2">
           {[[null, items.length] as const, ...chips].map(([name, n]) => {

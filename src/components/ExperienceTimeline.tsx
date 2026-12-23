@@ -180,7 +180,8 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
               </p>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <span className="font-semibold text-royal-light">{edu.school}</span>
-                <span className="inline-flex items-center gap-1 text-ice/70">
+                {/* On the home page, phones skip the place and the project line to keep the card short */}
+                <span className={`inline-flex items-center gap-1 text-ice/70 ${full ? '' : 'max-md:hidden'}`}>
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   {edu.place}
                 </span>
@@ -205,7 +206,7 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
                   </div>
                 </div>
                 {edu.projects[0] && (
-                  <p className="text-sm leading-relaxed text-ice/75">
+                  <p className={`text-sm leading-relaxed text-ice/75 ${full ? '' : 'max-md:hidden'}`}>
                     <span className="font-mono-tabular font-bold text-white">{edu.projects[0].name}</span>{' '}
                     <span className="text-ice/50">({edu.projects[0].tag})</span>{' '}
                     <a href={full ? PROJECTS_PAGE : '#projects'} className="font-semibold text-royal-light hover:underline">

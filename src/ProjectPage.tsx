@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, Expand, Mail, X } fr
 import Header from './components/Header';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import { ARTS, ArtFrame, LINKS, TABS } from './components/Projects';
 import { useLanguage, type ProjectItem } from './i18n';
@@ -40,6 +41,7 @@ export default function ProjectPage({ id }: { id: string | null }) {
         </div>
       </main>
       <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <FloatingActions />
       <Footer />
     </>
   );
