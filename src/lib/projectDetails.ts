@@ -46,6 +46,8 @@ export interface ProjectShotItem {
  */
 export interface ProjectDetail {
   tagline?: string;
+  /** A result shown as one more fact in the project's facts strip (e.g. the graduation grade) */
+  result?: Record<Lang, { label: string; value: string }>;
   overview?: Record<Lang, string[]>;
   brand?: ProjectBrandIdentity;
   features?: Record<Lang, (string | ProjectFeatureItem)[]>;
@@ -930,6 +932,11 @@ export const PROJECT_DETAILS: Partial<Record<ProjectId, ProjectDetail>> = {
   },
   upclinic: {
     tagline: 'Smarter Clinical Management, Better Learning.',
+    result: {
+      // U+2066 / U+2069 isolate the score so the Arabic page doesn't flip it to "100 / 91"
+      ar: { label: 'تقييم مشروع التخرج', value: '\u206691 / 100\u2069' },
+      en: { label: 'Graduation project grade', value: '91 / 100' },
+    },
     overview: {
       ar: [
         'نظام رقمي متكامل لإدارة العيادات الجامعية، صُمم لتنظيم العمليات السريرية والأكاديمية وربط الطلاب والأطباء والمراجعين ضمن بيئة إدارية موحدة.',

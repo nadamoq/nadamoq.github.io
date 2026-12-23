@@ -4,11 +4,11 @@ export const NATIVE_WIDTH = 896;
 export const NATIVE_HEIGHT = 1189;
 
 export const CENTER_IMAGE_URL =
-  '/assets/aistudio/Gemini_Generated_Image_5tfn895tfn895tfn_9d23b8d0.jpg';
+  '/assets/aistudio/Gemini_Generated_Image_5tfn895tfn895tfn_9d23b8d0.webp';
 export const RIGHT_IMAGE_URL =
-  '/assets/aistudio/Gemini_Generated_Image_z3apu8z3apu8z3ap_9a74c1c1.jpg';
+  '/assets/aistudio/Gemini_Generated_Image_z3apu8z3apu8z3ap_9a74c1c1.webp';
 export const BLINK_REFERENCE_URL =
-  '/assets/aistudio/Gemini_Generated_Image_lk4frdlk4frdlk4f_dbb4fac6.jpg';
+  '/assets/aistudio/Gemini_Generated_Image_lk4frdlk4frdlk4f_dbb4fac6.webp';
 
 export type LayerViewMode = 'composite' | 'head' | 'sclera' | 'irises';
 

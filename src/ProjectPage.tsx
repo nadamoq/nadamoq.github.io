@@ -88,6 +88,7 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
     { label: copy.yearLabel, value: p.year },
     { label: copy.roleLabel, value: p.role },
     { label: copy.detail.kind, value: p.kind },
+    { label: extra?.result?.[lang].label ?? '', value: extra?.result?.[lang].value ?? '' },
   ].filter((f) => f.value);
 
   const reveal = {
