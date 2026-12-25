@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, Code2 } from 'lucide-react';
 import { useLanguage, type ProjectItem } from '../i18n';
-import { ARTS, ArtFrame, LINKS, TABS } from './Projects';
+import { ARTS, ArtFrame, LINKS, TABS, thumbOf } from './Projects';
 import Hl from './Hl';
 import { projectHref, localHref } from '../lib/paths';
 import Sparkles from './Sparkles';
@@ -144,7 +144,7 @@ function Card({ project: p, wide }: { project: ProjectItem; wide: boolean }) {
         <div className={`overflow-hidden ${wide ? 'lg:flex lg:flex-1 lg:flex-col lg:justify-center' : ''}`}>
           <div className="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none">
             {links.image ? (
-              <img src={links.image} alt="" loading="lazy" decoding="async" className="aspect-[560/360] w-full object-cover object-top" />
+              <img src={thumbOf(p.id)} alt="" loading="lazy" decoding="async" className="aspect-[560/360] w-full object-cover object-top" />
             ) : (
               <ArtFrame>
                 <Art />
@@ -162,7 +162,7 @@ function Card({ project: p, wide }: { project: ProjectItem; wide: boolean }) {
             {p.title}
           </a>
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{p.text}</p>
 
         {wide && p.highlights.length > 0 && (
           <ul className="mt-4 space-y-1.5">

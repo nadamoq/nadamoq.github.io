@@ -5,6 +5,7 @@ import {defineConfig, loadEnv, type Plugin} from 'vite';
 import {CONTACT} from './src/lib/contact.ts';
 import {isEnglishPath, pathIn, projectHref} from './src/lib/paths.ts';
 import {PROJECT_IDS} from './src/lib/projectIds.ts';
+import vercel from './vercel.json' with {type: 'json'};
 import {projectPages} from './vite-project-pages.ts';
 
 const root = import.meta.dirname;
@@ -88,6 +89,8 @@ export default defineConfig(({mode}) => {
   const site = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/+$/, '');
   return {
     plugins: [react(), tailwindcss(), seo(site), projectPages(site)],
+    // `npm run preview` sends the same security headers as the live site, to catch a blocked resource
+    preview: {headers: Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value]))},
     build: {
       // Every page is its own HTML file: home, all projects, one project's details, about me,
       // experience, and contact

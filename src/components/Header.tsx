@@ -62,6 +62,20 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
           aria-hidden="true"
           className="header-edge-tint pointer-events-none absolute inset-0 rounded-[28px]"
         />
+        <a
+          href="#main"
+          onClick={(e) => {
+            e.preventDefault();
+            const main = document.querySelector('main');
+            if (!main) return;
+            main.tabIndex = -1;
+            main.focus();
+            main.scrollIntoView();
+          }}
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-full focus:z-10 focus:mt-2 focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          {otherLang === 'en' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
+        </a>
         <div className="relative flex h-14 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
           <a
             href={onHome ? '#' : localHref('/')}

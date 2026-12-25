@@ -257,7 +257,7 @@ export function FanCarousel() {
         >
           {isRtl ? <ChevronRight className="h-4 w-4" aria-hidden="true" /> : <ChevronLeft className="h-4 w-4" aria-hidden="true" />}
         </button>
-        <div className="flex items-center gap-2" role="tablist" aria-label={copy.label}>
+        <div className="flex items-center" role="tablist" aria-label={copy.label}>
           {items.map((item, i) => (
             <button
               key={`${item.name}-dot-${i}`}
@@ -266,10 +266,13 @@ export function FanCarousel() {
               aria-selected={i === active}
               aria-label={`${i + 1} / ${n}`}
               onClick={() => go(i)}
-              className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                i === active ? 'w-6 bg-sand' : 'w-2 bg-powder hover:bg-steel'
-              }`}
-            />
+              className="group grid h-6 min-w-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-navy"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-sand' : 'w-2 bg-powder group-hover:bg-steel'}`}
+              />
+            </button>
           ))}
         </div>
         <button

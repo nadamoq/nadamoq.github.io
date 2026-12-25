@@ -330,7 +330,7 @@ function InkodeArt() {
             transition={{ delay: 0.15 + n * 0.08 }}
             className="mt-2.5 flex items-center gap-3 first:mt-0"
           >
-            <span className="font-mono-tabular w-4 text-end text-[10px] text-steel">{n + 1}</span>
+            <span className="font-mono-tabular w-4 text-end text-[10px] text-muted">{n + 1}</span>
             <span style={{ marginInlineStart: indent * 14 }} className={`h-2 rounded-full ${cls}`} />
             {n === 3 && <span className="h-3.5 w-0.5 animate-pulse bg-white" />}
           </motion.div>
@@ -392,6 +392,10 @@ export const LINKS: Partial<Record<ProjectId, { live?: string; code?: string; im
   abcquest: { image: '/projects/abc-quest-main.webp' },
   portfolio: { image: '/projects/portfolio-home.webp' },
 };
+
+/** The small copy of a project's screenshot for cards and thumbnails (public/projects/thumbs):
+ *  640px wide, so a page of cards does not decode the full-size captures. Make one for each image. */
+export const thumbOf = (id: ProjectId) => `/projects/thumbs/${id}.webp`;
 
 /** Size the mockups are drawn at; ArtFrame scales them to the card width */
 const ART_W = 560;

@@ -177,14 +177,14 @@ export default function Contact({
             {CONTACT.email && (
               <span className={chip}>
                 <Mail className="h-4 w-4 text-sand" aria-hidden="true" />
-                <a href={`mailto:${CONTACT.email}`} dir="ltr" className="hover:underline">
+                <a href={`mailto:${CONTACT.email}`} dir="ltr" className="py-1.5 hover:underline">
                   {CONTACT.email}
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
                   aria-label={copied ? copy.copied : copy.copyEmail}
-                  className="grid h-6 w-6 place-items-center rounded-full text-ice/70 transition-colors hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 place-items-center rounded-full text-ice/70 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#8fe5a8]" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
                 </button>

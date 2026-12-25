@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { projectHref, localHref } from '../lib/paths';
 import { homeProjects } from '../lib/homeProjects';
-import { ARTS, ArtFrame, LINKS } from './Projects';
+import { ARTS, ArtFrame, LINKS, thumbOf } from './Projects';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -86,7 +86,7 @@ export default function ProjectsSwipe() {
                   <div className="relative aspect-[560/360] w-full overflow-hidden">
                     {/* The full screenshot scrolls down and back, as on the desktop screen, but only on the
                         current card. It starts from the top each time its turn comes. */}
-                    <img src={links.image} alt="" loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover object-top ${inView && i === index ? 'player-shot' : ''}`} />
+                    <img src={thumbOf(p.id)} alt="" loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover object-top ${inView && i === index ? 'player-shot' : ''}`} />
                   </div>
                 ) : (
                   <ArtFrame>

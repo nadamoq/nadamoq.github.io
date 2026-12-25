@@ -7,10 +7,10 @@ import { characterReady } from '../lib/pageReady';
 import { BULB_LIT_EVENT, markLoaderDone } from '../lib/bulbStory';
 import { visitedBefore } from '../lib/visit';
 
-const MIN_MS = 1800;
+const MIN_MS = 900;
 const REDUCED_MS = 300;
 /** Safety net: lift the loader after this long even if something never finishes loading */
-const MAX_WAIT_MS = 12000;
+const MAX_WAIT_MS = 4000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** A gentle in-out curve for the curtain, so it parts softly instead of snapping open */
 const SOFT = [0.45, 0, 0.2, 1] as const;
@@ -123,12 +123,12 @@ export default function Loader() {
       p += (target - p) * (1 - Math.exp(-dt * (done ? 6 : 1.4)));
       // Once everything is in, it reaches 100 within a moment even if frames are slow; the bulb is lit
       // at that point and stays lit for a beat before the curtain opens.
-      if (done && (p >= 99.3 || now - readyAtRef.current > 1200)) {
+      if (done && (p >= 99.3 || now - readyAtRef.current > 700)) {
         if (!settledAtRef.current) {
           settledAtRef.current = now;
           setProgress(100);
         }
-        if (now - settledAtRef.current > 650) {
+        if (now - settledAtRef.current > 250) {
           finish();
           return;
         }
@@ -155,19 +155,19 @@ export default function Loader() {
           key="loader"
           role="status"
           aria-label={lang === 'ar' ? 'جاري التحميل' : 'Loading'}
-          exit={reduce ? { opacity: 0, transition: { duration: 0.3 } } : { opacity: 1, transition: { duration: 1.9 } }}
+          exit={reduce ? { opacity: 0, transition: { duration: 0.3 } } : { opacity: 1, transition: { duration: 1.1 } }}
           className="fixed inset-0 z-[100] overflow-hidden"
         >
           {/* The two halves of the curtain; they part down the middle at the end */}
           <motion.div
             aria-hidden="true"
             className="absolute inset-y-0 left-0 w-1/2 bg-[#101a57]"
-            exit={reduce ? undefined : { x: '-100%', transition: { duration: 1.3, delay: 0.3, ease: SOFT } }}
+            exit={reduce ? undefined : { x: '-100%', transition: { duration: 0.9, delay: 0.15, ease: SOFT } }}
           />
           <motion.div
             aria-hidden="true"
             className="absolute inset-y-0 right-0 w-1/2 bg-[#101a57]"
-            exit={reduce ? undefined : { x: '100%', transition: { duration: 1.3, delay: 0.3, ease: SOFT } }}
+            exit={reduce ? undefined : { x: '100%', transition: { duration: 0.9, delay: 0.15, ease: SOFT } }}
           />
 
           {/* Everything on the stage; it fades in softly, and fades out just before the curtain parts */}
@@ -396,7 +396,7 @@ function BulbFlight({ from, onDone }: { from: { x: number; y: number; size: numb
       style={{ width: from.size, height: from.size, marginLeft: -from.size / 2, marginTop: -from.size / 2 }}
       initial={{ x: from.x, y: from.y, scale: 1, color: '#dceaf2' }}
       animate={{ x: to.x, y: to.y, scale: to.size / from.size, color: '#365873' }}
-      transition={{ duration: 1.5, delay: 0.3, ease: SOFT }}
+      transition={{ duration: 0.95, delay: 0.15, ease: SOFT }}
       onAnimationComplete={onDone}
     >
       <BulbIcon lit className="h-full w-full" />

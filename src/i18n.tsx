@@ -254,6 +254,8 @@ export interface Dictionary {
     /** The message was held back by the sending limits (one a minute, no repeats) */
     limited: string;
     error: string;
+    /** The name or the message holds only spaces */
+    empty: string;
     /** Under the button when the form opens the visitor's email app (no send address is set up) */
     note: string;
     /** Starts the email's subject line; the sender's name follows */
@@ -560,6 +562,7 @@ export const translations: Record<Lang, Dictionary> = {
       sent: "وصلتني رسالتك، برجعلك قريباً.",
       limited: "ما انبعتت: إمّا بعتّ رسالة قبل شوي أو هاي الرسالة انبعتت من قبل. استنى دقيقة وجرّب كمان مرة.",
       error: "صار خطأ بالإرسال. جرّب كمان مرة أو ابعتلي على الإيميل مباشرة.",
+      empty: "اكتب اسمك ورسالتك، المسافات لحالها ما بتكفي.",
       note: "الزر بيفتح تطبيق الإيميل عندك والرسالة جاهزة، وبتبعتها من هناك.",
       subject: "رسالة من الموقع —",
     },
@@ -1078,6 +1081,7 @@ export const translations: Record<Lang, Dictionary> = {
       sent: "Your message reached me. I'll get back to you soon.",
       limited: "Not sent: you sent a message a moment ago, or this exact message was already sent. Wait a minute and try again.",
       error: "Something went wrong sending it. Try again, or email me directly.",
+      empty: "Write your name and a message; spaces alone are not enough.",
       note: "The button opens your email app with the message ready; you send it from there.",
       subject: "Message from your site —",
     },

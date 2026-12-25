@@ -8,7 +8,7 @@ import {
   RotateCw,
 } from 'lucide-react';
 import { useLanguage, type ProjectId } from '../i18n';
-import { ARTS, ArtFrame, LINKS, TABS } from './Projects';
+import { ARTS, ArtFrame, LINKS, TABS, thumbOf } from './Projects';
 import { PROJECTS_PAGE, projectHref, localHref } from '../lib/paths';
 import Hl from './Hl';
 import { homeProjects } from '../lib/homeProjects';
@@ -204,7 +204,7 @@ export default function ProjectsPlayer() {
               >
                 <p className="text-[13px] font-medium text-royal">{item.kind}</p>
                 <h3 className="hero-display mt-3 text-2xl leading-tight font-bold text-navy sm:text-3xl">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{item.text}</p>
+                <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted sm:text-base">{item.text}</p>
 
                 <p className="mt-4 text-sm text-navy">
                   <span className="font-mono-tabular text-[11px] text-muted ltr:uppercase ltr:tracking-[0.12em]">{copy.roleLabel}</span>
@@ -305,7 +305,7 @@ export default function ProjectsPlayer() {
                   </span>
                   {shot ? (
                     <span className="relative block aspect-[560/360] w-full overflow-hidden bg-mist/60">
-                      <img src={shot} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+                      <img src={thumbOf(it.id)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
                     </span>
                   ) : (
                     <ArtFrame>

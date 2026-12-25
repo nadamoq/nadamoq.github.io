@@ -163,65 +163,85 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
           {/* The degree: a wide card that closes the line */}
           <li id="education" className="relative scroll-mt-24 ps-9 md:ps-0">
             {dot}
-            <motion.article
-              initial={reduce ? false : { opacity: 0, y: 50, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, ease: SETTLE }}
-              className="relative mx-auto max-w-[620px] rounded-[22px] border border-royal-light/35 bg-[#111b5e] p-4 md:mt-3 md:p-5"
-            >
-              <p className="font-mono-tabular text-[11px] font-semibold text-powder rtl:text-right" dir="ltr">
-                {edu.period}
-              </p>
-              <h3 className="mt-1 text-lg leading-snug font-bold text-white">{edu.degree}</h3>
-              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-[#f0d6c6]">
-                <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                {edu.honors}
-              </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <span className="font-semibold text-royal-light">{edu.school}</span>
-                {/* On the home page, phones skip the place and the project line to keep the card short */}
-                <span className={`inline-flex items-center gap-1 text-ice/70 ${full ? '' : 'max-md:hidden'}`}>
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  {edu.place}
-                </span>
-              </div>
+            {full ? (
+              <motion.article
+                initial={reduce ? false : { opacity: 0, y: 50, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: SETTLE }}
+                className="relative mx-auto max-w-[620px] rounded-[22px] border border-royal-light/35 bg-[#111b5e] p-4 md:mt-3 md:p-5"
+              >
+                <p className="font-mono-tabular text-[11px] font-semibold text-powder rtl:text-right" dir="ltr">
+                  {edu.period}
+                </p>
+                <h3 className="mt-1 text-lg leading-snug font-bold text-white">{edu.degree}</h3>
+                <p className="mt-1 flex items-center gap-1.5 text-[13px] text-[#f0d6c6]">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  {edu.honors}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="font-semibold text-royal-light">{edu.school}</span>
+                  <span className="inline-flex items-center gap-1 text-ice/70">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    {edu.place}
+                  </span>
+                </div>
 
-              <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-center">
-                <div>
-                  <p className="flex items-baseline justify-between text-sm text-ice/75">
-                    <span>{edu.gpaLabel}</span>
-                    <span className="font-mono-tabular" dir="ltr">
-                      <span className="text-lg font-bold text-white">{edu.gpa}</span> / 100
-                    </span>
-                  </p>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-                    <motion.div
-                      initial={reduce ? false : { scaleX: 0 }}
-                      whileInView={{ scaleX: pct / 100 }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 1.6, ease: 'easeOut', delay: 0.3 }}
-                      className="h-full origin-left rounded-full bg-[linear-gradient(90deg,#9fb8ff,var(--color-sand))] rtl:origin-right"
-                    />
+                <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-center">
+                  <div>
+                    <p className="flex items-baseline justify-between text-sm text-ice/75">
+                      <span>{edu.gpaLabel}</span>
+                      <span className="font-mono-tabular" dir="ltr">
+                        <span className="text-lg font-bold text-white">{edu.gpa}</span> / 100
+                      </span>
+                    </p>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+                      <motion.div
+                        initial={reduce ? false : { scaleX: 0 }}
+                        whileInView={{ scaleX: pct / 100 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 1.6, ease: 'easeOut', delay: 0.3 }}
+                        className="h-full origin-left rounded-full bg-[linear-gradient(90deg,#9fb8ff,var(--color-sand))] rtl:origin-right"
+                      />
+                    </div>
                   </div>
+                  {edu.projects[0] && (
+                    <p className="text-sm leading-relaxed text-ice/75">
+                      <span className="font-mono-tabular font-bold text-white">{edu.projects[0].name}</span>{' '}
+                      <span className="text-ice/50">({edu.projects[0].tag})</span>{' '}
+                      <a href={localHref(PROJECTS_PAGE)} className="inline-block py-1 font-semibold text-royal-light hover:underline">
+                        {edu.seeProject}
+                      </a>
+                    </p>
+                  )}
                 </div>
                 {edu.projects[0] && (
-                  <p className={`text-sm leading-relaxed text-ice/75 ${full ? '' : 'max-md:hidden'}`}>
-                    <span className="font-mono-tabular font-bold text-white">{edu.projects[0].name}</span>{' '}
-                    <span className="text-ice/50">({edu.projects[0].tag})</span>{' '}
-                    <a href={full ? localHref(PROJECTS_PAGE) : '#projects'} className="font-semibold text-royal-light hover:underline">
-                      {edu.seeProject}
-                    </a>
-                  </p>
+                  <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-ice/75">{edu.projects[0].text}</p>
                 )}
-              </div>
-              {full && edu.projects[0] && (
-                <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-ice/75">{edu.projects[0].text}</p>
-              )}
-              <div className="mt-3 flex justify-start border-t border-white/10 pt-3">
-                <DegreeCertificateButton />
-              </div>
-            </motion.article>
+                <div className="mt-3 flex justify-start border-t border-white/10 pt-3">
+                  <DegreeCertificateButton />
+                </div>
+              </motion.article>
+            ) : (
+              <motion.article
+                initial={reduce ? false : { opacity: 0, y: 50, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: SETTLE }}
+                className="relative z-20 mx-auto max-w-[520px] rounded-[18px] border border-royal-light/35 bg-[#111b5e] px-4 py-3 md:mt-3"
+              >
+                <h3 className="text-base leading-snug font-bold text-white">{edu.degree}</h3>
+                <p className="mt-1 text-[13px] text-royal-light">
+                  {edu.school} · <span dir="ltr">{edu.period}</span>
+                </p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[13px] text-[#f0d6c6]">
+                    {edu.gpaLabel} <span className="font-mono-tabular font-bold text-white" dir="ltr">{edu.gpa} / 100</span>
+                  </p>
+                  <DegreeCertificateButton />
+                </div>
+              </motion.article>
+            )}
           </li>
         </ol>
       </div>

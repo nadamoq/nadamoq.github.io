@@ -12,7 +12,7 @@ import { CONTACT } from './lib/contact';
 
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
 const field =
-  'mt-1.5 w-full rounded-2xl border border-powder bg-cream/50 px-4 py-3 text-sm text-navy placeholder:text-steel focus-visible:border-royal focus-visible:outline-2 focus-visible:outline-royal';
+  'mt-1.5 w-full rounded-2xl border border-powder bg-cream/50 px-4 py-3 text-sm text-navy placeholder:text-muted focus-visible:border-royal focus-visible:outline-2 focus-visible:outline-royal';
 
 /** The last part of a profile address: github.com/name -> name */
 const handleOf = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url;
@@ -24,7 +24,7 @@ const handleOf = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? ur
  */
 const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim();
 
-type Status = 'idle' | 'sending' | 'sent' | 'limited' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'limited' | 'error' | 'empty';
 
 /** A visitor who just sent a message waits this long before sending another (the script also limits) */
 const COOLDOWN_MS = 60_000;
@@ -79,6 +79,13 @@ export default function ContactPage() {
     const name = String(data.get('name')).trim();
     const email = String(data.get('email')).trim();
     const message = String(data.get('message')).trim();
+
+    // "required" accepts a field holding only spaces
+    if (!name || !message) {
+      setStatus('empty');
+      form.querySelector<HTMLElement>(name ? '[name=message]' : '[name=name]')?.focus();
+      return;
+    }
 
     if (!ENDPOINT) {
       const body = `${message}\n\n${name}\n${email}`;
@@ -223,8 +230,8 @@ export default function ContactPage() {
                 <textarea name="message" required maxLength={5000} rows={6} placeholder={copy.messagePlaceholder} className={`${field} resize-y`} />
               </label>
               {/* Above the button, so the result is on screen where the visitor just clicked */}
-              <p role="status" className={`text-center text-sm font-semibold empty:hidden ${status === 'error' ? 'text-[#c0392b]' : status === 'limited' ? 'text-[#b26a00]' : 'text-[#2f8f55]'}`}>
-                {status === 'sent' ? copy.sent : status === 'limited' ? copy.limited : status === 'error' ? copy.error : ''}
+              <p role="status" className={`text-center text-sm font-semibold empty:hidden ${status === 'error' || status === 'empty' ? 'text-[#c0392b]' : status === 'limited' ? 'text-[#b26a00]' : 'text-[#2f8f55]'}`}>
+                {status === 'sent' ? copy.sent : status === 'limited' ? copy.limited : status === 'error' ? copy.error : status === 'empty' ? copy.empty : ''}
               </p>
               <button
                 type="submit"
@@ -239,7 +246,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <FloatingActions />
+      <FloatingActions linkedin={false} />
       <Footer />
     </>
   );

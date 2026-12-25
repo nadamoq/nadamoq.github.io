@@ -9,12 +9,35 @@ import { firebaseConfig, getFirebaseApp } from './firebaseApp';
  * only after the page has finished loading and the browser is idle, and the section and click
  * watchers are one observer and one listener for the whole page. Off in development, off without
  * VITE_FIREBASE_MEASUREMENT_ID (see .env.example), and off for visitors who send Do Not Track.
+ * Nothing is loaded until the visitor agrees in the consent banner (see ConsentBanner).
  */
 export const ANALYTICS_ENABLED =
   !import.meta.env.DEV &&
   Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId && firebaseConfig.measurementId) &&
   typeof navigator !== 'undefined' &&
   navigator.doNotTrack !== '1';
+
+const CONSENT_KEY = 'portfolio-analytics-consent';
+
+/** The visitor's answer to the consent banner, or null when not asked yet */
+export function analyticsConsent(): 'yes' | 'no' | null {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value === 'yes' || value === 'no' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setAnalyticsConsent(value: 'yes' | 'no') {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* storage blocked: the answer holds for this page only */
+  }
+  if (value === 'yes') initAnalytics();
+  else waiting.length = 0;
+}
 
 type Params = Record<string, string | number>;
 
@@ -93,7 +116,7 @@ async function load() {
 
 /** Call once per page. Starts after the page has loaded and the browser has nothing better to do. */
 export function initAnalytics(): void {
-  if (!ANALYTICS_ENABLED || started) return;
+  if (!ANALYTICS_ENABLED || started || analyticsConsent() !== 'yes') return;
   started = true;
   const whenIdle = () => {
     if ('requestIdleCallback' in window) window.requestIdleCallback(() => void load(), { timeout: 5000 });

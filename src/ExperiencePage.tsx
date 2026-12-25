@@ -57,7 +57,7 @@ export default function ExperiencePage() {
                   </div>
                   <p className="mt-1 text-sm font-semibold text-royal">{item.org}</p>
                   <p className="mt-3 text-sm leading-loose text-muted">{item.text}</p>
-                  <p dir="ltr" className="font-mono-tabular mt-3 text-[11px] leading-relaxed text-steel rtl:text-right">
+                  <p dir="ltr" className="font-mono-tabular mt-3 text-[11px] leading-relaxed text-muted rtl:text-right">
                     {item.stack.join(' · ')}
                   </p>
                 </article>
