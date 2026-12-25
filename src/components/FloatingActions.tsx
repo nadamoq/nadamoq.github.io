@@ -3,7 +3,6 @@ import { useReducedMotion } from 'motion/react';
 import { ArrowUp, Linkedin } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { CONTACT } from '../lib/contact';
-import ConsentBanner from './ConsentBanner';
 import LikeButton from './LikeButton';
 
 /** Show the back-to-top button once the visitor has scrolled this many pixels down */
@@ -59,7 +58,6 @@ export default function FloatingActions({ linkedin = true }: { linkedin?: boolea
         </a>
       )}
       <LikeButton />
-      <ConsentBanner />
     </div>
   );
 }
