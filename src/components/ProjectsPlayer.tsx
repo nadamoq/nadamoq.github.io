@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { useLanguage, type ProjectId } from '../i18n';
 import { ARTS, ArtFrame, LINKS, TABS } from './Projects';
-import { PROJECTS_PAGE, projectHref } from '../lib/paths';
+import { PROJECTS_PAGE, projectHref, localHref } from '../lib/paths';
 import Hl from './Hl';
 import { homeProjects } from '../lib/homeProjects';
 import ProjectsSwipe from './ProjectsSwipe';
@@ -157,7 +157,7 @@ export default function ProjectsPlayer() {
                       className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left bg-royal"
                     />
                   )}
-                  <a href={projectHref(item.id)} aria-label={`${copy.detail.open}: ${item.title}`} className="absolute inset-0 z-20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-royal" />
+                  <a href={localHref(projectHref(item.id))} aria-label={`${copy.detail.open}: ${item.title}`} className="absolute inset-0 z-20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-royal" />
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={item.id}
@@ -171,6 +171,7 @@ export default function ProjectsPlayer() {
                         <img
                           src={links.image}
                           alt=""
+                          loading="lazy"
                           decoding="async"
                           data-play={screenSeen}
                           className="player-shot absolute inset-0 h-full w-full object-cover object-top"
@@ -228,7 +229,7 @@ export default function ProjectsPlayer() {
 
                 <div className="mt-6 flex flex-wrap items-center gap-2">
                   <a
-                    href={projectHref(item.id)}
+                    href={localHref(projectHref(item.id))}
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     {copy.detail.open}
@@ -329,7 +330,7 @@ export default function ProjectsPlayer() {
 
         <div className="mt-8 flex justify-center">
           <a
-            href={PROJECTS_PAGE}
+            href={localHref(PROJECTS_PAGE)}
             className="inline-flex h-11 items-center gap-2 rounded-full border border-powder bg-white/70 px-6 text-sm font-semibold text-navy transition-colors hover:border-navy/40 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             {copy.all.viewAll}

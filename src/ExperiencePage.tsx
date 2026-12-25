@@ -7,7 +7,7 @@ import Sparkles from './components/Sparkles';
 import Studies from './components/Studies';
 import Hl from './components/Hl';
 import { useLanguage } from './i18n';
-import { PROJECTS_PAGE } from './lib/paths';
+import { PROJECTS_PAGE, localHref } from './lib/paths';
 import { useScrollToHash } from './lib/useScrollToHash';
 
 /**
@@ -68,7 +68,7 @@ export default function ExperiencePage() {
           <Studies />
         </div>
       </main>
-      <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <Contact projectsHref={localHref(PROJECTS_PAGE)} blendTop />
       <FloatingActions />
       <Footer />
     </>

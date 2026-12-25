@@ -11,7 +11,7 @@ import Hl from './components/Hl';
 import Studies from './components/Studies';
 import { useLanguage } from './i18n';
 import { CONTACT } from './lib/contact';
-import { CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE } from './lib/paths';
+import { CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE, localHref } from './lib/paths';
 import { useScrollToHash } from './lib/useScrollToHash';
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
@@ -60,7 +60,7 @@ export default function AboutPage() {
                 </p>
               ))}
               <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
-                <a href={CONTACT_PAGE} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-royal">
+                <a href={localHref(CONTACT_PAGE)} className="inline-flex h-11 items-center gap-2 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-royal">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   {copy.contact}
                 </a>
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
           <nav aria-label={t.navLabel} className="mt-6 flex justify-center gap-2">
             {(['story', 'experience', 'certificates'] as const).map((id) => (
-              <a key={id} href={id === 'experience' ? EXPERIENCE_PAGE : `#${id}`} className="rounded-full border border-powder bg-white/80 px-4 py-2 text-sm font-semibold text-navy hover:border-navy/40 hover:bg-white">
+              <a key={id} href={id === 'experience' ? localHref(EXPERIENCE_PAGE) : `#${id}`} className="rounded-full border border-powder bg-white/80 px-4 py-2 text-sm font-semibold text-navy hover:border-navy/40 hover:bg-white">
                 {copy.jump[id]}
               </a>
             ))}
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <Studies />
         </div>
       </main>
-      <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <Contact projectsHref={localHref(PROJECTS_PAGE)} blendTop />
       <FloatingActions />
       <Footer />
     </>

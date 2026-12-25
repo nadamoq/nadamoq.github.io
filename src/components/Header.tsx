@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage, type NavId } from '../i18n';
-import { ABOUT_PAGE, CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib/paths';
+import { ABOUT_PAGE, CONTACT_PAGE, EXPERIENCE_PAGE, PROJECTS_PAGE, localHref } from '../lib/paths';
+import { trackEvent } from '../lib/analytics';
 import Logo from './Logo';
 
 /** The same links on every page, each to a page of its own */
@@ -17,10 +18,10 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
   const onHome = page === 'home';
   const available = LINKS;
   const hrefOf = (id: NavId) => {
-    if (id === 'about') return ABOUT_PAGE;
-    if (id === 'experience') return EXPERIENCE_PAGE;
-    if (id === 'projects') return PROJECTS_PAGE;
-    if (id === 'contact') return CONTACT_PAGE;
+    if (id === 'about') return localHref(ABOUT_PAGE);
+    if (id === 'experience') return localHref(EXPERIENCE_PAGE);
+    if (id === 'projects') return localHref(PROJECTS_PAGE);
+    if (id === 'contact') return localHref(CONTACT_PAGE);
     return `#${id}`;
   };
   const currentOf = (id: NavId) => (id === page ? ('page' as const) : undefined);
@@ -63,7 +64,7 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
         />
         <div className="relative flex h-14 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
           <a
-            href={onHome ? '#' : '/'}
+            href={onHome ? '#' : localHref('/')}
             onClick={() => setMenuOpen(false)}
             className="flex min-w-0 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
           >
@@ -99,7 +100,10 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'projects' |
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={toggle}
+              onClick={() => {
+                trackEvent('language_change', { to: otherLang });
+                toggle();
+              }}
               aria-label={t.switchLabel}
               className="inline-flex h-9 items-center rounded-full border border-powder/60 bg-white/70 px-3.5 text-sm font-semibold text-navy transition-colors hover:border-navy/40 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >

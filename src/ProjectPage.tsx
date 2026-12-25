@@ -8,13 +8,13 @@ import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import { ARTS, ArtFrame, LINKS, TABS } from './components/Projects';
 import { useLanguage, type ProjectItem } from './i18n';
-import { CONTACT_PAGE, PROJECTS_PAGE, projectHref } from './lib/paths';
+import { CONTACT_PAGE, PROJECTS_PAGE, projectHref, localHref } from './lib/paths';
 import { PROJECT_DETAILS, type ProjectShotItem } from './lib/projectDetails';
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
 
-/** One project's own page, served at /project/?id=<project id> (see project/index.html) */
+/** One project's own page, served at /project/<project id>/ (see project/index.html) */
 export default function ProjectPage({ id }: { id: string | null }) {
   const { t, lang } = useLanguage();
   const copy = t.projects;
@@ -27,7 +27,7 @@ export default function ProjectPage({ id }: { id: string | null }) {
         <Sparkles tone="light" />
         <div className="relative mx-auto max-w-[960px]">
           <a
-            href={PROJECTS_PAGE}
+            href={localHref(PROJECTS_PAGE)}
             className="inline-flex items-center gap-2 rounded-full border border-powder bg-white/80 px-4 py-2 text-sm font-semibold text-navy hover:border-navy/40 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
@@ -40,7 +40,7 @@ export default function ProjectPage({ id }: { id: string | null }) {
           )}
         </div>
       </main>
-      <Contact projectsHref={PROJECTS_PAGE} blendTop />
+      <Contact projectsHref={localHref(PROJECTS_PAGE)} blendTop />
       <FloatingActions />
       <Footer />
     </>
@@ -120,7 +120,7 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
               {copy.code}
             </a>
           )}
-          <a href={CONTACT_PAGE} className="inline-flex h-11 items-center gap-2 rounded-full border border-sand bg-sand/15 px-6 text-sm font-semibold text-navy hover:bg-sand/30">
+          <a href={localHref(CONTACT_PAGE)} className="inline-flex h-11 items-center gap-2 rounded-full border border-sand bg-sand/15 px-6 text-sm font-semibold text-navy hover:bg-sand/30">
             <Mail className="h-4 w-4" aria-hidden="true" />
             {copy.detail.similar}
           </a>
@@ -144,7 +144,7 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         </div>
         {links.image ? (
           <div className="relative aspect-[560/360] w-full overflow-hidden">
-            <img src={links.image} alt="" className="player-shot absolute inset-0 h-full w-full object-cover object-top" />
+            <img src={links.image} alt={p.title} className="player-shot absolute inset-0 h-full w-full object-cover object-top" />
           </div>
         ) : (
           <ArtFrame>
@@ -456,7 +456,7 @@ function Details({ items, index, lang }: { items: ProjectItem[]; index: number; 
         ].map(({ project, label, end }) => (
           <a
             key={label}
-            href={projectHref(project.id)}
+            href={localHref(projectHref(project.id))}
             className={`group p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${card} ${end ? 'sm:text-end' : ''}`}
           >
             <span className={`flex items-center gap-2 text-xs text-muted ${end ? 'sm:justify-end' : ''}`}>

@@ -2,8 +2,9 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, Copy, Github, Layers, Linkedin, Mail } from 'lucide-react';
 import { useLanguage, type TestimonialItem } from '../i18n';
+import { trackEvent } from '../lib/analytics';
 import { CONTACT } from '../lib/contact';
-import { CONTACT_PAGE } from '../lib/paths';
+import { CONTACT_PAGE, localHref } from '../lib/paths';
 import Hl from './Hl';
 import Sparkles from './Sparkles';
 import { FanCarousel, Orbit, TestimonialCard } from './Testimonials';
@@ -68,6 +69,7 @@ export default function Contact({
     try {
       await navigator.clipboard.writeText(CONTACT.email);
       setCopied(true);
+      trackEvent('contact_click', { method: 'copy_email' });
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // clipboard not available: the address is still shown for selecting
@@ -156,7 +158,7 @@ export default function Contact({
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={CONTACT_PAGE}
+              href={localHref(CONTACT_PAGE)}
               className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-navy shadow-warm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {copy.primary}

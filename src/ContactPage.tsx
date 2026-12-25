@@ -7,6 +7,7 @@ import FloatingActions from './components/FloatingActions';
 import Sparkles from './components/Sparkles';
 import Hl from './components/Hl';
 import { useLanguage } from './i18n';
+import { trackEvent } from './lib/analytics';
 import { CONTACT } from './lib/contact';
 
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
@@ -64,6 +65,7 @@ export default function ContactPage() {
     try {
       await navigator.clipboard.writeText(CONTACT.email);
       setCopied(true);
+      trackEvent('contact_click', { method: 'copy_email' });
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // clipboard not available: the address is on the card for selecting
@@ -103,6 +105,7 @@ export default function ContactPage() {
         form.reset();
         rememberSent();
         setStatus('sent');
+        trackEvent('contact_submit');
       } else {
         setStatus(reply?.error === 'limited' ? 'limited' : 'error');
       }

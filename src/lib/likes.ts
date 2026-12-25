@@ -7,13 +7,7 @@
  * Needs VITE_FIREBASE_API_KEY and VITE_FIREBASE_PROJECT_ID (see .env.example). Without them the
  * heart does not show at all.
  */
-const env = import.meta.env;
-
-const config = {
-  apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined)?.trim() ?? '',
-  projectId: (env.VITE_FIREBASE_PROJECT_ID as string | undefined)?.trim() ?? '',
-  appId: (env.VITE_FIREBASE_APP_ID as string | undefined)?.trim() || undefined,
-};
+import { firebaseConfig as config, getFirebaseApp } from './firebaseApp';
 
 export const LIKES_ENABLED = Boolean(config.apiKey && config.projectId);
 
@@ -38,8 +32,7 @@ function remember(liked: boolean) {
 
 /** The lite build is enough (no live listeners) and is much smaller than the full Firestore */
 async function counter() {
-  const [{ getApps, initializeApp }, fs] = await Promise.all([import('firebase/app'), import('firebase/firestore/lite')]);
-  const app = getApps()[0] ?? initializeApp(config);
+  const [app, fs] = await Promise.all([getFirebaseApp(), import('firebase/firestore/lite')]);
   return { fs, ref: fs.doc(fs.getFirestore(app), 'likes', 'site') };
 }
 

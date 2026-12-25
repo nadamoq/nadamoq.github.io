@@ -1,4 +1,5 @@
 import type { SkillGroupId } from './lib/skills';
+import { isEnglishPath, pathIn } from './lib/paths.ts';
 import {
   createContext,
   useCallback,
@@ -217,6 +218,9 @@ export interface Dictionary {
   /** Page title and meta description */
   docTitle: string;
   docDescription: string;
+  /** Meta descriptions of the other pages */
+  pageTitles: { about: string; experience: string; projects: string; contact: string };
+  pageDescriptions: { about: string; experience: string; projects: string; contact: string };
   /** Header */
   name: string;
   role: string;
@@ -277,6 +281,18 @@ export const translations: Record<Lang, Dictionary> = {
   ar: {
     docTitle: 'ندى المقيد | مهندسة برمجيات ومطوّرة Backend',
     docDescription: 'ندى المقيد، مهندسة برمجيات ومطوّرة Backend متخصصة في PHP وLaravel وبناء الـ API وقواعد البيانات.',
+    pageTitles: {
+      about: 'عني: مهندسة برمجيات ومطوّرة Backend | ندى المقيد',
+      experience: 'خبراتي في تطوير الـ Backend والويب | ندى المقيد',
+      projects: 'مشاريع تطوير الويب والـ Backend | ندى المقيد',
+      contact: 'تواصل معي لمشروع أو فرصة عمل | ندى المقيد',
+    },
+    pageDescriptions: {
+      about: 'تعرّف على ندى المقيد، مهندسة برمجيات ومطوّرة Backend: قصتها وخبراتها وشهاداتها.',
+      experience: 'خبرات ندى المقيد في تطوير البرمجيات: المهام والمشاريع والتقنيات التي استخدمتها.',
+      projects: 'مشاريع ندى المقيد في تطوير الويب والـ Backend، مع تفاصيل كل مشروع والتقنيات المستخدمة فيه.',
+      contact: 'تواصل مع ندى المقيد لمناقشة مشروعك أو لفرصة عمل، عبر البريد الإلكتروني أو LinkedIn أو GitHub.',
+    },
     name: 'ندى المقيد',
     role: 'مهندسة برمجيات · مطوّرة ويب',
     switchTo: 'EN',
@@ -540,7 +556,7 @@ export const translations: Record<Lang, Dictionary> = {
       message: "الرسالة",
       messagePlaceholder: "احكيلي باختصار عن مشروعك وكيف بقدر أساعد…",
       send: "ابعت الرسالة",
-      sending: "عم تنبعت…",
+      sending: "جارٍ الإرسال…",
       sent: "وصلتني رسالتك، برجعلك قريباً.",
       limited: "ما انبعتت: إمّا بعتّ رسالة قبل شوي أو هاي الرسالة انبعتت من قبل. استنى دقيقة وجرّب كمان مرة.",
       error: "صار خطأ بالإرسال. جرّب كمان مرة أو ابعتلي على الإيميل مباشرة.",
@@ -783,6 +799,18 @@ export const translations: Record<Lang, Dictionary> = {
   en: {
     docTitle: 'Nada Almoqayad | Software Engineer & Back-End Developer',
     docDescription: 'Nada Almoqayad, software engineer and back-end developer specializing in PHP, Laravel, databases, and APIs.',
+    pageTitles: {
+      about: 'About Me: Back-End Developer | Nada Almoqayad',
+      experience: 'Back-End & Web Development Experience | Nada Almoqayad',
+      projects: 'Web & Back-End Projects | Nada Almoqayad',
+      contact: 'Contact Me for Projects & Jobs | Nada Almoqayad',
+    },
+    pageDescriptions: {
+      about: 'Meet Nada Almoqayad, software engineer and back-end developer: her story, experience and certificates.',
+      experience: 'Nada Almoqayad’s software development experience: roles, tasks, projects and the technologies used.',
+      projects: 'Web and back-end projects by Nada Almoqayad, with the details and tech stack of each one.',
+      contact: 'Get in touch with Nada Almoqayad about a project or a job opportunity, by email, LinkedIn or GitHub.',
+    },
     name: 'Nada Almoqayad',
     role: 'Software Engineer · Web Developer',
     switchTo: 'AR',
@@ -1288,16 +1316,8 @@ export const translations: Record<Lang, Dictionary> = {
   },
 };
 
-const STORAGE_KEY = 'lang';
-
-/** Arabic is the default; an explicit English choice is remembered between visits. */
-function readStoredLang(): Lang {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'ar';
-  } catch {
-    return 'ar';
-  }
-}
+/** Arabic is the default; the pages under /en/ are the English ones */
+const readLang = (): Lang => (isEnglishPath(window.location.pathname) ? 'en' : 'ar');
 
 interface LanguageContextValue {
   lang: Lang;
@@ -1308,9 +1328,17 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-/** `pageTitle` names the tab on pages other than home; it must be the same function on every render */
-export function LanguageProvider({ children, pageTitle }: { children: ReactNode; pageTitle?: (t: Dictionary) => string }) {
-  const [lang, setLang] = useState<Lang>(readStoredLang);
+/** `pageTitle` and `pageDescription` describe pages other than home; each must be the same function on every render */
+export function LanguageProvider({
+  children,
+  pageTitle,
+  pageDescription,
+}: {
+  children: ReactNode;
+  pageTitle?: (t: Dictionary) => string;
+  pageDescription?: (t: Dictionary) => string;
+}) {
+  const [lang, setLang] = useState<Lang>(readLang);
   const dir: Dir = lang === 'ar' ? 'rtl' : 'ltr';
   const t = translations[lang];
 
@@ -1322,15 +1350,23 @@ export function LanguageProvider({ children, pageTitle }: { children: ReactNode;
     document.title = pageTitle ? pageTitle(t) : t.docTitle;
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', t.docDescription);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // Storage can be unavailable (private mode); the language still works for this visit.
+      ?.setAttribute('content', pageDescription ? pageDescription(t) : t.docDescription);
+    // The canonical address follows the language too
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      const url = new URL(canonical.href);
+      url.pathname = pathIn(url.pathname, lang);
+      canonical.href = url.href;
     }
-  }, [lang, dir, t, pageTitle]);
+  }, [lang, dir, t, pageTitle, pageDescription]);
 
-  const toggle = useCallback(() => setLang((l) => (l === 'ar' ? 'en' : 'ar')), []);
+  // Switches in place, and moves the address to the same page in the other language
+  const toggle = useCallback(() => {
+    const next: Lang = readLang() === 'ar' ? 'en' : 'ar';
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(window.history.state, '', pathIn(pathname, next) + search + hash);
+    setLang(next);
+  }, []);
 
   const value = useMemo(() => ({ lang, dir, t, toggle }), [lang, dir, t, toggle]);
 

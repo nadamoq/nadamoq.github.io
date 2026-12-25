@@ -334,6 +334,7 @@ export default function App() {
   return (
     <>
       <Header />
+      <main>
       <Hero stageRef={stageRef} characterAspect={`${NATIVE_WIDTH} / ${NATIVE_HEIGHT}`}>
         {loadError ? (
           <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-red-600">
@@ -364,6 +365,7 @@ export default function App() {
       <Skills />
       <ExperienceTimeline />
       <Contact />
+      </main>
       <FloatingActions />
       <Footer />
     </>

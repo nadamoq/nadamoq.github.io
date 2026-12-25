@@ -5,6 +5,7 @@ import BulbIcon from './BulbIcon';
 import { useLanguage } from '../i18n';
 import { characterReady } from '../lib/pageReady';
 import { BULB_LIT_EVENT, markLoaderDone } from '../lib/bulbStory';
+import { visitedBefore } from '../lib/visit';
 
 const MIN_MS = 1800;
 const REDUCED_MS = 300;
@@ -40,8 +41,11 @@ function stepIndex(p: number) {
   return 3;
 }
 
+// Coming back to the home page: there is no loader, so the page counts as in view from the start
+if (visitedBefore) markLoaderDone();
+
 /**
- * Loader for the home page, on every load. A backend circuit on a navy screen: requests run along
+ * Loader for the home page, on the first page of a visit only. A backend circuit on a navy screen: requests run along
  * the traces into a chip carrying the N mark, and answers leave on the other side, while a counter
  * climbs with the real loading. When the page, the fonts and the character are all in, the screen
  * parts down the middle like a curtain. With reduced motion it is a still screen and a short fade.
@@ -49,7 +53,7 @@ function stepIndex(p: number) {
 export default function Loader() {
   const { lang, t } = useLanguage();
   const reduce = useReducedMotion();
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(!visitedBefore);
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);
   const readyRef = useRef(false);

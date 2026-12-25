@@ -18,11 +18,11 @@ import {
   siReact,
   siRedis,
   siTailwindcss,
-  type SimpleIcon,
-} from 'simple-icons';
+  type BrandIcon,
+} from '../lib/brandIcons';
 
-/** A logo from the simple-icons library, or just the name for a brand the library does not have */
-type Mark = SimpleIcon | string;
+/** A brand logo (see lib/brandIcons.ts), or just the name for a brand without one */
+type Mark = BrandIcon | string;
 
 interface Lane {
   /** The line's middle, from the section's height */

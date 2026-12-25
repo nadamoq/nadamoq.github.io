@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { useLanguage } from '../i18n';
-import { projectHref } from '../lib/paths';
+import { projectHref, localHref } from '../lib/paths';
 import { homeProjects } from '../lib/homeProjects';
 import { ARTS, ArtFrame, LINKS } from './Projects';
 
@@ -101,7 +101,7 @@ export default function ProjectsSwipe() {
                 <div className="mt-auto flex gap-2 pt-4">
                   {/* The ::after stretches this link over the whole card */}
                   <a
-                    href={projectHref(p.id)}
+                    href={localHref(projectHref(p.id))}
                     aria-label={`${copy.detail.open}: ${p.title}`}
                     className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-navy text-sm font-semibold text-white after:absolute after:inset-0 after:z-[1]"
                   >

@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Code2 } from 'lucide-react';
 import { useLanguage, type ProjectItem } from '../i18n';
 import { ARTS, ArtFrame, LINKS, TABS } from './Projects';
 import Hl from './Hl';
-import { projectHref } from '../lib/paths';
+import { projectHref, localHref } from '../lib/paths';
 import Sparkles from './Sparkles';
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
@@ -156,12 +156,12 @@ function Card({ project: p, wide }: { project: ProjectItem; wide: boolean }) {
 
       <div className="flex flex-1 flex-col border-t border-powder/60 p-5 sm:p-6">
         <p className="text-[13px] font-medium text-royal">{p.kind}</p>
-        <h3 className="hero-display mt-3 text-xl leading-tight font-bold text-navy">
+        <h2 className="hero-display mt-3 text-xl leading-tight font-bold text-navy">
           {/* The ::after stretches this link over the whole card */}
-          <a href={projectHref(p.id)} className="outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[22px] group-hover:text-royal focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy">
+          <a href={localHref(projectHref(p.id))} className="outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[22px] group-hover:text-royal focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy">
             {p.title}
           </a>
-        </h3>
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
 
         {wide && p.highlights.length > 0 && (

@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Award, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../i18n';
-import { projectHref } from '../lib/paths';
+import { projectHref, localHref } from '../lib/paths';
 import { DegreeCertificateThumb } from './DegreeCertificate';
 import Hl from './Hl';
 
@@ -50,7 +50,7 @@ export default function Studies() {
               <p className="mt-5 max-w-[60ch] text-sm leading-[2.15] text-ice/80">
                 <span className="font-bold text-white">{project.name}</span> ({project.tag}): {project.text}
               </p>
-              <a href={projectHref('upclinic')} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-royal-light hover:underline">
+              <a href={localHref(projectHref('upclinic'))} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-royal-light hover:underline">
                 {edu.seeProject}
                 <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>

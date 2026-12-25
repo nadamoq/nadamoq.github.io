@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Award, MapPin } from 'lucide-react';
 import { useLanguage, type ExperienceItem } from '../i18n';
-import { EXPERIENCE_PAGE, PROJECTS_PAGE } from '../lib/paths';
+import { EXPERIENCE_PAGE, PROJECTS_PAGE, localHref } from '../lib/paths';
 import { DegreeCertificateButton } from './DegreeCertificate';
 import JourneyPanel from './JourneyPanel';
 
@@ -149,7 +149,7 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
           {hasMore && (
             <li className="relative ps-9 md:flex md:justify-center md:ps-0">
               <a
-                href={EXPERIENCE_PAGE}
+                href={localHref(EXPERIENCE_PAGE)}
                 className="relative z-10 inline-flex items-center gap-3 rounded-full border border-white/20 bg-ink py-2 ps-5 pe-2 text-sm font-semibold text-white transition-colors hover:border-royal-light/50 hover:bg-[#1b2a85] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-light"
               >
                 <span>{copy.showAll}</span>
@@ -209,7 +209,7 @@ export default function ExperienceTimeline({ full = false }: { full?: boolean })
                   <p className={`text-sm leading-relaxed text-ice/75 ${full ? '' : 'max-md:hidden'}`}>
                     <span className="font-mono-tabular font-bold text-white">{edu.projects[0].name}</span>{' '}
                     <span className="text-ice/50">({edu.projects[0].tag})</span>{' '}
-                    <a href={full ? PROJECTS_PAGE : '#projects'} className="font-semibold text-royal-light hover:underline">
+                    <a href={full ? localHref(PROJECTS_PAGE) : '#projects'} className="font-semibold text-royal-light hover:underline">
                       {edu.seeProject}
                     </a>
                   </p>

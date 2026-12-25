@@ -7,7 +7,7 @@ import AnimatedWords from './AnimatedWords';
 import HeroBackdrop from './HeroBackdrop';
 import IdeaBulb from './IdeaBulb';
 import { useBulbPulse } from '../lib/useBulbPulse';
-import { CONTACT_PAGE } from '../lib/paths';
+import { CONTACT_PAGE, localHref } from '../lib/paths';
 
 interface HeroProps {
   /** The pointer is tracked against this element, so the character follows it across the whole hero */
@@ -70,7 +70,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
   const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
   return (
-    <main
+    <section
       ref={stageRef}
       data-hero-stage
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-end overflow-x-clip bg-mist pt-24 sm:pt-28"
@@ -145,7 +145,7 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
               )}
               {available.includes('contact') && (
                 <a
-                  href={CONTACT_PAGE}
+                  href={localHref(CONTACT_PAGE)}
                   className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-muted transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                 >
                   {hero.ctaSecondary}
@@ -213,6 +213,6 @@ export default function Hero({ stageRef, characterAspect, children }: HeroProps)
           {children}
         </div>
       </div>
-    </main>
+    </section>
   );
 }

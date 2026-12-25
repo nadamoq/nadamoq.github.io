@@ -18,11 +18,25 @@ export default function LikeButton() {
   useEffect(() => {
     if (!LIKES_ENABLED) return;
     let alive = true;
-    fetchLikes()
-      .then((n) => alive && setCount(n))
-      .catch(() => {}); // offline or blocked: the heart still shows, just without a number
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const read = () => {
+      if (!alive) return;
+      fetchLikes()
+        .then((n) => alive && setCount(n))
+        .catch(() => {}); // offline or blocked: the heart still shows, just without a number
+    };
+    // The number can wait: Firestore is fetched once the page has loaded and the browser is idle, so
+    // it does not compete with what the visitor sees first
+    const whenIdle = () => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(read, { timeout: 4000 });
+      else timer = setTimeout(read, 2000);
+    };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
     return () => {
       alive = false;
+      window.removeEventListener('load', whenIdle);
+      clearTimeout(timer);
     };
   }, []);
 
