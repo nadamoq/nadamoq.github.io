@@ -9,6 +9,7 @@ import Hl from './components/Hl';
 import { useLanguage } from './i18n';
 import { trackEvent } from './lib/analytics';
 import { CONTACT } from './lib/contact';
+import { cleanEnv } from './lib/env';
 
 const card = 'rounded-[22px] border border-powder/70 bg-white shadow-[0_8px_24px_rgba(213,168,141,0.18)]';
 const field =
@@ -22,7 +23,7 @@ const handleOf = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? ur
  * It is public, and baked in at build time. When it is not set, the form falls back to opening the
  * visitor's own email app with the message filled in.
  */
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim();
+const ENDPOINT = cleanEnv(import.meta.env.VITE_CONTACT_ENDPOINT);
 
 type Status = 'idle' | 'sending' | 'sent' | 'limited' | 'error' | 'empty';
 

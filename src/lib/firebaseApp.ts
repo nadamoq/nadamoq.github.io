@@ -3,8 +3,10 @@
  * both use it, so it is created once, with the same settings. Values come from .env (see
  * .env.example); the web config is public by design.
  */
+import { cleanEnv } from './env';
+
 const env = import.meta.env;
-const read = (key: string) => (env[key] as string | undefined)?.trim() || undefined;
+const read = (key: string) => cleanEnv(env[key]);
 
 export const firebaseConfig = {
   apiKey: read('VITE_FIREBASE_API_KEY') ?? '',
